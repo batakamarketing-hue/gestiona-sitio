@@ -1,0 +1,17 @@
+{
+  "name": "Gestiona tu riqueza: el juego del mes",
+  "short_name": "Juego del mes",
+  "description": "Juego de finanzas personales para jugar en tu celular, con cartas o solo con la app.",
+  "lang": "es-MX",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fffaf0",
+  "theme_color": "#1b1f3b",
+  "icons": [
+    { "src": "icono-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icono-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icono-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
