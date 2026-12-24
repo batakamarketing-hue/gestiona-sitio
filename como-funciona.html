@@ -10,7 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@600;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Serif+Display:ital@1&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---paper:light-dark(#fffaf0,#141a33);--ink:light-dark(#1b1f3b,#f6f1e4);--soft:light-dark(#4d5274,#c4c6dc);
+--paper:#fffaf0;--ink:#1b1f3b;--soft:#4d5274;
 --k:#1b1f3b;--navy:#2b3290;--cream:#fde6b0;--coral:#f26d6d;--yellow:#ffd447;--orange:#ff9f1c;--blue:#2d7ff9;--green:#3fb47a;--salmon:#f8a798;
 --disp:'Archivo','Arial Black',system-ui,sans-serif;--sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--it:'DM Serif Display',Georgia,serif}
 *{box-sizing:border-box;min-width:0}
@@ -152,6 +152,7 @@ footer p.aviso{flex-basis:100%;opacity:.75;font-size:13px}
 .chat .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .chat .est{min-height:1.4em;font-weight:700}.chat .est.mal{color:#b3261e}.chat .est.bien{color:#1b6b43}
 .fdep input[type=email]{font:500 16px var(--sans);padding:11px 12px;border:2.5px solid var(--k);border-radius:12px;background:#fff;color:var(--k);width:100%}
+@media (prefers-color-scheme:dark){:root{--paper:#141a33;--ink:#f6f1e4;--soft:#c4c6dc}}
 </style>
 </head>
 <body>
