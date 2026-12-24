@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis fondos y mi política de retención · Cuadernillo Gestiona tu riqueza</title>
+<style>
+:root{
+  --paper:#F5F6F3; --ink:#172B2A; --muted:#55645F; --line:#D3D9D1; --field:#FFFFFF;
+  --accent:#C98A00; --accent-soft:#F6E7BE; --good:#2F6F5E;
+  --serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#101A19; --ink:#EDF1EC; --muted:#A3B1AB; --line:#2A3A37; --field:#172523; --accent:#E5A92A; --accent-soft:#3A3014; --good:#7CC4AF;}
+}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;color:var(--ink);font:17px/1.55 var(--sans);background:var(--paper)}
+main{max-width:760px;margin:0 auto;padding:36px 20px 60px}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0}
+h1{font-size:2.1rem} h2{font-size:1.4rem;margin-bottom:6px}
+.kicker{font:600 .8rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.hero{display:flex;gap:18px;align-items:center;border-bottom:2px solid var(--ink);padding-bottom:22px}
+.hero svg{flex:none;width:72px;height:72px;color:var(--ink)}
+.lead{color:var(--muted);margin:8px 0 0;max-width:58ch}
+section{padding:26px 0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px 16px;margin-top:12px}
+label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:3px}
+input[type=number],input[type=text],textarea{width:100%;font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px 10px}
+textarea{resize:vertical}
+input[type=range]{width:100%;accent-color:var(--accent)}
+input:focus-visible,button:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+button{font:600 .95rem var(--sans);border:2px solid var(--ink);background:transparent;color:var(--ink);padding:8px 14px;border-radius:4px;cursor:pointer}
+button:hover{background:var(--ink);color:var(--paper)}
+.quick{display:flex;gap:8px;margin-top:6px}
+.tip{background:var(--accent-soft);border-left:5px solid var(--accent);padding:12px 16px;margin:14px 0}
+.bags{margin-top:14px}
+.bag{display:flex;align-items:center;gap:14px;border-top:1px solid var(--line);padding:14px 0}
+.bag svg{width:38px;height:38px;flex:none;color:var(--ink)}
+.bag .nm{font:700 1.1rem var(--serif)} .bag .ds{color:var(--muted);font-size:.88rem}
+.bag .amt{margin-left:auto;font:700 1.35rem var(--serif);font-variant-numeric:tabular-nums;text-align:right}
+.res{color:var(--muted)} .res b{color:var(--ink);font-variant-numeric:tabular-nums}
+.warn{color:#9B2C1F;font-weight:600}
+@media (prefers-color-scheme:dark){.warn{color:#F0907F}}
+.hitos label{display:flex;align-items:center;gap:10px;font-size:1rem;color:var(--ink);margin:8px 0}
+.hitos input{width:20px;height:20px;accent-color:var(--good)}
+.dl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+#dlmsg{color:var(--muted);font-size:.9rem}
+.aviso{border-top:1px solid var(--line);margin-top:28px;padding-top:14px;color:var(--muted);font-size:.88rem}
+@media print{html,body{background:#fff;color:#000}.noprint{display:none!important}main{padding:0;max-width:none}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style id="pop">
+:root{color-scheme:light;--paper:#fffaf0;--ink:#1b1f3b;--muted:#4d5274;--line:#e3dccb;--field:#fff;--accent:#ff9f1c;--accent-soft:#fff1b8;--accent-ink:#1b1f3b;--good:#2f9e68;--serif:'Archivo','Arial Black',system-ui,sans-serif;--sans:'DM Sans',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+html,body{background:var(--paper)}
+h1,h2,h3{font-family:var(--serif);font-weight:900;letter-spacing:-.01em}
+.kicker{color:#c8372d}
+.hero{background:#ffd447;border:2.5px solid var(--ink);border-radius:24px;box-shadow:6px 6px 0 var(--ink);padding:22px;margin-bottom:8px}
+.hero .lead{color:var(--ink)}
+.hero svg{color:var(--ink)}
+.tip,.frase{border:2.5px solid var(--ink)!important;border-radius:18px;box-shadow:4px 4px 0 var(--ink);background:#fff1b8}
+input[type=number],input[type=text],input[type=date],input[type=email],select,textarea{border:2px solid var(--ink);border-radius:12px;background:#fff;min-height:44px}
+button{border-width:2.5px;border-radius:12px;font-weight:700;box-shadow:3px 3px 0 var(--ink);background:#fff}
+button:hover{background:#ffd447;color:var(--ink)}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+section{border-color:var(--ink)}
+.hf{float:right;order:9;flex:none;width:150px;aspect-ratio:1;margin:0 0 10px 16px;display:grid;place-content:center;gap:4px;text-align:center;padding:10px;border:2.5px dashed var(--ink);border-radius:18px;background:rgba(255,255,255,.75);font-size:13px;line-height:1.3}
+.hf b{font:900 15px var(--serif)}
+@media(max-width:560px){.hf{float:none;width:120px;margin:0 0 12px}}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
+.hf-img{float:right;width:150px;height:auto;margin:0 0 10px 16px}
+@media(max-width:560px){.hf-img{float:none;display:block;width:120px;margin:0 0 12px}}
+</style>
+<style id="movil">@media screen and (max-width:759px){main{padding:12px 10px 56px}.hero{padding:18px 16px;border-radius:18px;box-shadow:4px 4px 0 var(--ink)}}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="bag" viewBox="0 0 40 40">
+    <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 14h24l-2 20H10z"/><path d="M14 14v-3a6 6 0 0 1 12 0v3"/>
+    </g>
+  </symbol>
+</svg>
+<main>
+  <div class="hero">
+    <img class="hf-img" src="../../img/costal-dinero.webp" alt="Costal de dinero" width="150" height="150">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#bag"/></svg>
+    <div>
+      <div class="kicker">Cuadernillo · Gestiona tu riqueza</div>
+      <h1>Mis fondos de riesgo y mi política de retención</h1>
+      <p class="lead">Primero el hábito, después el monto. Decide qué porcentaje apartas y a qué fondo va cada peso.</p>
+    </div>
+  </div>
+
+  <section>
+    <h2>1. Mi política de retención</h2>
+    <div class="grid">
+      <div><label for="ing">Mi ingreso mensual (MXN)</label><input id="ing" type="number" inputmode="decimal" min="0"></div>
+      <div><label for="pct">Porcentaje que aparto (%)</label><input id="pct" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="10">
+        <div class="quick noprint"><button type="button" data-p="5">5%</button><button type="button" data-p="10">10%</button></div></div>
+      <div><label for="deu">Pago mensual a deudas (MXN)</label><input id="deu" type="number" inputmode="decimal" min="0"></div>
+    </div>
+    <div class="tip">Empieza con lo que puedas, aunque sea poco. Si hoy no llegas a 10%, empieza con 5% y súbele 1% cada mes. El 70/20/10 es solo una referencia popular, no una regla.</div>
+  </section>
+
+  <section>
+    <h2>2. Cómo reparto lo que aparto</h2>
+    <label for="split">Fondos de riesgo <b id="s_c">60%</b> · Inversión <b id="s_i">40%</b> (ejemplo, ajústalo)</label>
+    <input id="split" type="range" min="0" max="100" step="5" value="60" aria-label="Porcentaje de lo apartado que va a los fondos de riesgo">
+    <div class="tip" style="margin-top:12px"><b>Fondo de riesgo 1:</b> de 5,000 a 10,000 pesos para imprevistos inmediatos. <b>Fondo de riesgo 2:</b> de 1 a 3 meses de tus gastos mensuales, para golpes mayores como perder el empleo. Se llenan en ese orden.</div>
+  </section>
+
+  <section>
+    <h2>3. Mis cuatro apartados</h2>
+    <p class="res">Ponles nombre en tu app y anota en tu libreta cuánto entra a cada uno.</p>
+    <div class="bags" aria-live="polite">
+      <div class="bag"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#bag"/></svg><div><div class="nm">Caja</div><div class="ds">Lo que gastas en el mes</div></div><div class="amt" id="b_caja">—</div></div>
+      <div class="bag"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#bag"/></svg><div><div class="nm">Fondos de riesgo (1 y 2)</div><div class="ds">Imprevistos, sin pedir prestado</div></div><div class="amt" id="b_col">—</div></div>
+      <div class="bag"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#bag"/></svg><div><div class="nm">Inversión</div><div class="ds">Aprender e invertir poco a poco</div></div><div class="amt" id="b_inv">—</div></div>
+      <div class="bag"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#bag"/></svg><div><div class="nm">Deudas</div><div class="ds">Lo que tienes que pagar</div></div><div class="amt" id="b_deu">—</div></div>
+    </div>
+    <p id="warn" class="warn"></p>
+  </section>
+
+  <section>
+    <h2>4. ¿En cuánto tiempo llego a mis fondos de riesgo?</h2>
+    <div id="gtr-banner"></div>
+    <div class="grid">
+      <div><label for="bas">Mis gastos básicos al mes (MXN)</label><input id="bas" type="number" inputmode="decimal" min="0"></div>
+      <div><label for="mes">Meses de gastos para mi Fondo de riesgo 2 (de 1 a 3)</label><input id="mes" type="number" inputmode="decimal" min="0" step="0.5" value="3"></div>
+      <div><label for="mini">Mi Fondo de riesgo 1 (de 5,000 a 10,000, MXN)</label><input id="mini" type="number" inputmode="decimal" min="0" value="5000"></div>
+    </div>
+    <p class="res" id="tiempo" style="margin-top:12px"></p>
+    <p class="res">Cuando llegues a tus metas, ese porcentaje de los fondos de riesgo pasa a inversión. Si tienes deudas con intereses altos, considéralas antes de invertir (principio general, no consejo personalizado).</p>
+  </section>
+
+  <section>
+    <h2>5. Mis hitos</h2>
+    <div class="hitos">
+      <label><input type="checkbox"> Hice mi primer apartado</label>
+      <label><input type="checkbox"> Llegué a mis primeros mil pesos en mi Fondo de riesgo 1</label>
+      <label><input type="checkbox"> Completé mi Fondo de riesgo 1</label>
+      <label><input type="checkbox"> Tengo un mes de gastos en mi Fondo de riesgo 2</label>
+      <label><input type="checkbox"> Hice mi primera inversión real</label>
+      <label><input type="checkbox"> Completé mi Fondo de riesgo 2</label>
+    </div>
+  </section>
+
+  <section>
+    <h2>6. Mi compromiso</h2>
+    <div class="grid">
+      <div><label for="dia">Mi día de apartado</label><input id="dia" type="text" placeholder="ej. el día que cobro"></div>
+      <div><label for="n1">Cómo llamo a mis fondos de riesgo</label><input id="n1" type="text"></div>
+      <div><label for="n2">Cómo llamo a mi apartado de inversión</label><input id="n2" type="text"></div>
+    </div>
+    <label for="comp" style="margin-top:12px">Me comprometo a</label>
+    <textarea id="comp" rows="3"></textarea>
+    <div class="dl noprint">
+      <button type="button" id="dlpdf">Descargar PDF</button>
+      <button type="button" id="dlimg">Descargar imagen</button>
+      <span id="dlmsg" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <p class="aviso">Contenido educativo con ejemplos y supuestos. Los porcentajes son una referencia, no una recomendación personalizada de inversión. Da Vinci Labs · Gestiona tu riqueza.</p>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+/* Gestiona tu riqueza · lectura de Mi dinero (solo lectura, en tu navegador).
+   Lee el archivo de progreso de Mi dinero desde este mismo navegador (localStorage)
+   o desde el archivo .json que la persona sube. No envía nada a ningún servidor. */
+(function(){
+  var KEY = "gtr_mi_dinero_v2", datos = null, origen = "";
+  function p2(n){ return (n < 10 ? "0" : "")+n; }
+  function iso(d){ return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate()); }
+  function mk(f){ return f.slice(0,7); }
+  function num(x){ var v = parseFloat(x); return isFinite(v) && v > 0 ? v : 0; }
+  function valido(d){ return d && typeof d === "object" && Array.isArray(d.movs) && d.movs.length >= 0; }
+  function leerLocal(){ try{ var d = JSON.parse(localStorage.getItem(KEY)); return valido(d) ? d : null; }catch(e){ return null; } }
+  function cargar(){ if(!datos){ datos = leerLocal(); if(datos) origen = "navegador"; } return datos; }
+
+  function mesesAtras(n){ var h = new Date(), o = []; for(var i=0;i<n;i++){ var d = new Date(h.getFullYear(), h.getMonth()-i, 1); o.push(d.getFullYear()+"-"+p2(d.getMonth()+1)); } return o; }
+
+  function resumen(){
+    var d = cargar(); if(!d) return null;
+    var cfg = d.cfg || {}, movs = d.movs.filter(function(m){ return m && typeof m.f === "string"; });
+    function suma(filtro){ var s = 0; movs.forEach(function(m){ if(filtro(m)) s += num(m.m); }); return s; }
+    function mes(k){
+      var o = {ing:suma(function(m){ return m.t === "ingreso" && mk(m.f) === k; }), n:0};
+      ["b","s","r","h"].forEach(function(c){ o[c] = suma(function(m){ return m.t === "gasto" && m.c === c && mk(m.f) === k; }); });
+      o.gas = o.b+o.s+o.r+o.h;
+      o.aportes = suma(function(m){ return m.t === "aporte" && mk(m.f) === k; });
+      o.ap = {};
+      ["f1","f2","inv"].forEach(function(c){ o.ap[c] = suma(function(m){ return m.t === "aporte" && m.c === c && mk(m.f) === k; }); });
+      o.n = movs.filter(function(m){ return mk(m.f) === k; }).length;
+      return o;
+    }
+    var hoyK = mk(iso(new Date())), act = mes(hoyK);
+    var ult = mesesAtras(3).map(mes).filter(function(x){ return x.n > 0; });
+    var prom = {ing:0,b:0,s:0,r:0,h:0,gas:0,meses:ult.length};
+    ult.forEach(function(x){ ["ing","b","s","r","h","gas"].forEach(function(k){ prom[k] += x[k]/ult.length; }); });
+    function saldo(c, ini){ return num(ini) + suma(function(m){ return m.t === "aporte" && m.c === c; }) - suma(function(m){ return m.t === "retiro" && m.c === c; }); }
+    var sal = {f1:saldo("f1",cfg.ini1), f2:saldo("f2",cfg.ini2), inv:saldo("inv",cfg.iniInv)};
+    var hace = new Date(); hace.setDate(hace.getDate()-28);
+    var ritmo = suma(function(m){ return m.t === "aporte" && m.f >= iso(hace); })/4;
+    return {alias:d.alias || "", origen:origen, cfg:cfg, mes:act, prom:prom, saldos:sal,
+            aportado:sal.f1+sal.f2+sal.inv, ritmoSemanal:ritmo, hayMovs:movs.length > 0};
+  }
+
+  /* Pone arriba de la página un aviso con: traer mis datos / subir mi archivo. */
+  function banner(opts){
+    var host = document.getElementById(opts.id || "gtr-banner"); if(!host) return;
+    if(!document.getElementById("gtr-css")){
+      var st = document.createElement("style"); st.id = "gtr-css";
+      st.textContent = ".gtr-b{background:var(--accent-soft,#F6E7BE);border-left:5px solid var(--accent,#C98A00);padding:12px 16px;margin:14px 0;font:.95rem/1.5 var(--sans,system-ui)}"+
+        ".gtr-b b{font-weight:700}.gtr-b .gtr-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}"+
+        ".gtr-b button,.gtr-b label.gtr-f{font:600 .9rem var(--sans,system-ui);border:2px solid var(--ink,#172B2A);background:transparent;color:var(--ink,#172B2A);padding:6px 12px;border-radius:4px;cursor:pointer}"+
+        ".gtr-b input[type=file]{display:none}.gtr-b a{color:inherit;font-weight:600}";
+      document.head.appendChild(st);
+    }
+    function pinta(msg){
+      var r = resumen(), h = '<div class="gtr-b noprint" role="status">';
+      if(r && r.hayMovs){
+        h += '<b>Tus datos de Mi dinero están disponibles'+(r.alias ? ', '+esc(r.alias) : '')+'.</b> '+(opts.texto || "Puedes traerlos aquí con un clic. Solo se leen, no se cambian.");
+        h += '<div class="gtr-a"><button type="button" id="gtr-usar">'+(opts.boton || "Traer mis datos")+'</button><span id="gtr-msg" aria-live="polite">'+(msg || "")+'</span></div>';
+      } else {
+        h += '<b>Aún no hay registros de Mi dinero en este navegador.</b> '+(opts.vacio || "Si ya llevas tu bitácora, súbela aquí. Si no, empieza en")+' <a href="cuadernillo-mi-dinero.html">Mi dinero</a>.';
+        h += '<div class="gtr-a"><label class="gtr-f">Subir mi archivo de Mi dinero<input type="file" id="gtr-file" accept=".json,application/json"></label><span id="gtr-msg" aria-live="polite">'+(msg || "")+'</span></div>';
+      }
+      host.innerHTML = h+'</div>';
+      var u = document.getElementById("gtr-usar"); if(u) u.addEventListener("click", function(){ opts.alUsar(resumen()); document.getElementById("gtr-msg").textContent = "Listo. Revisa los montos y ajusta lo que quieras."; });
+      var f = document.getElementById("gtr-file"); if(f) f.addEventListener("change", function(){
+        var file = f.files && f.files[0]; if(!file) return;
+        if(file.size > 5*1024*1024){ pinta("Ese archivo es muy grande."); return; }
+        var rd = new FileReader();
+        rd.onload = function(){
+          try{ var d = JSON.parse(rd.result); if(!valido(d) || d.tipo !== "mi-dinero") throw 0; datos = d; origen = "archivo"; pinta(); }
+          catch(e){ pinta("Ese archivo no es de Mi dinero."); }
+        };
+        rd.readAsText(file);
+      });
+    }
+    pinta();
+  }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  window.GTR = {resumen:resumen, banner:banner};
+})();
+</script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var mxn = new Intl.NumberFormat("es-MX",{style:"currency",currency:"MXN",maximumFractionDigits:0});
+  function num(id){ var v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : 0; }
+  function plazo(m){
+    if(!isFinite(m)) return "—";
+    var a = Math.floor(m/12), r = Math.ceil(m - a*12);
+    if(r === 12){ a += 1; r = 0; }
+    return (a ? a+(a===1?" año":" años")+(r?" y ":"") : "")+(r ? r+(r===1?" mes":" meses") : (a ? "" : "menos de 1 mes"));
+  }
+  var SAL = {f1:0,f2:0};
+  GTR.banner({texto:"Puedes traer tu ingreso y tus gastos básicos promedio, y lo que ya llevas en cada fondo.", boton:"Traer mis datos",
+    alUsar:function(r){
+      if(r.prom.ing > 0) $("ing").value = Math.round(r.prom.ing);
+      if(r.prom.b > 0) $("bas").value = Math.round(r.prom.b);
+      if(r.cfg && r.cfg.m1) $("mini").value = r.cfg.m1;
+      if(r.cfg && r.cfg.mm) $("mes").value = r.cfg.mm;
+      SAL = {f1:r.saldos.f1, f2:r.saldos.f2}; calc();
+    }});
+  function calc(){
+    var ing = num("ing"), p = num("pct")/100, deu = num("deu"), sp = num("split")/100;
+    var ret = ing*p, col = ret*sp, inv = ret-col, caja = ing-ret-deu;
+    $("s_c").textContent = Math.round(sp*100)+"%";
+    $("s_i").textContent = Math.round((1-sp)*100)+"%";
+    $("b_caja").textContent = ing ? mxn.format(Math.max(caja,0)) : "—";
+    $("b_col").textContent = ing ? mxn.format(col) : "—";
+    $("b_inv").textContent = ing ? mxn.format(inv) : "—";
+    $("b_deu").textContent = ing ? mxn.format(deu) : "—";
+    $("warn").textContent = (ing && caja < 0) ? "Lo que apartas y tus deudas superan tu ingreso. Baja el porcentaje o revisa tus gastos." : "";
+    var meta = num("bas")*num("mes"), mini = num("mini"), t = $("tiempo");
+    if(!meta || !col){ t.textContent = "Llena tu ingreso, tu porcentaje y tus gastos básicos para ver tus tiempos."; return; }
+    var n1 = Math.max(0,mini-SAL.f1), n2 = Math.max(0,meta-SAL.f2);
+    var ya = (SAL.f1 || SAL.f2) ? "Según tu Mi dinero ya llevas <b>"+mxn.format(SAL.f1)+"</b> en el Fondo de riesgo 1 y <b>"+mxn.format(SAL.f2)+"</b> en el Fondo de riesgo 2. " : "";
+    t.innerHTML = ya+"Fondo de riesgo 1 de <b>"+mxn.format(mini)+"</b>: "+(n1 ? "te faltan <b>"+mxn.format(n1)+"</b>, cerca de <b>"+plazo(n1/col)+"</b>" : "ya está completo")+". "+
+      "Fondo de riesgo 2 de <b>"+mxn.format(meta)+"</b>: "+(n2 ? "te faltan <b>"+mxn.format(n2)+"</b>; los dos fondos juntos, cerca de <b>"+plazo((n1+n2)/col)+"</b>" : "ya está completo")+", apartando <b>"+mxn.format(col)+"</b> al mes sin contar rendimientos.";
+  }
+  ["ing","pct","deu","split","bas","mes","mini"].forEach(function(id){ $(id).addEventListener("input",calc); });
+  document.querySelectorAll("[data-p]").forEach(function(b){
+    b.addEventListener("click",function(){ $("pct").value = b.getAttribute("data-p"); calc(); });
+  });
+
+  var msg = $("dlmsg");
+  function capture(done){
+    if(!window.html2canvas){ msg.textContent = "No se pudo cargar el descargador. Revisa tu conexión."; return; }
+    msg.textContent = "Preparando…";
+    var color = getComputedStyle(document.body).color;
+    html2canvas(document.querySelector("main"),{
+      scale:2,
+      backgroundColor:getComputedStyle(document.body).backgroundColor,
+      ignoreElements:function(n){ return n.classList && n.classList.contains("noprint"); },
+      onclone:function(doc){
+        doc.querySelectorAll("svg").forEach(function(s){
+          var u = s.querySelector("use"); if(!u) return;
+          var sym = doc.querySelector(u.getAttribute("href"));
+          if(sym){ s.innerHTML = sym.innerHTML.replace(/currentColor/g,color); }
+        });
+      }
+    }).then(function(c){ msg.textContent = ""; done(c); })
+      .catch(function(){ msg.textContent = "No se pudo generar la descarga."; });
+  }
+  function save(url,name){
+    var a = document.createElement("a"); a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  $("dlimg").addEventListener("click",function(){
+    capture(function(c){ save(c.toDataURL("image/png"),"mis-fondos.png"); });
+  });
+  $("dlpdf").addEventListener("click",function(){
+    capture(function(c){
+      var P = window.jspdf && window.jspdf.jsPDF;
+      if(!P){ msg.textContent = "No se pudo cargar el generador de PDF."; return; }
+      var pdf = new P({unit:"pt",format:"a4"});
+      var pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight();
+      var sliceH = Math.floor(c.width*ph/pw), y = 0, first = true;
+      while(y < c.height){
+        var h = Math.min(sliceH, c.height-y);
+        var s = document.createElement("canvas"); s.width = c.width; s.height = h;
+        s.getContext("2d").drawImage(c,0,y,c.width,h,0,0,c.width,h);
+        if(!first) pdf.addPage();
+        pdf.addImage(s.toDataURL("image/jpeg",0.92),"JPEG",0,0,pw,h*pw/c.width);
+        first = false; y += h;
+      }
+      pdf.save("mis-fondos.pdf");
+    });
+  });
+  calc();
+})();
+</script>
+</body>
+</html>

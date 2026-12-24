@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aprende el lenguaje de la bolsa · Cuadernillo Gestiona tu riqueza</title>
+<style>
+:root{
+  --paper:#F5F6F3; --ink:#172B2A; --muted:#55645F; --line:#D3D9D1; --field:#FFFFFF;
+  --accent:#C98A00; --accent-soft:#F6E7BE; --good:#2F6F5E; --bad:#9B2C1F;
+  --serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#101A19; --ink:#EDF1EC; --muted:#A3B1AB; --line:#2A3A37; --field:#172523; --accent:#E5A92A; --accent-soft:#3A3014; --good:#7CC4AF; --bad:#F0907F;}
+}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;color:var(--ink);font:17px/1.55 var(--sans);background:var(--paper)}
+main{max-width:760px;margin:0 auto;padding:36px 20px 60px}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0}
+h1{font-size:2.1rem} h2{font-size:1.4rem;margin-bottom:6px}
+.kicker{font:600 .8rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.hero{border-bottom:2px solid var(--ink);padding-bottom:22px}
+.lead{color:var(--muted);margin:8px 0 0;max-width:60ch}
+section{padding:28px 0 6px}
+button{font:600 .95rem var(--sans);border:2px solid var(--ink);background:transparent;color:var(--ink);padding:9px 14px;border-radius:4px;cursor:pointer;text-align:left}
+button:hover:not(:disabled){background:var(--ink);color:var(--paper)}
+button:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.tip{background:var(--accent-soft);border-left:5px solid var(--accent);padding:12px 16px;margin:14px 0}
+.how{display:flex;gap:18px;flex-wrap:wrap;margin:12px 0}
+.how div{flex:1 1 200px;display:flex;gap:12px;align-items:center;font-size:.92rem}
+.q{border-top:1px solid var(--line);padding:18px 0}
+.q .t{font-weight:700;margin-bottom:8px}
+.q svg{display:block;width:100%;max-width:420px;height:auto;border:1px solid var(--line);border-radius:4px;margin:6px 0 12px}
+.opts{display:grid;gap:8px}
+.opts button.ok{border-color:var(--good);color:var(--good);background:transparent}
+.opts button.no{border-color:var(--bad);color:var(--bad)}
+.opts button:disabled{cursor:default;opacity:1}
+.fb{margin:10px 0 0;padding:10px 12px;border-radius:4px;font-size:.95rem;background:var(--field);border:1px solid var(--line)}
+.fb b.ok{color:var(--good)} .fb b.no{color:var(--bad)}
+.score{font:700 1.2rem var(--serif);margin:10px 0}
+.dl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+#dlmsg{color:var(--muted);font-size:.9rem}
+.aviso{border-top:1px solid var(--line);margin-top:28px;padding-top:14px;color:var(--muted);font-size:.88rem}
+@media print{html,body{background:#fff;color:#000}.noprint{display:none!important}main{padding:0;max-width:none}.q{break-inside:avoid}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style id="pop">
+:root{color-scheme:light;--paper:#fffaf0;--ink:#1b1f3b;--muted:#4d5274;--line:#e3dccb;--field:#fff;--accent:#ff9f1c;--accent-soft:#fff1b8;--accent-ink:#1b1f3b;--good:#2f9e68;--serif:'Archivo','Arial Black',system-ui,sans-serif;--sans:'DM Sans',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+html,body{background:var(--paper)}
+h1,h2,h3{font-family:var(--serif);font-weight:900;letter-spacing:-.01em}
+.kicker{color:#c8372d}
+.hero{background:#ffd447;border:2.5px solid var(--ink);border-radius:24px;box-shadow:6px 6px 0 var(--ink);padding:22px;margin-bottom:8px}
+.hero .lead{color:var(--ink)}
+.hero svg{color:var(--ink)}
+.tip,.frase{border:2.5px solid var(--ink)!important;border-radius:18px;box-shadow:4px 4px 0 var(--ink);background:#fff1b8}
+input[type=number],input[type=text],input[type=date],input[type=email],select,textarea{border:2px solid var(--ink);border-radius:12px;background:#fff;min-height:44px}
+button{border-width:2.5px;border-radius:12px;font-weight:700;box-shadow:3px 3px 0 var(--ink);background:#fff}
+button:hover{background:#ffd447;color:var(--ink)}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+section{border-color:var(--ink)}
+.hf{float:right;order:9;flex:none;width:150px;aspect-ratio:1;margin:0 0 10px 16px;display:grid;place-content:center;gap:4px;text-align:center;padding:10px;border:2.5px dashed var(--ink);border-radius:18px;background:rgba(255,255,255,.75);font-size:13px;line-height:1.3}
+.hf b{font:900 15px var(--serif)}
+@media(max-width:560px){.hf{float:none;width:120px;margin:0 0 12px}}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
+</style>
+<style id="movil">@media screen and (max-width:759px){main{padding:12px 10px 56px}.hero{padding:18px 16px;border-radius:18px;box-shadow:4px 4px 0 var(--ink)}}</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <div class="kicker">Cuadernillo · Gestiona tu riqueza</div>
+    <h1>Aprende el lenguaje de la bolsa</h1>
+    <p class="lead">Un cuestionario para empezar con lo básico. Si te equivocas, te explicamos por qué. Aquí no hay calificación que importe: se trata de aprender.</p>
+  </div>
+
+  <section>
+    <h2>Cómo se lee una vela japonesa</h2>
+    <div class="how">
+      <div><span id="ex1"></span><span><b>Vela verde:</b> el precio cerró más arriba de donde abrió.</span></div>
+      <div><span id="ex2"></span><span><b>Vela roja:</b> el precio cerró más abajo de donde abrió.</span></div>
+    </div>
+    <div class="tip">La línea fina de cada vela (la mecha) muestra el precio más alto y el más bajo del periodo. Los colores verde y rojo son una convención común; algunas plataformas usan otros.</div>
+  </section>
+
+  <section>
+    <h2>Parte 1 · Vocabulario básico</h2>
+    <div id="v"></div>
+  </section>
+
+  <section>
+    <h2>Parte 2 · Lee la gráfica</h2>
+    <p class="lead" style="margin-bottom:6px">Cada dibujo muestra velas. Elige la respuesta que corresponde.</p>
+    <div id="g"></div>
+  </section>
+
+  <section>
+    <div class="score" id="score" aria-live="polite">Llevas 0 de 0 respondidas.</div>
+    <div class="dl noprint">
+      <button type="button" id="reset">Volver a empezar</button>
+      <button type="button" id="dlpdf">Descargar PDF</button>
+      <button type="button" id="dlimg">Descargar imagen</button>
+      <span id="dlmsg" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <p class="aviso">Contenido educativo; no es una recomendación de inversión. Las inversiones pueden subir o bajar y no hay rendimientos garantizados. Da Vinci Labs · Gestiona tu riqueza.</p>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var GREEN = "#2F9E7A", RED = "#D9604C", GREY = "#8A9A94", GOLD = "#C98A00";
+
+  function svg(data,line){
+    var W = 360, H = 190, s = '<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Gráfica de velas japonesas">';
+    function Y(v){ return 176-v*1.6; }
+    data.forEach(function(d,i){
+      var x = 22+i*27.5, up = d[3] >= d[0], col = up ? GREEN : RED;
+      var top = Y(Math.max(d[0],d[3])), h = Math.max(Math.abs(Y(d[0])-Y(d[3])),3);
+      s += '<line x1="'+x+'" x2="'+x+'" y1="'+Y(d[1])+'" y2="'+Y(d[2])+'" stroke="'+col+'" stroke-width="2"/>'+
+           '<rect x="'+(x-8)+'" y="'+top+'" width="16" height="'+h+'" fill="'+col+'" rx="1.5"/>';
+    });
+    if(line !== undefined) s += '<line x1="8" x2="352" y1="'+Y(line)+'" y2="'+Y(line)+'" stroke="'+GOLD+'" stroke-width="2.5" stroke-dasharray="7 5"/>';
+    return s+'</svg>';
+  }
+  function mini(up){
+    var col = up ? GREEN : RED;
+    return '<svg width="34" height="54" viewBox="0 0 34 54" aria-hidden="true"><line x1="17" x2="17" y1="4" y2="50" stroke="'+col+'" stroke-width="2.5"/><rect x="7" y="'+(up?14:16)+'" width="20" height="'+(up?26:24)+'" fill="'+col+'" rx="2"/></svg>';
+  }
+  $("ex1").innerHTML = mini(true); $("ex2").innerHTML = mini(false);
+
+  var A = [[20,26,18,24],[24,30,22,28],[28,29,24,25],[25,33,24,32],[32,38,30,36],[36,37,32,33],[33,41,32,40],[40,46,38,44],[44,45,40,41],[41,49,40,48],[48,55,46,53],[53,60,52,58]];
+  var B = [[80,82,74,76],[76,78,70,72],[72,76,71,75],[75,76,66,68],[68,70,62,64],[64,68,63,67],[67,68,58,60],[60,62,54,56],[56,60,55,59],[59,60,50,52],[52,54,46,48],[48,50,42,44]];
+  var C = [[60,62,52,54],[54,56,40,44],[44,56,42,54],[54,60,50,58],[58,59,46,48],[48,50,40,45],[45,57,44,56],[56,61,52,59],[59,60,47,49],[49,50,40,46],[46,58,45,57],[57,62,54,60]];
+  var D = [[50,58,48,56],[56,70,54,62],[62,64,52,54],[54,62,52,60],[60,70,58,63],[63,65,54,56],[56,66,55,65],[65,70,62,64],[64,66,54,56],[56,60,50,52],[52,64,51,63],[63,69,60,62]];
+  var E = [[40,50,38,48],[48,60,46,54],[54,56,46,48],[48,58,46,57],[57,60,52,53],[53,60,50,58],[58,60,54,56],[56,70,55,68],[68,76,66,74],[74,78,70,72],[72,82,71,80],[80,88,78,86]];
+  var F = [[50,54,46,52],[52,55,48,49],[49,53,46,51],[51,55,47,53],[53,54,46,47],[47,52,45,51],[51,55,48,54],[54,55,47,48],[48,53,46,52],[52,54,47,49],[49,55,47,53],[53,54,48,50]];
+
+  var V = [
+    ["¿Qué es la bolsa de valores?",[["Un mercado donde se compran y venden acciones y otros valores",1],["Un banco donde guardas tu dinero",0],["Una tienda en línea de productos",0],["Un seguro contra pérdidas",0]],"La bolsa de valores es un mercado donde las empresas salen al público para obtener recursos, y donde los inversionistas compran y venden esos valores entre sí."],
+    ["¿Qué es una acción?",[["Una pequeña parte de una empresa",1],["Un préstamo que le haces a la empresa",0],["Un seguro de vida",0],["Una moneda extranjera",0]],"Al comprar una acción te vuelves dueño de una pequeña parte de la empresa. Su precio puede subir o bajar, y algunas empresas reparten dividendos."],
+    ["¿Qué es un fondo de inversión?",[["Dinero de muchas personas que un gestor invierte en conjunto",1],["Una cuenta que garantiza un rendimiento fijo",0],["Una sola acción de una empresa",0],["Un préstamo del gobierno",0]],"En un fondo, muchas personas juntan su dinero y un gestor lo invierte según una estrategia. Cobra comisión y su rendimiento no está garantizado."],
+    ["¿Qué es un ETF?",[["Un fondo que cotiza en bolsa y replica un índice o una canasta de activos",1],["Una tarjeta de débito",0],["Una empresa que vende acciones",0],["Un impuesto sobre inversiones",0]],"Un ETF reúne muchos activos (por ejemplo, las empresas de un índice) y se compra y vende en bolsa como si fuera una acción. Lo arma un administrador que replica ese índice."],
+    ["¿Qué es un índice, como el S&P 500?",[["Una lista de empresas que sirve para medir su desempeño en conjunto",1],["Una empresa muy grande",0],["Un banco de inversión",0],["Una acción en particular",0]],"Un índice no se compra directamente: es una referencia. Los ETF y algunos fondos lo replican para que puedas invertir en esa canasta."],
+    ["¿Qué es el símbolo (ticker) de una acción?",[["Las letras que la identifican en la bolsa",1],["Su precio actual",0],["El nombre de su dueño",0],["Su dividendo",0]],"El símbolo es la clave corta con la que buscas una acción o un ETF en plataformas como TradingView."],
+    ["¿Qué es un dividendo?",[["Una parte de las ganancias que algunas empresas reparten a sus accionistas",1],["Una comisión del broker",0],["Un impuesto",0],["Una deuda de la empresa",0]],"No todas las empresas pagan dividendos y tampoco están garantizados: la empresa decide si los reparte."],
+    ["¿Qué permite una acción fraccionada?",[["Comprar solo una parte de una acción con menos dinero",1],["Vender más rápido",0],["No pagar nunca comisiones",0],["Asegurar una ganancia",0]],"Con acciones fraccionadas puedes empezar con montos pequeños. Su disponibilidad y sus costos dependen de la plataforma, así que revísalos."],
+    ["¿Para qué sirve practicar en un simulador?",[["Para aprender el funcionamiento sin arriesgar dinero real",1],["Para ganar dinero de verdad",0],["Porque es obligatorio antes de invertir",0],["Porque garantiza que no perderás",0]],"Un simulador enseña la mecánica. Lo que no enseña del todo son las emociones: con dinero real se siente distinto ganar y perder."],
+    ["Si una acción subió mucho el año pasado, ¿asegura que subirá este año?",[["No, los rendimientos pasados no garantizan los futuros",1],["Sí, la tendencia siempre continúa",0],["Sí, si es una empresa grande",0],["Solo si es en pesos",0]],"Nadie puede asegurar lo que hará el precio. Por eso se estudia la empresa, se diversifica y se invierte un monto que no afecte tu paz."]
+  ];
+  var G = [
+    ["¿Qué tendencia ves en esta gráfica?",A,undefined,[["Alcista",1],["Bajista",0],["Lateral",0]],"Es alcista: cada máximo y cada mínimo son más altos que los anteriores, y dominan las velas verdes. El precio sube."],
+    ["¿Qué tendencia ves en esta gráfica?",B,undefined,[["Alcista",0],["Bajista",1],["Lateral",0]],"Es bajista: cada máximo y cada mínimo son más bajos que los anteriores, y dominan las velas rojas. El precio baja."],
+    ["¿Qué tendencia ves en esta gráfica?",F,undefined,[["Alcista",0],["Bajista",0],["Lateral",1]],"Es lateral: el precio se mueve en un rango, sin subir ni bajar de forma clara."],
+    ["¿Qué representa la línea punteada?",C,40,[["Soporte",1],["Resistencia",0],["Ruptura",0]],"Es un soporte: un nivel donde el precio se ha detenido y rebotado hacia arriba varias veces, como un piso."],
+    ["¿Qué representa la línea punteada?",D,70,[["Soporte",0],["Resistencia",1],["Ruptura",0]],"Es una resistencia: un nivel donde el precio sube, se detiene y regresa, como un techo."],
+    ["El precio rebotó varias veces en la línea y luego la cruzó hacia arriba con fuerza. ¿Cómo se llama eso?",E,60,[["Ruptura",1],["Soporte",0],["Lateral",0]],"Es una ruptura: el precio atraviesa una resistencia (o un soporte) y cambia de camino. Suele confirmarse con más volumen; a veces resulta una falsa ruptura, por eso se observa con cuidado."]
+  ];
+
+  var total = V.length+G.length, answered = 0, correct = 0;
+  function shuffle(a){ a = a.slice(); for(var i=a.length-1;i>0;i--){ var j = Math.floor(Math.random()*(i+1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function card(text,opts,exp,graphic){
+    var d = document.createElement("div"); d.className = "q";
+    d.innerHTML = '<div class="t">'+text+'</div>'+(graphic||"")+'<div class="opts"></div><div class="fb" hidden></div>';
+    var box = d.querySelector(".opts"), fb = d.querySelector(".fb"), done = false;
+    shuffle(opts).forEach(function(o){
+      var b = document.createElement("button"); b.type = "button"; b.textContent = o[0]; b.dataset.ok = o[1];
+      b.addEventListener("click",function(){
+        if(done) return; done = true; answered++;
+        var good = o[1] === 1; if(good) correct++;
+        box.querySelectorAll("button").forEach(function(x){ x.disabled = true; if(x.dataset.ok === "1") x.classList.add("ok"); });
+        if(!good) b.classList.add("no");
+        fb.hidden = false;
+        fb.innerHTML = (good ? '<b class="ok">¡Correcto!</b> ' : '<b class="no">Todavía no.</b> ')+exp;
+        $("score").textContent = "Llevas "+correct+" correctas de "+answered+" respondidas ("+total+" en total).";
+      });
+      box.appendChild(b);
+    });
+    return d;
+  }
+  function render(){
+    answered = 0; correct = 0; $("score").textContent = "Llevas 0 de 0 respondidas.";
+    $("v").innerHTML = ""; $("g").innerHTML = "";
+    V.forEach(function(q){ $("v").appendChild(card(q[0],q[1],q[2])); });
+    G.forEach(function(q){ $("g").appendChild(card(q[0],q[3],q[4],svg(q[1],q[2]))); });
+  }
+  $("reset").addEventListener("click",render);
+  render();
+
+  var msg = $("dlmsg");
+  function capture(done){
+    if(!window.html2canvas){ msg.textContent = "No se pudo cargar el descargador. Revisa tu conexión."; return; }
+    msg.textContent = "Preparando…";
+    html2canvas(document.querySelector("main"),{
+      scale:2,
+      backgroundColor:getComputedStyle(document.body).backgroundColor,
+      ignoreElements:function(n){ return n.classList && n.classList.contains("noprint"); }
+    }).then(function(cv){ msg.textContent = ""; done(cv); })
+      .catch(function(){ msg.textContent = "No se pudo generar la descarga."; });
+  }
+  function save(url,name){
+    var a = document.createElement("a"); a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  $("dlimg").addEventListener("click",function(){
+    capture(function(cv){ save(cv.toDataURL("image/png"),"lenguaje-de-la-bolsa.png"); });
+  });
+  $("dlpdf").addEventListener("click",function(){
+    capture(function(cv){
+      var J = window.jspdf && window.jspdf.jsPDF;
+      if(!J){ msg.textContent = "No se pudo cargar el generador de PDF."; return; }
+      var pdf = new J({unit:"pt",format:"a4"});
+      var pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight();
+      var sliceH = Math.floor(cv.width*ph/pw), y = 0, first = true;
+      while(y < cv.height){
+        var h = Math.min(sliceH, cv.height-y);
+        var s = document.createElement("canvas"); s.width = cv.width; s.height = h;
+        s.getContext("2d").drawImage(cv,0,y,cv.width,h,0,0,cv.width,h);
+        if(!first) pdf.addPage();
+        pdf.addImage(s.toDataURL("image/jpeg",0.92),"JPEG",0,0,pw,h*pw/cv.width);
+        first = false; y += h;
+      }
+      pdf.save("lenguaje-de-la-bolsa.pdf");
+    });
+  });
+})();
+</script>
+</body>
+</html>

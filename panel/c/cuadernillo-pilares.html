@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Los 7 pilares de la riqueza · Cuadernillo Gestiona tu riqueza</title>
+<style>
+:root{
+  --paper:#F5F6F3; --ink:#172B2A; --muted:#55645F; --line:#D3D9D1; --field:#FFFFFF;
+  --accent:#C98A00; --accent-soft:#F6E7BE; --good:#2F6F5E;
+  --serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#101A19; --ink:#EDF1EC; --muted:#A3B1AB; --line:#2A3A37; --field:#172523; --accent:#E5A92A; --accent-soft:#3A3014; --good:#7CC4AF;}
+}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;color:var(--ink);font:17px/1.55 var(--sans);background:var(--paper)}
+main{max-width:760px;margin:0 auto;padding:36px 20px 60px}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0}
+h1{font-size:2.1rem} h2{font-size:1.4rem;margin-bottom:6px} h3{font-size:1.2rem}
+.kicker{font:600 .8rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.hero{border-bottom:2px solid var(--ink);padding-bottom:22px}
+.lead{color:var(--muted);margin:8px 0 0;max-width:60ch}
+.frase{margin:22px 0 4px;padding:22px 18px;border:2px solid var(--accent);background:var(--accent-soft);text-align:center}
+.frase p{font:700 1.7rem/1.2 var(--serif);margin:0}
+.frase label{margin-top:12px;font-size:.85rem;color:var(--muted)}
+.frase input{max-width:260px;margin:4px auto 0;text-align:center}
+section{padding:26px 0 6px}
+label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:3px}
+input[type=number],input[type=text]{width:100%;font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px 10px}
+input:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+button{font:600 .95rem var(--sans);border:2px solid var(--ink);background:transparent;color:var(--ink);padding:8px 14px;border-radius:4px;cursor:pointer}
+button:hover{background:var(--ink);color:var(--paper)}
+.p{border-top:1px solid var(--line);padding:18px 0}
+.p-head{display:flex;align-items:baseline;gap:10px}
+.num{font:700 .8rem var(--sans);background:var(--ink);color:var(--paper);border-radius:3px;padding:2px 8px}
+.ctx{margin:6px 0 0}
+.ej{margin:6px 0 0;color:var(--muted);font-size:.95rem} .ej b{color:var(--ink)}
+.q{margin:8px 0 0;font-style:italic;color:var(--muted);font-size:.95rem}
+.sc{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px;max-width:420px}
+.wheel{display:flex;justify-content:center;margin:10px 0}
+canvas{width:100%;max-width:340px;height:auto}
+.legend{display:flex;gap:20px;justify-content:center;font-size:.9rem;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.res{color:var(--muted);margin:8px 0 0} .res b{color:var(--ink)}
+.dl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+#dlmsg{color:var(--muted);font-size:.9rem}
+.aviso{border-top:1px solid var(--line);margin-top:28px;padding-top:14px;color:var(--muted);font-size:.88rem}
+@media print{html,body{background:#fff;color:#000}.noprint{display:none!important}main{padding:0;max-width:none}.p{break-inside:avoid}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style id="pop">
+:root{color-scheme:light;--paper:#fffaf0;--ink:#1b1f3b;--muted:#4d5274;--line:#e3dccb;--field:#fff;--accent:#ff9f1c;--accent-soft:#fff1b8;--accent-ink:#1b1f3b;--good:#2f9e68;--serif:'Archivo','Arial Black',system-ui,sans-serif;--sans:'DM Sans',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+html,body{background:var(--paper)}
+h1,h2,h3{font-family:var(--serif);font-weight:900;letter-spacing:-.01em}
+.kicker{color:#c8372d}
+.hero{background:#ffd447;border:2.5px solid var(--ink);border-radius:24px;box-shadow:6px 6px 0 var(--ink);padding:22px;margin-bottom:8px}
+.hero .lead{color:var(--ink)}
+.hero svg{color:var(--ink)}
+.tip,.frase{border:2.5px solid var(--ink)!important;border-radius:18px;box-shadow:4px 4px 0 var(--ink);background:#fff1b8}
+input[type=number],input[type=text],input[type=date],input[type=email],select,textarea{border:2px solid var(--ink);border-radius:12px;background:#fff;min-height:44px}
+button{border-width:2.5px;border-radius:12px;font-weight:700;box-shadow:3px 3px 0 var(--ink);background:#fff}
+button:hover{background:#ffd447;color:var(--ink)}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+section{border-color:var(--ink)}
+.hf{float:right;order:9;flex:none;width:150px;aspect-ratio:1;margin:0 0 10px 16px;display:grid;place-content:center;gap:4px;text-align:center;padding:10px;border:2.5px dashed var(--ink);border-radius:18px;background:rgba(255,255,255,.75);font-size:13px;line-height:1.3}
+.hf b{font:900 15px var(--serif)}
+@media(max-width:560px){.hf{float:none;width:120px;margin:0 0 12px}}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
+.hf-img{float:right;width:150px;height:auto;margin:0 0 10px 16px}
+@media(max-width:560px){.hf-img{float:none;display:block;width:120px;margin:0 0 12px}}
+</style>
+<style id="movil">@media screen and (max-width:759px){main{padding:12px 10px 56px}.hero{padding:18px 16px;border-radius:18px;box-shadow:4px 4px 0 var(--ink)}}</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <img class="hf-img" src="../../img/mascota-corazon.webp" alt="Mascota corazón" width="150" height="150">
+    <div class="kicker">Cuadernillo · Gestiona tu riqueza</div>
+    <h1>Los 7 pilares de la riqueza</h1>
+    <p class="lead">La riqueza no es solo dinero. Ya tienes más de lo que crees; aquí lo ves y lo pones en perspectiva.</p>
+    <div class="frase">
+      <p id="frase">Yo soy un acumulador de riqueza</p>
+      <label for="alias">Escribe tu alias o nombre</label>
+      <input id="alias" type="text" placeholder="ej. Jhon">
+    </div>
+  </div>
+
+  <section>
+    <h2>Mi calificación del 1 al 10</h2>
+    <p class="res">Sin juzgarte: es una foto de hoy. Algunas cosas llevan tiempo, así que esta calificación va subiendo conforme tomas acción. Puedes volver a calificarte cada mes.</p>
+    <div id="pillars"></div>
+  </section>
+
+  <section>
+    <h2>Mi rueda de la riqueza</h2>
+    <div class="wheel"><canvas id="cv" width="680" height="680" aria-label="Rueda de los 7 pilares"></canvas></div>
+    <div style="max-width:260px;margin:0 auto"><label for="fecha">Fecha de esta calificación</label><input id="fecha" type="text" placeholder="ej. diciembre 2026"></div>
+    <p class="res" id="resumen" aria-live="polite"></p>
+  </section>
+
+  <section>
+    <h2>Mi primer paso</h2>
+    <label for="paso">El pilar que quiero fortalecer primero y mi acción de esta semana</label>
+    <input id="paso" type="text">
+    <div class="dl noprint">
+      <button type="button" id="dlpdf">Descargar PDF</button>
+      <button type="button" id="dlimg">Descargar imagen</button>
+      <span id="dlmsg" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <p class="aviso">Ejercicio de reflexión personal; no es una evaluación profesional. Da Vinci Labs · Gestiona tu riqueza.</p>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var P = [
+    {n:"Paz",s:"Paz",c:"La calma con la que tomas decisiones, sin que el miedo o la prisa las dominen.",e:"En lugar de abrir el celular apenas despiertas, dedica diez minutos a respirar, caminar o estar en silencio.",q:"¿Qué tan en paz me siento con mi vida hoy?"},
+    {n:"Salud y energía",s:"Salud",c:"Te da energía y te da tiempo: un cuerpo sano rinde más y te permite disfrutar lo que construyes.",e:"En lugar de ver videos sin parar, usa ese tiempo para un deporte o una caminata. Es usar tu riqueza con sabiduría.",q:"¿Cómo está mi energía, mi sueño y mi cuerpo?"},
+    {n:"Amor y relaciones",s:"Amor",c:"Empieza por amarte a ti: la capacidad de amar a alguien más nace de cómo te tratas. Después vienen las personas que te apoyan y a las que tú apoyas.",e:"Tratarte con respeto: descansar, cuidar tu salud y hablarte bien. Luego, una comida sin celular con tu familia o una llamada a quien siempre te echa porras.",q:"¿Cómo me trato a mí mismo y cómo cuido a quienes quiero?"},
+    {n:"Conocimiento",s:"Conocimiento",c:"Te da herramientas y dominio propio: al conocerte a ti mismo y aprender, puedes tomar mejores decisiones.",e:"Cambia veinte minutos de scroll al día por leer, escuchar un curso o practicar algo que te sirva, y date cuenta de qué te mueve y qué te frena.",q:"¿Me conozco y estoy aprendiendo algo útil de manera constante?"},
+    {n:"Propósito",s:"Propósito",c:"El motor de lo que haces, con el legado de transmitir lo que aprendes.",e:"Escribe en una frase para quién y por qué lo haces, y comparte algo que aprendiste con otra persona.",q:"¿Tengo claro para qué quiero acumular?"},
+    {n:"Libertad financiera",s:"Libertad",c:"Que tu dinero te dé opciones: orden, fondos de riesgo y activos que crecen poco a poco.",e:"Aparta primero, antes de gastar, y anota tus gastos hormiga durante una semana.",q:"¿Qué tan cubierta tengo mi base financiera?"},
+    {n:"Logros y cumplimientos",s:"Logros",c:"El sentimiento de ver que lo que haces va dando resultados y enriqueciendo tu vida.",e:"Cada semana anota un logro, por pequeño que sea, y celébralo.",q:"¿Reconozco y celebro mis avances?"}
+  ];
+  var box = $("pillars");
+  P.forEach(function(p,i){
+    var d = document.createElement("div"); d.className = "p";
+    d.innerHTML = '<div class="p-head"><span class="num">'+(i+1)+'</span><h3>'+p.n+'</h3></div>'+
+      '<p class="ctx">'+p.c+'</p><p class="ej"><b>Ejemplo:</b> '+p.e+'</p><p class="q">'+p.q+'</p>'+
+      '<div class="sc"><div><label>Mi calificación (1 a 10)</label><input type="number" inputmode="numeric" min="1" max="10" data-i="'+i+'" data-k="a"></div></div>';
+    box.appendChild(d);
+  });
+  var V = P.map(function(){ return {a:0,b:0}; });
+  function val(x){ var v = parseFloat(x); return isFinite(v) ? Math.max(0,Math.min(10,v)) : 0; }
+
+  function css(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+  function draw(){
+    var cv = $("cv"), g = cv.getContext("2d"), W = cv.width, c = W/2, R = W*0.31, N = P.length;
+    g.clearRect(0,0,W,W);
+    function pt(i,r){ var a = -Math.PI/2 + i*2*Math.PI/N; return [c+Math.cos(a)*r, c+Math.sin(a)*r]; }
+    g.lineWidth = 2; g.strokeStyle = css("--line");
+    [2,4,6,8,10].forEach(function(k){
+      g.beginPath();
+      for(var i=0;i<=N;i++){ var q = pt(i%N,R*k/10); i ? g.lineTo(q[0],q[1]) : g.moveTo(q[0],q[1]); }
+      g.stroke();
+    });
+    for(var i=0;i<N;i++){ var q = pt(i,R); g.beginPath(); g.moveTo(c,c); g.lineTo(q[0],q[1]); g.stroke(); }
+    g.fillStyle = css("--ink"); g.font = "600 26px system-ui, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle";
+    for(i=0;i<N;i++){ var t = pt(i,R+52); g.fillText(P[i].s,t[0],t[1]); }
+    function poly(key,color){
+      var any = V.some(function(v){ return v[key] > 0; }); if(!any) return;
+      g.beginPath();
+      for(var i=0;i<=N;i++){ var q = pt(i%N,R*V[i%N][key]/10); i ? g.lineTo(q[0],q[1]) : g.moveTo(q[0],q[1]); }
+      g.closePath(); g.globalAlpha = .22; g.fillStyle = color; g.fill(); g.globalAlpha = 1;
+      g.lineWidth = 4; g.strokeStyle = color; g.stroke();
+    }
+    poly("a",css("--accent"));
+  }
+  function resumen(){
+    var done = V.filter(function(v){ return v.a > 0; });
+    var el = $("resumen");
+    if(!done.length){ el.textContent = "Califica tus pilares para ver tu rueda."; return; }
+    var low = 0; V.forEach(function(v,i){ if(v.a > 0 && (V[low].a === 0 || v.a < V[low].a)) low = i; });
+    var avg = done.reduce(function(s,v){ return s+v.a; },0)/done.length;
+    el.innerHTML = "Tu promedio es <b>"+avg.toFixed(1)+"</b>. Tu pilar con más espacio para crecer es <b>"+P[low].n.toLowerCase()+"</b>.";
+  }
+  box.addEventListener("input",function(e){
+    var t = e.target, i = t.getAttribute("data-i"); if(i === null) return;
+    V[i][t.getAttribute("data-k")] = val(t.value); draw(); resumen();
+  });
+  $("alias").addEventListener("input",function(){
+    var a = this.value.trim();
+    $("frase").textContent = a ? "Yo, "+a+", soy un acumulador de riqueza" : "Yo soy un acumulador de riqueza";
+  });
+
+  var msg = $("dlmsg");
+  function capture(done){
+    if(!window.html2canvas){ msg.textContent = "No se pudo cargar el descargador. Revisa tu conexión."; return; }
+    msg.textContent = "Preparando…";
+    html2canvas(document.querySelector("main"),{
+      scale:2,
+      backgroundColor:getComputedStyle(document.body).backgroundColor,
+      ignoreElements:function(n){ return n.classList && n.classList.contains("noprint"); }
+    }).then(function(c){ msg.textContent = ""; done(c); })
+      .catch(function(){ msg.textContent = "No se pudo generar la descarga."; });
+  }
+  function save(url,name){
+    var a = document.createElement("a"); a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  $("dlimg").addEventListener("click",function(){
+    capture(function(c){ save(c.toDataURL("image/png"),"mis-7-pilares.png"); });
+  });
+  $("dlpdf").addEventListener("click",function(){
+    capture(function(c){
+      var J = window.jspdf && window.jspdf.jsPDF;
+      if(!J){ msg.textContent = "No se pudo cargar el generador de PDF."; return; }
+      var pdf = new J({unit:"pt",format:"a4"});
+      var pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight();
+      var sliceH = Math.floor(c.width*ph/pw), y = 0, first = true;
+      while(y < c.height){
+        var h = Math.min(sliceH, c.height-y);
+        var s = document.createElement("canvas"); s.width = c.width; s.height = h;
+        s.getContext("2d").drawImage(c,0,y,c.width,h,0,0,c.width,h);
+        if(!first) pdf.addPage();
+        pdf.addImage(s.toDataURL("image/jpeg",0.92),"JPEG",0,0,pw,h*pw/c.width);
+        first = false; y += h;
+      }
+      pdf.save("mis-7-pilares.pdf");
+    });
+  });
+  draw(); resumen();
+})();
+</script>
+</body>
+</html>

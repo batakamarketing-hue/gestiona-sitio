@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flujo de caja, activos y pasivos · Cuadernillo Gestiona tu riqueza</title>
+<style>
+:root{
+  --paper:#F5F6F3; --ink:#172B2A; --muted:#55645F; --line:#D3D9D1; --field:#FFFFFF;
+  --accent:#C98A00; --accent-soft:#F6E7BE; --good:#2F6F5E; --bad:#9B2C1F;
+  --serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#101A19; --ink:#EDF1EC; --muted:#A3B1AB; --line:#2A3A37; --field:#172523; --accent:#E5A92A; --accent-soft:#3A3014; --good:#7CC4AF; --bad:#F0907F;}
+}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;color:var(--ink);font:17px/1.55 var(--sans);background:var(--paper)}
+main{max-width:760px;margin:0 auto;padding:36px 20px 60px}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0}
+h1{font-size:2.1rem} h2{font-size:1.4rem;margin-bottom:6px}
+.kicker{font:600 .8rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.hero{border-bottom:2px solid var(--ink);padding-bottom:22px}
+.lead{color:var(--muted);margin:8px 0 0;max-width:60ch}
+section{padding:28px 0 6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 16px;margin-top:10px}
+label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:3px}
+input[type=number],input[type=text],select{width:100%;font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px 10px}
+input:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+button{font:600 .95rem var(--sans);border:2px solid var(--ink);background:transparent;color:var(--ink);padding:7px 12px;border-radius:4px;cursor:pointer}
+button:hover{background:var(--ink);color:var(--paper)}
+.tip{background:var(--accent-soft);border-left:5px solid var(--accent);padding:12px 16px;margin:14px 0}
+.res{color:var(--muted);margin:8px 0 0} .res b{color:var(--ink);font-variant-numeric:tabular-nums}
+.big{font-family:var(--serif);font-size:1.7rem;font-weight:700;font-variant-numeric:tabular-nums}
+.pos{color:var(--good)} .neg{color:var(--bad)}
+.flow{display:flex;align-items:stretch;gap:8px;margin:16px 0}
+.fbox{flex:1;border:2px solid var(--ink);border-radius:6px;padding:12px;text-align:center}
+.fbox b{display:block;font:700 1.15rem var(--serif)} .fbox span{font-size:.88rem;color:var(--muted)}
+.fbox.a{border-color:var(--good)} .fbox.a b{color:var(--good)}
+.fbox.p{border-color:var(--bad)} .fbox.p b{color:var(--bad)}
+.arr{align-self:center;font-size:1.8rem;font-weight:700;color:var(--muted)}
+.card{border-top:1px solid var(--line);padding:12px 0}
+.card .q{font-weight:600}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.fb{margin:8px 0 0;font-size:.92rem;color:var(--muted)}
+.fb.ok{color:var(--good)} .fb.no{color:var(--bad)}
+.row2{display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-top:8px}
+.dl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+#dlmsg{color:var(--muted);font-size:.9rem}
+.aviso{border-top:1px solid var(--line);margin-top:28px;padding-top:14px;color:var(--muted);font-size:.88rem}
+@media print{html,body{background:#fff;color:#000}.noprint{display:none!important}main{padding:0;max-width:none}.card{break-inside:avoid}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style id="pop">
+:root{color-scheme:light;--paper:#fffaf0;--ink:#1b1f3b;--muted:#4d5274;--line:#e3dccb;--field:#fff;--accent:#ff9f1c;--accent-soft:#fff1b8;--accent-ink:#1b1f3b;--good:#2f9e68;--serif:'Archivo','Arial Black',system-ui,sans-serif;--sans:'DM Sans',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+html,body{background:var(--paper)}
+h1,h2,h3{font-family:var(--serif);font-weight:900;letter-spacing:-.01em}
+.kicker{color:#c8372d}
+.hero{background:#ffd447;border:2.5px solid var(--ink);border-radius:24px;box-shadow:6px 6px 0 var(--ink);padding:22px;margin-bottom:8px}
+.hero .lead{color:var(--ink)}
+.hero svg{color:var(--ink)}
+.tip,.frase{border:2.5px solid var(--ink)!important;border-radius:18px;box-shadow:4px 4px 0 var(--ink);background:#fff1b8}
+input[type=number],input[type=text],input[type=date],input[type=email],select,textarea{border:2px solid var(--ink);border-radius:12px;background:#fff;min-height:44px}
+button{border-width:2.5px;border-radius:12px;font-weight:700;box-shadow:3px 3px 0 var(--ink);background:#fff}
+button:hover{background:#ffd447;color:var(--ink)}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+section{border-color:var(--ink)}
+.hf{float:right;order:9;flex:none;width:150px;aspect-ratio:1;margin:0 0 10px 16px;display:grid;place-content:center;gap:4px;text-align:center;padding:10px;border:2.5px dashed var(--ink);border-radius:18px;background:rgba(255,255,255,.75);font-size:13px;line-height:1.3}
+.hf b{font:900 15px var(--serif)}
+@media(max-width:560px){.hf{float:none;width:120px;margin:0 0 12px}}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
+</style>
+<style id="movil">@media screen and (max-width:759px){main{padding:12px 10px 56px}.hero{padding:18px 16px;border-radius:18px;box-shadow:4px 4px 0 var(--ink)}}</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <div class="kicker">Cuadernillo · Gestiona tu riqueza</div>
+    <h1>Flujo de caja, activos y pasivos</h1>
+    <p class="lead">Dos preguntas sencillas: ¿cuánto entra y cuánto sale? Y, de lo que tengo o compro, ¿me pone dinero en el bolsillo o me lo quita?</p>
+  </div>
+
+  <section>
+    <h2>1. Mi flujo de caja</h2>
+    <p class="res">Lo que entra cada mes, menos lo que sale. Escribe tus montos aproximados.</p>
+    <div id="gtr-banner"></div>
+    <div class="grid">
+      <div><label for="i1">Ingreso principal (MXN)</label><input id="i1" type="number" inputmode="decimal" min="0"></div>
+      <div><label for="i2">Otros ingresos (MXN)</label><input id="i2" type="number" inputmode="decimal" min="0"></div>
+      <div><label for="g1">Gastos básicos</label><input id="g1" type="number" inputmode="decimal" min="0"></div>
+      <div><label for="g2">Gastos sociales</label><input id="g2" type="number" inputmode="decimal" min="0"></div>
+      <div><label for="g3">Gastos recreativos</label><input id="g3" type="number" inputmode="decimal" min="0"></div>
+      <div><label for="g5">Gastos hormiga</label><input id="g5" type="number" inputmode="decimal" min="0"></div>
+      <div><label for="g4">Pagos de deudas</label><input id="g4" type="number" inputmode="decimal" min="0"></div>
+    </div>
+    <div aria-live="polite" style="margin-top:14px">
+      <div class="res">Cada mes me queda</div>
+      <div class="big" id="queda">—</div>
+      <p class="res" id="qmsg"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Activo o pasivo, en una frase</h2>
+    <div class="flow" aria-hidden="false">
+      <div class="fbox a"><b>Activo</b><span>Pone dinero en mi bolsillo</span></div>
+      <div class="arr">→</div>
+      <div class="fbox"><b>Yo</b><span>mi bolsillo</span></div>
+      <div class="arr">→</div>
+      <div class="fbox p"><b>Pasivo</b><span>Saca dinero de mi bolsillo</span></div>
+    </div>
+    <div class="tip">Pregúntate: <b>¿esto me deja dinero cada mes o me lo quita?</b> Algunas cosas dependen de cómo las uses, y eso también es parte del aprendizaje. Ningún activo tiene el rendimiento garantizado.</div>
+  </section>
+
+  <section>
+    <h2>3. Juego: ¿activo, pasivo o depende?</h2>
+    <p class="res" id="score">Elige una opción en cada tarjeta.</p>
+    <div id="game"></div>
+  </section>
+
+  <section>
+    <h2>4. Mi lista</h2>
+    <h3 style="font-size:1.05rem;margin-top:8px">Activos que tengo o quiero tener</h3>
+    <div id="act"></div>
+    <h3 style="font-size:1.05rem;margin-top:16px">Pasivos que tengo</h3>
+    <div id="pas"></div>
+    <div aria-live="polite" style="margin-top:14px">
+      <p class="res">Mis activos me dejan <b id="ta">$0</b> al mes · mis pasivos me cuestan <b id="tp">$0</b> al mes</p>
+      <p class="res">Balance de mis listas: <b id="tb">$0</b> al mes</p>
+    </div>
+    <p class="res">Si hoy no tienes activos, no pasa nada: el primero puede ser tu conocimiento y tu primera inversión pequeña.</p>
+  </section>
+
+  <section>
+    <h2>5. El Buen Fin: ¿ahorro o gasto?</h2>
+    <div class="tip">Una oferta solo es ahorro si ya ibas a comprar eso. Si no, es un gasto nuevo con descuento. Antes de pagar pregúntate: ¿lo necesitaba antes de la oferta? ¿Es activo o pasivo? ¿De qué apartado sale el dinero? ¿Lo compraría sin el descuento?</div>
+    <div class="grid">
+      <div><label for="bp">Precio normal (MXN)</label><input id="bp" type="number" inputmode="decimal" min="0" value="5000"></div>
+      <div><label for="bd">Descuento (%)</label><input id="bd" type="number" inputmode="decimal" min="0" max="100" value="30"></div>
+      <div><label for="bs">¿Ya lo tenía planeado antes de la oferta?</label><select id="bs"><option value="si">Sí</option><option value="no">No</option></select></div>
+    </div>
+    <p class="res" id="bres" aria-live="polite"></p>
+  </section>
+
+  <section>
+    <h2>6. Mi compromiso</h2>
+    <label for="comp">Un activo que quiero empezar a construir y un pasivo que voy a reducir</label>
+    <input id="comp" type="text">
+    <div class="dl noprint">
+      <button type="button" id="dlpdf">Descargar PDF</button>
+      <button type="button" id="dlimg">Descargar imagen</button>
+      <span id="dlmsg" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <p class="aviso">Contenido educativo con ejemplos; no es una recomendación personalizada de inversión. Las inversiones pueden subir o bajar. Da Vinci Labs · Gestiona tu riqueza.</p>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+/* Gestiona tu riqueza · lectura de Mi dinero (solo lectura, en tu navegador).
+   Lee el archivo de progreso de Mi dinero desde este mismo navegador (localStorage)
+   o desde el archivo .json que la persona sube. No envía nada a ningún servidor. */
+(function(){
+  var KEY = "gtr_mi_dinero_v2", datos = null, origen = "";
+  function p2(n){ return (n < 10 ? "0" : "")+n; }
+  function iso(d){ return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate()); }
+  function mk(f){ return f.slice(0,7); }
+  function num(x){ var v = parseFloat(x); return isFinite(v) && v > 0 ? v : 0; }
+  function valido(d){ return d && typeof d === "object" && Array.isArray(d.movs) && d.movs.length >= 0; }
+  function leerLocal(){ try{ var d = JSON.parse(localStorage.getItem(KEY)); return valido(d) ? d : null; }catch(e){ return null; } }
+  function cargar(){ if(!datos){ datos = leerLocal(); if(datos) origen = "navegador"; } return datos; }
+
+  function mesesAtras(n){ var h = new Date(), o = []; for(var i=0;i<n;i++){ var d = new Date(h.getFullYear(), h.getMonth()-i, 1); o.push(d.getFullYear()+"-"+p2(d.getMonth()+1)); } return o; }
+
+  function resumen(){
+    var d = cargar(); if(!d) return null;
+    var cfg = d.cfg || {}, movs = d.movs.filter(function(m){ return m && typeof m.f === "string"; });
+    function suma(filtro){ var s = 0; movs.forEach(function(m){ if(filtro(m)) s += num(m.m); }); return s; }
+    function mes(k){
+      var o = {ing:suma(function(m){ return m.t === "ingreso" && mk(m.f) === k; }), n:0};
+      ["b","s","r","h"].forEach(function(c){ o[c] = suma(function(m){ return m.t === "gasto" && m.c === c && mk(m.f) === k; }); });
+      o.gas = o.b+o.s+o.r+o.h;
+      o.aportes = suma(function(m){ return m.t === "aporte" && mk(m.f) === k; });
+      o.ap = {};
+      ["f1","f2","inv"].forEach(function(c){ o.ap[c] = suma(function(m){ return m.t === "aporte" && m.c === c && mk(m.f) === k; }); });
+      o.n = movs.filter(function(m){ return mk(m.f) === k; }).length;
+      return o;
+    }
+    var hoyK = mk(iso(new Date())), act = mes(hoyK);
+    var ult = mesesAtras(3).map(mes).filter(function(x){ return x.n > 0; });
+    var prom = {ing:0,b:0,s:0,r:0,h:0,gas:0,meses:ult.length};
+    ult.forEach(function(x){ ["ing","b","s","r","h","gas"].forEach(function(k){ prom[k] += x[k]/ult.length; }); });
+    function saldo(c, ini){ return num(ini) + suma(function(m){ return m.t === "aporte" && m.c === c; }) - suma(function(m){ return m.t === "retiro" && m.c === c; }); }
+    var sal = {f1:saldo("f1",cfg.ini1), f2:saldo("f2",cfg.ini2), inv:saldo("inv",cfg.iniInv)};
+    var hace = new Date(); hace.setDate(hace.getDate()-28);
+    var ritmo = suma(function(m){ return m.t === "aporte" && m.f >= iso(hace); })/4;
+    return {alias:d.alias || "", origen:origen, cfg:cfg, mes:act, prom:prom, saldos:sal,
+            aportado:sal.f1+sal.f2+sal.inv, ritmoSemanal:ritmo, hayMovs:movs.length > 0};
+  }
+
+  /* Pone arriba de la página un aviso con: traer mis datos / subir mi archivo. */
+  function banner(opts){
+    var host = document.getElementById(opts.id || "gtr-banner"); if(!host) return;
+    if(!document.getElementById("gtr-css")){
+      var st = document.createElement("style"); st.id = "gtr-css";
+      st.textContent = ".gtr-b{background:var(--accent-soft,#F6E7BE);border-left:5px solid var(--accent,#C98A00);padding:12px 16px;margin:14px 0;font:.95rem/1.5 var(--sans,system-ui)}"+
+        ".gtr-b b{font-weight:700}.gtr-b .gtr-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}"+
+        ".gtr-b button,.gtr-b label.gtr-f{font:600 .9rem var(--sans,system-ui);border:2px solid var(--ink,#172B2A);background:transparent;color:var(--ink,#172B2A);padding:6px 12px;border-radius:4px;cursor:pointer}"+
+        ".gtr-b input[type=file]{display:none}.gtr-b a{color:inherit;font-weight:600}";
+      document.head.appendChild(st);
+    }
+    function pinta(msg){
+      var r = resumen(), h = '<div class="gtr-b noprint" role="status">';
+      if(r && r.hayMovs){
+        h += '<b>Tus datos de Mi dinero están disponibles'+(r.alias ? ', '+esc(r.alias) : '')+'.</b> '+(opts.texto || "Puedes traerlos aquí con un clic. Solo se leen, no se cambian.");
+        h += '<div class="gtr-a"><button type="button" id="gtr-usar">'+(opts.boton || "Traer mis datos")+'</button><span id="gtr-msg" aria-live="polite">'+(msg || "")+'</span></div>';
+      } else {
+        h += '<b>Aún no hay registros de Mi dinero en este navegador.</b> '+(opts.vacio || "Si ya llevas tu bitácora, súbela aquí. Si no, empieza en")+' <a href="cuadernillo-mi-dinero.html">Mi dinero</a>.';
+        h += '<div class="gtr-a"><label class="gtr-f">Subir mi archivo de Mi dinero<input type="file" id="gtr-file" accept=".json,application/json"></label><span id="gtr-msg" aria-live="polite">'+(msg || "")+'</span></div>';
+      }
+      host.innerHTML = h+'</div>';
+      var u = document.getElementById("gtr-usar"); if(u) u.addEventListener("click", function(){ opts.alUsar(resumen()); document.getElementById("gtr-msg").textContent = "Listo. Revisa los montos y ajusta lo que quieras."; });
+      var f = document.getElementById("gtr-file"); if(f) f.addEventListener("change", function(){
+        var file = f.files && f.files[0]; if(!file) return;
+        if(file.size > 5*1024*1024){ pinta("Ese archivo es muy grande."); return; }
+        var rd = new FileReader();
+        rd.onload = function(){
+          try{ var d = JSON.parse(rd.result); if(!valido(d) || d.tipo !== "mi-dinero") throw 0; datos = d; origen = "archivo"; pinta(); }
+          catch(e){ pinta("Ese archivo no es de Mi dinero."); }
+        };
+        rd.readAsText(file);
+      });
+    }
+    pinta();
+  }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  window.GTR = {resumen:resumen, banner:banner};
+})();
+</script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var mxn = new Intl.NumberFormat("es-MX",{style:"currency",currency:"MXN",maximumFractionDigits:0});
+  function num(x){ var v = parseFloat(x); return isFinite(v) && v > 0 ? v : 0; }
+
+  /* 1. Flujo de caja */
+  function flujo(){
+    var ing = num($("i1").value)+num($("i2").value);
+    var gas = num($("g1").value)+num($("g2").value)+num($("g3").value)+num($("g4").value)+num($("g5").value);
+    var q = ing-gas, el = $("queda");
+    el.textContent = ing||gas ? mxn.format(q) : "—";
+    el.className = "big "+(q<0?"neg":"pos");
+    $("qmsg").textContent = !(ing||gas) ? "" : (q < 0 ? "Gastas más de lo que entra. Empieza revisando tus gastos hormiga." : "Eso es lo que puedes repartir: tus fondos de riesgo e inversión.");
+  }
+  ["i1","i2","g1","g2","g3","g4","g5"].forEach(function(id){ $(id).addEventListener("input",flujo); });
+  GTR.banner({texto:"Puedes traer tu ingreso y tus gastos promedio de los últimos meses, ya separados por tipo.", boton:"Traer mi flujo de caja",
+    alUsar:function(r){
+      var p = r.prom; if(!p.meses){ return; }
+      $("i1").value = Math.round(p.ing) || ""; $("g1").value = Math.round(p.b) || ""; $("g2").value = Math.round(p.s) || "";
+      $("g3").value = Math.round(p.r) || ""; $("g5").value = Math.round(p.h) || ""; flujo();
+    }});
+
+  /* 3. Juego */
+  var cards = [
+    ["Acciones, fondos o ETF","a","Pueden generar ganancias o dividendos con el tiempo. Su valor sube y baja, y no hay rendimiento garantizado."],
+    ["Un departamento que rentas a alguien","a","La renta que cobras es dinero que entra cada mes, aunque tiene gastos y riesgos."],
+    ["Mesas y sillas que rentas para eventos","a","Te dejan ingresos cada vez que las rentas, y se pagan con el uso."],
+    ["Un negocio propio con clientes","a","Genera ingresos, aunque requiere tiempo, trabajo y cuidado."],
+    ["Un curso que sí aplicas para ganar más","d","Es un activo solo si lo usas y mejora tus ingresos. Si no lo aplicas, se queda en gasto."],
+    ["La casa donde vives","d","Te ahorra renta, pero cuesta mantenimiento, predial y servicios. Depende de cómo la veas y la uses."],
+    ["Un coche que usas solo para tus paseos","p","Te cuesta cada mes: seguro, gasolina, mantenimiento y pérdida de valor."],
+    ["Un coche con el que trabajas y cobras","d","Si te genera ingresos puede ser activo, siempre que sus ganancias superen sus gastos."],
+    ["Una tarjeta de crédito con saldo y intereses","p","Te cuesta dinero cada mes en intereses."],
+    ["Un celular nuevo a meses sin intereses","p","Es un gasto que se paga en cuotas y se desgasta con el tiempo."],
+    ["Suscripciones que ya no usas","p","Se llevan dinero cada mes sin darte nada a cambio."],
+    ["Un televisor en oferta del Buen Fin que no planeabas comprar","p","Es un gasto nuevo. No es ahorro si no lo ibas a comprar."]
+  ];
+  var tag = {a:"Activo",p:"Pasivo",d:"Depende"}, ans = {};
+  var game = $("game");
+  cards.forEach(function(c,i){
+    var d = document.createElement("div"); d.className = "card";
+    d.innerHTML = '<div class="q">'+c[0]+'</div><div class="opts noprint-hide">'+
+      ["a","p","d"].map(function(k){ return '<button type="button" data-i="'+i+'" data-k="'+k+'">'+tag[k]+'</button>'; }).join("")+
+      '</div><p class="fb" id="fb'+i+'"></p>';
+    game.appendChild(d);
+  });
+  game.addEventListener("click",function(e){
+    var b = e.target.closest("button"); if(!b) return;
+    var i = b.getAttribute("data-i"), k = b.getAttribute("data-k"), c = cards[i], f = $("fb"+i);
+    ans[i] = (k === c[1]);
+    f.className = "fb "+(ans[i] ? "ok" : "no");
+    f.textContent = (ans[i] ? "Correcto: " : "Más bien es "+tag[c[1]].toLowerCase()+": ")+c[2];
+    var n = Object.keys(ans).length, ok = Object.keys(ans).filter(function(x){ return ans[x]; }).length;
+    $("score").textContent = "Llevas "+ok+" aciertos de "+n+" respondidas ("+cards.length+" tarjetas).";
+  });
+
+  /* 4. Mi lista */
+  function rows(id,ph,cls){
+    var h = "";
+    for(var i=0;i<3;i++) h += '<div class="row2"><input type="text" placeholder="'+ph+'" aria-label="'+ph+'"><input type="number" inputmode="decimal" min="0" class="'+cls+'" placeholder="$ al mes" aria-label="Monto al mes"></div>';
+    $(id).innerHTML = h;
+  }
+  rows("act","Ej. mi inversión, mi renta, mi negocio","ma");
+  rows("pas","Ej. mi tarjeta, mis suscripciones","mp");
+  function listas(){
+    var a = 0, p = 0;
+    document.querySelectorAll(".ma").forEach(function(x){ a += num(x.value); });
+    document.querySelectorAll(".mp").forEach(function(x){ p += num(x.value); });
+    $("ta").textContent = mxn.format(a); $("tp").textContent = mxn.format(p); $("tb").textContent = mxn.format(a-p);
+  }
+  document.addEventListener("input",function(e){ if(e.target.classList.contains("ma")||e.target.classList.contains("mp")) listas(); });
+
+  /* 5. Buen Fin */
+  function bf(){
+    var p = num($("bp").value), d = Math.min(num($("bd").value),100), pag = p*(1-d/100), ah = p-pag, plan = $("bs").value === "si";
+    $("bres").innerHTML = "Pagarías <b>"+mxn.format(pag)+"</b>. El descuento es de <b>"+mxn.format(ah)+"</b>. "+
+      (plan ? "Como ya lo tenías planeado, el ahorro es real: <b>"+mxn.format(ah)+"</b>." : "Como no lo tenías planeado, no ahorraste: <b>gastaste "+mxn.format(pag)+"</b> que podrían haber ido a tus fondos de riesgo o a tu inversión.");
+  }
+  ["bp","bd","bs"].forEach(function(id){ $(id).addEventListener("input",bf); });
+
+  /* Descargas */
+  var msg = $("dlmsg");
+  function capture(done){
+    if(!window.html2canvas){ msg.textContent = "No se pudo cargar el descargador. Revisa tu conexión."; return; }
+    msg.textContent = "Preparando…";
+    html2canvas(document.querySelector("main"),{
+      scale:2,
+      backgroundColor:getComputedStyle(document.body).backgroundColor,
+      ignoreElements:function(n){ return n.classList && n.classList.contains("noprint"); }
+    }).then(function(c){ msg.textContent = ""; done(c); })
+      .catch(function(){ msg.textContent = "No se pudo generar la descarga."; });
+  }
+  function save(url,name){
+    var a = document.createElement("a"); a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  $("dlimg").addEventListener("click",function(){
+    capture(function(c){ save(c.toDataURL("image/png"),"flujo-activos-pasivos.png"); });
+  });
+  $("dlpdf").addEventListener("click",function(){
+    capture(function(c){
+      var P = window.jspdf && window.jspdf.jsPDF;
+      if(!P){ msg.textContent = "No se pudo cargar el generador de PDF."; return; }
+      var pdf = new P({unit:"pt",format:"a4"});
+      var pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight();
+      var sliceH = Math.floor(c.width*ph/pw), y = 0, first = true;
+      while(y < c.height){
+        var h = Math.min(sliceH, c.height-y);
+        var s = document.createElement("canvas"); s.width = c.width; s.height = h;
+        s.getContext("2d").drawImage(c,0,y,c.width,h,0,0,c.width,h);
+        if(!first) pdf.addPage();
+        pdf.addImage(s.toDataURL("image/jpeg",0.92),"JPEG",0,0,pw,h*pw/c.width);
+        first = false; y += h;
+      }
+      pdf.save("flujo-activos-pasivos.pdf");
+    });
+  });
+  flujo(); listas(); bf();
+})();
+</script>
+</body>
+</html>

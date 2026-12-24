@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis palabras y afirmaciones · Cuadernillo Gestiona tu riqueza</title>
+<style>
+:root{
+  --paper:#F5F6F3; --ink:#172B2A; --muted:#55645F; --line:#D3D9D1; --field:#FFFFFF;
+  --accent:#C98A00; --accent-soft:#F6E7BE; --good:#2F6F5E; --bad:#9B2C1F;
+  --serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#101A19; --ink:#EDF1EC; --muted:#A3B1AB; --line:#2A3A37; --field:#172523; --accent:#E5A92A; --accent-soft:#3A3014; --good:#7CC4AF; --bad:#F0907F;}
+}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;color:var(--ink);font:17px/1.55 var(--sans);background:var(--paper)}
+main{max-width:760px;margin:0 auto;padding:36px 20px 60px}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0}
+h1{font-size:2.1rem} h2{font-size:1.4rem;margin-bottom:6px}
+.kicker{font:600 .8rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.hero{border-bottom:2px solid var(--ink);padding-bottom:22px}
+.lead{color:var(--muted);margin:8px 0 0;max-width:60ch}
+section{padding:28px 0 6px}
+label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:3px}
+input[type=text],input[type=number],select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px 10px}
+textarea{resize:vertical}
+input:focus-visible,button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+button{font:600 .95rem var(--sans);border:2px solid var(--ink);background:transparent;color:var(--ink);padding:8px 14px;border-radius:4px;cursor:pointer}
+button:hover{background:var(--ink);color:var(--paper)}
+.tip{background:var(--accent-soft);border-left:5px solid var(--accent);padding:12px 16px;margin:14px 0}
+.cycle{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
+.step{flex:1 1 150px;border:2px solid var(--ink);border-radius:6px;padding:12px}
+.step b{display:block;font:700 1.05rem var(--serif)} .step span{font-size:.88rem;color:var(--muted)}
+.step small{display:block;font:700 .72rem var(--sans);color:var(--accent);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.loop{text-align:center;color:var(--muted);font-size:.95rem;margin:4px 0}
+.rule{margin:12px 0}
+.rule .v{padding:16px 18px;border-radius:4px;border:2px solid var(--good);border-left-width:8px;font:700 1.7rem/1.2 var(--serif);color:var(--good)}
+.rule .x{margin-top:8px;padding:2px 12px;font-size:.88rem;color:var(--muted);opacity:.65}
+.rule small{display:block;font:700 .75rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.pair{border-top:1px solid var(--line);padding:16px 0}
+.aff{color:var(--good);font:700 1.35rem/1.25 var(--serif);margin:0 0 4px}
+.blk{color:var(--muted);opacity:.65;font-size:.85rem;margin-bottom:10px}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;align-items:end}
+.chk{display:flex;align-items:center;gap:8px;font-size:.95rem;color:var(--ink);margin:0}
+.chk input{width:20px;height:20px;accent-color:var(--good)}
+.cust{border-top:1px solid var(--line);padding:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px 16px;margin-top:10px}
+.res{color:var(--muted);margin:8px 0 0} .res b{color:var(--ink);font-variant-numeric:tabular-nums}
+.dl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+#dlmsg{color:var(--muted);font-size:.9rem}
+.aviso{border-top:1px solid var(--line);margin-top:28px;padding-top:14px;color:var(--muted);font-size:.88rem}
+@media print{html,body{background:#fff;color:#000}.noprint{display:none!important}main{padding:0;max-width:none}.pair,.cust{break-inside:avoid}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style id="pop">
+:root{color-scheme:light;--paper:#fffaf0;--ink:#1b1f3b;--muted:#4d5274;--line:#e3dccb;--field:#fff;--accent:#ff9f1c;--accent-soft:#fff1b8;--accent-ink:#1b1f3b;--good:#2f9e68;--serif:'Archivo','Arial Black',system-ui,sans-serif;--sans:'DM Sans',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+html,body{background:var(--paper)}
+h1,h2,h3{font-family:var(--serif);font-weight:900;letter-spacing:-.01em}
+.kicker{color:#c8372d}
+.hero{background:#ffd447;border:2.5px solid var(--ink);border-radius:24px;box-shadow:6px 6px 0 var(--ink);padding:22px;margin-bottom:8px}
+.hero .lead{color:var(--ink)}
+.hero svg{color:var(--ink)}
+.tip,.frase{border:2.5px solid var(--ink)!important;border-radius:18px;box-shadow:4px 4px 0 var(--ink);background:#fff1b8}
+input[type=number],input[type=text],input[type=date],input[type=email],select,textarea{border:2px solid var(--ink);border-radius:12px;background:#fff;min-height:44px}
+button{border-width:2.5px;border-radius:12px;font-weight:700;box-shadow:3px 3px 0 var(--ink);background:#fff}
+button:hover{background:#ffd447;color:var(--ink)}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+section{border-color:var(--ink)}
+.hf{float:right;order:9;flex:none;width:150px;aspect-ratio:1;margin:0 0 10px 16px;display:grid;place-content:center;gap:4px;text-align:center;padding:10px;border:2.5px dashed var(--ink);border-radius:18px;background:rgba(255,255,255,.75);font-size:13px;line-height:1.3}
+.hf b{font:900 15px var(--serif)}
+@media(max-width:560px){.hf{float:none;width:120px;margin:0 0 12px}}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
+</style>
+<style id="movil">@media screen and (max-width:759px){main{padding:12px 10px 56px}.hero{padding:18px 16px;border-radius:18px;box-shadow:4px 4px 0 var(--ink)}}</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <div class="kicker">Cuadernillo · Gestiona tu riqueza</div>
+    <h1>Mis palabras y afirmaciones</h1>
+    <p class="lead">Las palabras que repetimos son muy sutiles, y muchas las heredamos sin darnos cuenta. Cambiarlas es la primera acción para acumular riqueza.</p>
+  </div>
+
+  <section>
+    <h2>Cómo se acumula riqueza</h2>
+    <div class="cycle">
+      <div class="step"><small>1</small><b>Conciencia</b><span>Ver que ya tengo algo para gestionar. El conocimiento abre los ojos.</span></div>
+      <div class="step"><small>2</small><b>Acción</b><span>Una acción primaria e inmediata: cambiar mis palabras, y con ellas mis hábitos.</span></div>
+      <div class="step"><small>3</small><b>Retroalimentación</b><span>Lo que parece un fracaso es aprendizaje. No le temo a actuar.</span></div>
+      <div class="step"><small>4</small><b>Resultados</b><span>Avances progresivos que me acercan a mi objetivo final.</span></div>
+    </div>
+    <p class="loop">↻ y el ciclo vuelve a empezar, cada vez mejor</p>
+    <div class="tip">Las palabras abren el camino y la acción lo recorre. Una afirmación sin acción se queda en deseo.</div>
+  </section>
+
+  <section>
+    <h2>La regla: afirma lo que ya eres</h2>
+    <div class="rule">
+      <div class="v"><small>Afirma lo que eres</small>“Soy próspero y abundante.”</div>
+      <div class="x"><small>Evita nombrar lo que dejas atrás</small>“Ya no soy pobre.”</div>
+    </div>
+    <p class="res">Sin “no”, “nunca” ni “ya no”: tu mente se queda con la palabra que nombras. Por ejemplo: “Todos los días voy de mejor en mejor.”</p>
+  </section>
+
+  <section>
+    <h2>Frases que escucho y cómo las cambio</h2>
+    <p class="res">Marca qué tanto te identificas con cada frase y cómo te sientes al decir la afirmación. Si te incomoda, no pasa nada: es información.</p>
+    <div id="pairs"></div>
+  </section>
+
+  <section>
+    <h2>Mis propias frases</h2>
+    <p class="res">Las palabras que más te marcan, y cómo las vas a decir ahora.</p>
+    <div id="custom"></div>
+  </section>
+
+  <section>
+    <h2>Mi zona de comodidad con el dinero</h2>
+    <div class="tip">Si hoy te sientes mal con cierta cantidad, ¿cómo vas a acumular más? La conciencia se eleva poco a poco, un peldaño a la vez.</div>
+    <div class="grid">
+      <div><label for="c1">Cantidad al mes con la que hoy me siento cómodo o en paz (MXN)</label><input id="c1" type="number" inputmode="decimal" min="0"></div>
+      <div><label for="c2">Cantidad al mes a partir de la cual empiezo a sentirme incómodo (MXN)</label><input id="c2" type="number" inputmode="decimal" min="0"></div>
+      <div><label for="c3">Cantidad al mes con la que quiero aprender a sentirme en paz (MXN)</label><input id="c3" type="number" inputmode="decimal" min="0"></div>
+    </div>
+    <p class="res" id="zona" aria-live="polite"></p>
+    <label for="sent" style="margin-top:12px">Cuando pienso en tener más dinero, me siento…</label>
+    <input id="sent" type="text" placeholder="ej. con culpa, con miedo, con emoción, en paz">
+  </section>
+
+  <section>
+    <h2>Mi compromiso</h2>
+    <p class="res">Las palabras que me comprometo a cambiar y a mantener:</p>
+    <div id="comp"></div>
+    <label for="decl" style="margin-top:12px">Mi declaración diaria</label>
+    <textarea id="decl" rows="3" placeholder="ej. Soy próspero y abundante. Todos los días voy de mejor en mejor."></textarea>
+    <div class="ctl" style="margin-top:10px">
+      <label class="chk"><input type="checkbox"> La digo al despertar</label>
+      <label class="chk"><input type="checkbox"> La digo durante el día</label>
+      <label class="chk"><input type="checkbox"> La digo antes de dormir</label>
+    </div>
+    <div class="dl noprint">
+      <button type="button" id="dlpdf">Descargar PDF</button>
+      <button type="button" id="dlimg">Descargar imagen</button>
+      <span id="dlmsg" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <p class="aviso">Ejercicio de reflexión personal con ejemplos; las afirmaciones funcionan mejor acompañadas de acciones. Da Vinci Labs · Gestiona tu riqueza.</p>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var mxn = new Intl.NumberFormat("es-MX",{style:"currency",currency:"MXN",maximumFractionDigits:0});
+  function num(x){ var v = parseFloat(x); return isFinite(v) && v > 0 ? v : 0; }
+  var pairs = [
+    ["Yo no tengo dinero","Yo sí tengo dinero y lo gestiono cada vez mejor"],
+    ["El dinero no alcanza","Mi dinero rinde y crece cada día"],
+    ["Los ricos son malos o ladrones","La riqueza en buenas manos hace mucho bien"],
+    ["Yo no merezco ganar más","Yo sí merezco prosperar y recibir el valor de mi trabajo"],
+    ["Yo no soy bueno con el dinero","Yo sí soy bueno con el dinero y cada día lo hago mejor"],
+    ["El dinero se va como agua","Dirijo mi dinero con intención"],
+    ["Es muy difícil salir adelante","Cada día encuentro una forma de avanzar"],
+    ["Soy pobre pero honrado","Soy honrado, próspero y abundante"]
+  ];
+  var sel1 = '<option value="">Elige…</option><option>Nada</option><option>Poco</option><option>Algo</option><option>Mucho</option>';
+  var sel2 = '<option value="">Elige…</option><option>Incómodo</option><option>Neutral</option><option>En paz</option>';
+  $("pairs").innerHTML = pairs.map(function(p){
+    return '<div class="pair"><div class="aff">“'+p[1]+'”</div><div class="blk">Frase que escucho: “'+p[0]+'”</div>'+
+      '<div class="ctl"><div><label>¿Qué tanto me identifico con la frase?</label><select>'+sel1+'</select></div>'+
+      '<div><label>Al decir mi afirmación me siento</label><select class="fe">'+sel2+'</select></div>'+
+      '<label class="chk"><input type="checkbox" class="ad"> La adopto</label></div></div>';
+  }).join("");
+  var c = "";
+  for(var i=0;i<3;i++) c += '<div class="cust"><div class="grid" style="margin-top:0"><div><label>Frase que me marca</label><input type="text"></div><div><label>Cómo la digo ahora (sin “no” ni “nunca”)</label><input type="text"></div><div><label>Cómo me hace sentir</label><input type="text"></div></div></div>';
+  $("custom").innerHTML = c;
+  var k = "";
+  for(i=0;i<3;i++) k += '<div class="grid" style="margin-top:8px"><div><label>Antes decía</label><input type="text"></div><div><label>Ahora digo</label><input type="text"></div></div>';
+  $("comp").innerHTML = k;
+
+  function zona(){
+    var a = num($("c1").value), b = num($("c2").value), d = num($("c3").value), el = $("zona");
+    if(!a && !b && !d){ el.textContent = ""; return; }
+    var t = "";
+    if(a) t += "Hoy te sientes en paz con <b>"+mxn.format(a)+"</b> al mes. Un primer peldaño podría ser <b>"+mxn.format(a*1.1)+"</b> (10% más), como ejemplo. ";
+    if(d && a) t += "Tu meta de paz está a <b>"+mxn.format(Math.max(d-a,0))+"</b> de distancia. ";
+    if(b && d && b < d) t += "La cantidad que hoy te incomoda está por debajo de tu meta: ahí hay conciencia por elevar.";
+    el.innerHTML = t;
+  }
+  ["c1","c2","c3"].forEach(function(id){ $(id).addEventListener("input",zona); });
+
+  var msg = $("dlmsg");
+  function capture(done){
+    if(!window.html2canvas){ msg.textContent = "No se pudo cargar el descargador. Revisa tu conexión."; return; }
+    msg.textContent = "Preparando…";
+    html2canvas(document.querySelector("main"),{
+      scale:2,
+      backgroundColor:getComputedStyle(document.body).backgroundColor,
+      ignoreElements:function(n){ return n.classList && n.classList.contains("noprint"); }
+    }).then(function(cv){ msg.textContent = ""; done(cv); })
+      .catch(function(){ msg.textContent = "No se pudo generar la descarga."; });
+  }
+  function save(url,name){
+    var a = document.createElement("a"); a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  $("dlimg").addEventListener("click",function(){
+    capture(function(cv){ save(cv.toDataURL("image/png"),"mis-palabras.png"); });
+  });
+  $("dlpdf").addEventListener("click",function(){
+    capture(function(cv){
+      var J = window.jspdf && window.jspdf.jsPDF;
+      if(!J){ msg.textContent = "No se pudo cargar el generador de PDF."; return; }
+      var pdf = new J({unit:"pt",format:"a4"});
+      var pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight();
+      var sliceH = Math.floor(cv.width*ph/pw), y = 0, first = true;
+      while(y < cv.height){
+        var h = Math.min(sliceH, cv.height-y);
+        var s = document.createElement("canvas"); s.width = cv.width; s.height = h;
+        s.getContext("2d").drawImage(cv,0,y,cv.width,h,0,0,cv.width,h);
+        if(!first) pdf.addPage();
+        pdf.addImage(s.toDataURL("image/jpeg",0.92),"JPEG",0,0,pw,h*pw/cv.width);
+        first = false; y += h;
+      }
+      pdf.save("mis-palabras.pdf");
+    });
+  });
+})();
+</script>
+</body>
+</html>

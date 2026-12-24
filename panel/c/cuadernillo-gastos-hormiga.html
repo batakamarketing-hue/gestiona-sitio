@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gastos hormiga · Cuadernillo Gestiona tu riqueza</title>
+<style>
+:root{
+  --paper:#F5F6F3; --ink:#172B2A; --muted:#55645F; --line:#D3D9D1; --field:#FFFFFF;
+  --accent:#C98A00; --accent-soft:#F6E7BE; --good:#2F6F5E;
+  --serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#101A19; --ink:#EDF1EC; --muted:#A3B1AB; --line:#2A3A37; --field:#172523; --accent:#E5A92A; --accent-soft:#3A3014; --good:#7CC4AF;}
+}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;color:var(--ink);font:17px/1.55 var(--sans);background:var(--paper)}
+main{max-width:760px;margin:0 auto;padding:36px 20px 60px}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0}
+h1{font-size:2.2rem}
+h2{font-size:1.45rem;margin-bottom:6px}
+.kicker{font:600 .8rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.hero{display:flex;gap:18px;align-items:center;border-bottom:2px solid var(--ink);padding-bottom:22px}
+.hero svg{flex:none;width:96px;height:60px;color:var(--ink)}
+.lead{color:var(--muted);margin:8px 0 0;max-width:56ch}
+section{padding:26px 0 8px}
+.tip{background:var(--accent-soft);border-left:5px solid var(--accent);padding:14px 16px;margin:16px 0}
+.tip b{font-family:var(--serif);font-size:1.1rem}
+.ant{width:34px;height:22px;color:var(--ink);flex:none}
+.row{border-top:1px solid var(--line);padding:16px 0}
+.row-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.row-head input.name{font:700 1.05rem var(--serif);border:0;border-bottom:1px dashed var(--line);background:transparent;padding:2px 0;width:100%;color:var(--ink)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px 14px}
+label{display:block;font-size:.8rem;color:var(--muted);margin-bottom:3px}
+input[type=number]{width:100%;font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px 10px}
+input:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.chk{display:flex;align-items:center;gap:8px;font-size:.95rem;color:var(--ink);margin-top:20px}
+.chk input{width:20px;height:20px;accent-color:var(--good)}
+.res{margin-top:8px;color:var(--muted);font-size:.92rem}
+.res b{color:var(--ink);font-variant-numeric:tabular-nums}
+button{font:600 .95rem var(--sans);border:2px solid var(--ink);background:transparent;color:var(--ink);padding:9px 16px;border-radius:4px;cursor:pointer}
+button:hover{background:var(--ink);color:var(--paper)}
+.totals{border-top:2px solid var(--ink);margin-top:10px;padding-top:18px}
+.big{font-family:var(--serif);font-size:2rem;font-weight:700;line-height:1.1}
+.trow{display:flex;flex-wrap:wrap;gap:20px 36px;margin-top:10px}
+.trow div{min-width:190px}
+.trow span{display:block;color:var(--muted);font-size:.88rem}
+.invest{display:flex;flex-wrap:wrap;gap:12px 18px;margin:14px 0 6px;max-width:420px}
+.invest div{flex:1;min-width:130px}
+.plan li{margin:8px 0}
+.line{display:inline-block;border-bottom:1px solid var(--ink);min-width:220px;height:1.2em;vertical-align:bottom}
+.aviso{border-top:1px solid var(--line);margin-top:28px;padding-top:14px;color:var(--muted);font-size:.88rem}
+.txt{font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:6px 10px;width:min(100%,260px);margin:2px 0}
+textarea.txt{width:100%;display:block;margin-top:6px;resize:vertical}
+.inl{display:inline-flex;align-items:center;gap:6px;margin:0 14px 0 0;color:var(--ink);font-size:1rem}
+.inl input{width:18px;height:18px;accent-color:var(--good)}
+.dl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+#dlmsg{color:var(--muted);font-size:.9rem}
+@media print{
+  html,body{background:#fff;color:#000}
+  .noprint{display:none!important}
+  main{padding:0;max-width:none}
+  input[type=number]{border:0;border-bottom:1px solid #000;border-radius:0}
+  .tip{background:#fff;border:1px solid #000}
+  .row{break-inside:avoid}
+}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style id="pop">
+:root{color-scheme:light;--paper:#fffaf0;--ink:#1b1f3b;--muted:#4d5274;--line:#e3dccb;--field:#fff;--accent:#ff9f1c;--accent-soft:#fff1b8;--accent-ink:#1b1f3b;--good:#2f9e68;--serif:'Archivo','Arial Black',system-ui,sans-serif;--sans:'DM Sans',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+html,body{background:var(--paper)}
+h1,h2,h3{font-family:var(--serif);font-weight:900;letter-spacing:-.01em}
+.kicker{color:#c8372d}
+.hero{background:#ffd447;border:2.5px solid var(--ink);border-radius:24px;box-shadow:6px 6px 0 var(--ink);padding:22px;margin-bottom:8px}
+.hero .lead{color:var(--ink)}
+.hero svg{color:var(--ink)}
+.tip,.frase{border:2.5px solid var(--ink)!important;border-radius:18px;box-shadow:4px 4px 0 var(--ink);background:#fff1b8}
+input[type=number],input[type=text],input[type=date],input[type=email],select,textarea{border:2px solid var(--ink);border-radius:12px;background:#fff;min-height:44px}
+button{border-width:2.5px;border-radius:12px;font-weight:700;box-shadow:3px 3px 0 var(--ink);background:#fff}
+button:hover{background:#ffd447;color:var(--ink)}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+section{border-color:var(--ink)}
+.hf{float:right;order:9;flex:none;width:150px;aspect-ratio:1;margin:0 0 10px 16px;display:grid;place-content:center;gap:4px;text-align:center;padding:10px;border:2.5px dashed var(--ink);border-radius:18px;background:rgba(255,255,255,.75);font-size:13px;line-height:1.3}
+.hf b{font:900 15px var(--serif)}
+@media(max-width:560px){.hf{float:none;width:120px;margin:0 0 12px}}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
+.hf-img{float:right;width:150px;height:auto;margin:0 0 10px 16px}
+@media(max-width:560px){.hf-img{float:none;display:block;width:120px;margin:0 0 12px}}
+</style>
+<style id="movil">@media screen and (max-width:759px){main{padding:12px 10px 56px}.hero{padding:18px 16px;border-radius:18px;box-shadow:4px 4px 0 var(--ink)}}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ant" viewBox="0 0 64 40">
+    <g fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <ellipse cx="14" cy="22" rx="12" ry="8"/><ellipse cx="33" cy="22" rx="7" ry="5"/><circle cx="48" cy="21" r="6"/>
+      <path fill="none" d="M28 26l-7 10M33 27v11M38 26l7 10M28 18l-7-10M33 17v-9M38 18l7-10M51 16q5-9 12-9M52 19q8-5 11-1"/>
+    </g>
+  </symbol>
+</svg>
+<main>
+  <div class="hero">
+    <img class="hf-img" src="../../img/mascota-lata.webp" alt="Mascota lata corriendo" width="150" height="150">
+    <div>
+      <div class="kicker">Cuadernillo · Gestiona tu riqueza</div>
+      <h1>Gastos hormiga</h1>
+      <p class="lead">Son gastos pequeños y frecuentes que casi no se notan, pero juntos pesan. No se trata de quitarte todo, sino de gestionarlos mejor.</p>
+    </div>
+  </div>
+
+  <section>
+    <h2>Ejemplo: el café</h2>
+    <div class="tip"><b>No te quites el café, gestiónalo mejor.</b><br>
+      Si compras café fuera unas 3 veces por semana a $70, son cerca de $910 al mes. Si lo preparas en casa a un costo menor, la diferencia se puede mandar a tus fondos de riesgo o a tu inversión. Abajo ya está este ejemplo con números editables.</div>
+  </section>
+
+  <section>
+    <h2>Tu mapa de hormigas</h2>
+    <p class="lead" style="margin-bottom:6px">Ponle precio y frecuencia a cada hormiga. Cambia el nombre, o agrega las tuyas. Marca las que decidas gestionar.</p>
+    <div id="gtr-banner"></div>
+    <div id="rows"></div>
+    <button type="button" class="noprint" id="add">+ Agregar otra hormiga</button>
+
+    <div class="totals" aria-live="polite">
+      <span class="res">Lo que gastas en hormigas</span>
+      <div class="big" id="t_gasto">$0</div>
+      <div class="trow">
+        <div><span>Ahorro al mes si gestionas las marcadas</span><b class="big" id="t_ahorro" style="font-size:1.5rem">$0</b></div>
+        <div><span>Ahorro al año</span><b class="big" id="t_anio" style="font-size:1.5rem">$0</b></div>
+      </div>
+      <div class="invest">
+        <div><label for="rend">Rendimiento anual supuesto (%)</label><input id="rend" type="number" inputmode="decimal" min="0" step="0.1" value="8"></div>
+        <div><label for="anios">Años</label><input id="anios" type="number" inputmode="decimal" min="0" value="10"></div>
+      </div>
+      <p class="res">Si ese ahorro mensual se invirtiera, podría llegar a <b id="t_inv">$0</b>. Es un ejemplo con supuestos, sin garantía.</p>
+      <p class="res" id="cmp" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Mi plan hormiga</h2>
+    <ol class="plan">
+      <li>Mis dos hormigas a gestionar: <input type="text" class="txt" aria-label="Primera hormiga"> y <input type="text" class="txt" aria-label="Segunda hormiga"></li>
+      <li>Lo que ahorre lo mando a:
+        <label class="inl"><input type="checkbox"> fondos de riesgo</label>
+        <label class="inl"><input type="checkbox"> inversión</label>
+        <label class="inl"><input type="checkbox"> deudas</label></li>
+      <li>Mi reto de 7 días: anotar cada gasto pequeño. Empiezo el día: <input type="text" class="txt" style="max-width:150px" placeholder="ej. lunes 8" aria-label="Día de inicio"></li>
+      <li>Regla de 24 horas: si es una compra impulsiva, espero un día antes de pagarla.</li>
+      <li>Me comprometo a: <textarea class="txt" rows="3" aria-label="Mi compromiso"></textarea></li>
+    </ol>
+    <div class="dl noprint">
+      <button type="button" id="dlpdf">Descargar PDF</button>
+      <button type="button" id="dlimg">Descargar imagen</button>
+      <span id="dlmsg" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <p class="aviso">Contenido educativo con ejemplos y supuestos. No es una recomendación de inversión. Da Vinci Labs · Gestiona tu riqueza.</p>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+/* Gestiona tu riqueza · lectura de Mi dinero (solo lectura, en tu navegador).
+   Lee el archivo de progreso de Mi dinero desde este mismo navegador (localStorage)
+   o desde el archivo .json que la persona sube. No envía nada a ningún servidor. */
+(function(){
+  var KEY = "gtr_mi_dinero_v2", datos = null, origen = "";
+  function p2(n){ return (n < 10 ? "0" : "")+n; }
+  function iso(d){ return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate()); }
+  function mk(f){ return f.slice(0,7); }
+  function num(x){ var v = parseFloat(x); return isFinite(v) && v > 0 ? v : 0; }
+  function valido(d){ return d && typeof d === "object" && Array.isArray(d.movs) && d.movs.length >= 0; }
+  function leerLocal(){ try{ var d = JSON.parse(localStorage.getItem(KEY)); return valido(d) ? d : null; }catch(e){ return null; } }
+  function cargar(){ if(!datos){ datos = leerLocal(); if(datos) origen = "navegador"; } return datos; }
+
+  function mesesAtras(n){ var h = new Date(), o = []; for(var i=0;i<n;i++){ var d = new Date(h.getFullYear(), h.getMonth()-i, 1); o.push(d.getFullYear()+"-"+p2(d.getMonth()+1)); } return o; }
+
+  function resumen(){
+    var d = cargar(); if(!d) return null;
+    var cfg = d.cfg || {}, movs = d.movs.filter(function(m){ return m && typeof m.f === "string"; });
+    function suma(filtro){ var s = 0; movs.forEach(function(m){ if(filtro(m)) s += num(m.m); }); return s; }
+    function mes(k){
+      var o = {ing:suma(function(m){ return m.t === "ingreso" && mk(m.f) === k; }), n:0};
+      ["b","s","r","h"].forEach(function(c){ o[c] = suma(function(m){ return m.t === "gasto" && m.c === c && mk(m.f) === k; }); });
+      o.gas = o.b+o.s+o.r+o.h;
+      o.aportes = suma(function(m){ return m.t === "aporte" && mk(m.f) === k; });
+      o.ap = {};
+      ["f1","f2","inv"].forEach(function(c){ o.ap[c] = suma(function(m){ return m.t === "aporte" && m.c === c && mk(m.f) === k; }); });
+      o.n = movs.filter(function(m){ return mk(m.f) === k; }).length;
+      return o;
+    }
+    var hoyK = mk(iso(new Date())), act = mes(hoyK);
+    var ult = mesesAtras(3).map(mes).filter(function(x){ return x.n > 0; });
+    var prom = {ing:0,b:0,s:0,r:0,h:0,gas:0,meses:ult.length};
+    ult.forEach(function(x){ ["ing","b","s","r","h","gas"].forEach(function(k){ prom[k] += x[k]/ult.length; }); });
+    function saldo(c, ini){ return num(ini) + suma(function(m){ return m.t === "aporte" && m.c === c; }) - suma(function(m){ return m.t === "retiro" && m.c === c; }); }
+    var sal = {f1:saldo("f1",cfg.ini1), f2:saldo("f2",cfg.ini2), inv:saldo("inv",cfg.iniInv)};
+    var hace = new Date(); hace.setDate(hace.getDate()-28);
+    var ritmo = suma(function(m){ return m.t === "aporte" && m.f >= iso(hace); })/4;
+    return {alias:d.alias || "", origen:origen, cfg:cfg, mes:act, prom:prom, saldos:sal,
+            aportado:sal.f1+sal.f2+sal.inv, ritmoSemanal:ritmo, hayMovs:movs.length > 0};
+  }
+
+  /* Pone arriba de la página un aviso con: traer mis datos / subir mi archivo. */
+  function banner(opts){
+    var host = document.getElementById(opts.id || "gtr-banner"); if(!host) return;
+    if(!document.getElementById("gtr-css")){
+      var st = document.createElement("style"); st.id = "gtr-css";
+      st.textContent = ".gtr-b{background:var(--accent-soft,#F6E7BE);border-left:5px solid var(--accent,#C98A00);padding:12px 16px;margin:14px 0;font:.95rem/1.5 var(--sans,system-ui)}"+
+        ".gtr-b b{font-weight:700}.gtr-b .gtr-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}"+
+        ".gtr-b button,.gtr-b label.gtr-f{font:600 .9rem var(--sans,system-ui);border:2px solid var(--ink,#172B2A);background:transparent;color:var(--ink,#172B2A);padding:6px 12px;border-radius:4px;cursor:pointer}"+
+        ".gtr-b input[type=file]{display:none}.gtr-b a{color:inherit;font-weight:600}";
+      document.head.appendChild(st);
+    }
+    function pinta(msg){
+      var r = resumen(), h = '<div class="gtr-b noprint" role="status">';
+      if(r && r.hayMovs){
+        h += '<b>Tus datos de Mi dinero están disponibles'+(r.alias ? ', '+esc(r.alias) : '')+'.</b> '+(opts.texto || "Puedes traerlos aquí con un clic. Solo se leen, no se cambian.");
+        h += '<div class="gtr-a"><button type="button" id="gtr-usar">'+(opts.boton || "Traer mis datos")+'</button><span id="gtr-msg" aria-live="polite">'+(msg || "")+'</span></div>';
+      } else {
+        h += '<b>Aún no hay registros de Mi dinero en este navegador.</b> '+(opts.vacio || "Si ya llevas tu bitácora, súbela aquí. Si no, empieza en")+' <a href="cuadernillo-mi-dinero.html">Mi dinero</a>.';
+        h += '<div class="gtr-a"><label class="gtr-f">Subir mi archivo de Mi dinero<input type="file" id="gtr-file" accept=".json,application/json"></label><span id="gtr-msg" aria-live="polite">'+(msg || "")+'</span></div>';
+      }
+      host.innerHTML = h+'</div>';
+      var u = document.getElementById("gtr-usar"); if(u) u.addEventListener("click", function(){ opts.alUsar(resumen()); document.getElementById("gtr-msg").textContent = "Listo. Revisa los montos y ajusta lo que quieras."; });
+      var f = document.getElementById("gtr-file"); if(f) f.addEventListener("change", function(){
+        var file = f.files && f.files[0]; if(!file) return;
+        if(file.size > 5*1024*1024){ pinta("Ese archivo es muy grande."); return; }
+        var rd = new FileReader();
+        rd.onload = function(){
+          try{ var d = JSON.parse(rd.result); if(!valido(d) || d.tipo !== "mi-dinero") throw 0; datos = d; origen = "archivo"; pinta(); }
+          catch(e){ pinta("Ese archivo no es de Mi dinero."); }
+        };
+        rd.readAsText(file);
+      });
+    }
+    pinta();
+  }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  window.GTR = {resumen:resumen, banner:banner};
+})();
+</script>
+<script>
+(function(){
+  var W = 52/12;
+  var mxn = new Intl.NumberFormat("es-MX",{style:"currency",currency:"MXN",maximumFractionDigits:0});
+  var rows = [
+    {n:"Café",p:70,v:3,a:15,u:true},
+    {n:"Refrescos y botanas",p:0,v:0,a:0,u:false},
+    {n:"Comida y antojitos fuera",p:0,v:0,a:0,u:false},
+    {n:"Apps de entrega",p:0,v:0,a:0,u:false},
+    {n:"Taxi o apps de transporte",p:0,v:0,a:0,u:false},
+    {n:"Suscripciones",p:0,v:0,a:0,u:false}
+  ];
+  var box = document.getElementById("rows"), REAL = null;
+  GTR.banner({texto:"Compara este mapa con lo que de verdad has registrado en la casilla de hormiga.", boton:"Comparar con mi registro",
+    alUsar:function(r){ REAL = r.prom.meses ? Math.round(r.prom.h) : 0; calc(); }});
+
+  function num(x){ var v = parseFloat(x); return isFinite(v) && v > 0 ? v : 0; }
+
+  function build(){
+    box.innerHTML = "";
+    rows.forEach(function(r,i){
+      var d = document.createElement("div");
+      d.className = "row";
+      d.innerHTML =
+        '<div class="row-head"><svg class="ant" viewBox="0 0 64 40" aria-hidden="true"><use href="#ant"/></svg>'+
+        '<input class="name" aria-label="Nombre de la hormiga" data-i="'+i+'" data-k="n"></div>'+
+        '<div class="cols">'+
+        '<div><label>Lo que pago por vez ($)</label><input type="number" inputmode="decimal" min="0" data-i="'+i+'" data-k="p"></div>'+
+        '<div><label>Veces por semana</label><input type="number" inputmode="decimal" min="0" step="0.5" data-i="'+i+'" data-k="v"></div>'+
+        '<div><label>Si la gestiono, pagaría ($)</label><input type="number" inputmode="decimal" min="0" data-i="'+i+'" data-k="a"></div>'+
+        '<label class="chk"><input type="checkbox" data-i="'+i+'" data-k="u"> La voy a gestionar</label></div>'+
+        '<div class="res" id="r'+i+'"></div>';
+      box.appendChild(d);
+      d.querySelector('[data-k="n"]').value = r.n;
+      d.querySelector('[data-k="p"]').value = r.p || "";
+      d.querySelector('[data-k="v"]').value = r.v || "";
+      d.querySelector('[data-k="a"]').value = r.a || "";
+      d.querySelector('[data-k="u"]').checked = r.u;
+    });
+    calc();
+  }
+
+  function calc(){
+    var gasto = 0, ahorro = 0;
+    rows.forEach(function(r,i){
+      var g = r.p*r.v*W, s = r.u ? Math.max(r.p-r.a,0)*r.v*W : 0;
+      gasto += g; ahorro += s;
+      var el = document.getElementById("r"+i);
+      if(el) el.innerHTML = "Gastas cerca de <b>"+mxn.format(g)+"</b> al mes"+(r.u ? " y podrías ahorrar <b>"+mxn.format(s)+"</b>." : ".");
+    });
+    document.getElementById("t_gasto").textContent = mxn.format(gasto)+" al mes";
+    document.getElementById("t_ahorro").textContent = mxn.format(ahorro);
+    document.getElementById("t_anio").textContent = mxn.format(ahorro*12);
+    var rm = num(document.getElementById("rend").value)/100/12;
+    var k = Math.round(num(document.getElementById("anios").value)*12);
+    var g2 = Math.pow(1+rm,k);
+    var fv = rm === 0 ? ahorro*k : ahorro*((g2-1)/rm);
+    document.getElementById("t_inv").textContent = mxn.format(fv);
+    var c = document.getElementById("cmp");
+    if(REAL === null){ c.textContent = ""; }
+    else if(!REAL){ c.innerHTML = "En Mi dinero aún no has registrado gastos hormiga en tus últimos meses. Anótalos en la casilla de hormiga para comparar con este mapa."; }
+    else { c.innerHTML = "En Mi dinero llevas, en promedio, <b>"+mxn.format(REAL)+"</b> al mes en hormiga"+(gasto ? " (este mapa estima <b>"+mxn.format(gasto)+"</b>). "+(REAL > gasto*1.15 ? "Registraste más de lo que estimabas: puede que haya hormigas que aún no ves en el mapa." : (REAL < gasto*0.85 ? "Registras menos de lo que calculabas. Buena señal." : "Tu estimado y tu registro van parecidos.")) : "."); }
+  }
+
+  box.addEventListener("input",function(e){
+    var t = e.target, i = t.getAttribute("data-i"), k = t.getAttribute("data-k");
+    if(i === null) return;
+    rows[i][k] = k === "n" ? t.value : (k === "u" ? t.checked : num(t.value));
+    calc();
+  });
+  document.getElementById("rend").addEventListener("input",calc);
+  document.getElementById("anios").addEventListener("input",calc);
+  document.getElementById("add").addEventListener("click",function(){
+    rows.push({n:"Mi hormiga",p:0,v:0,a:0,u:false}); build();
+  });
+  var msg = document.getElementById("dlmsg");
+  function capture(done){
+    if(!window.html2canvas){ msg.textContent = "No se pudo cargar el descargador. Revisa tu conexión."; return; }
+    msg.textContent = "Preparando…";
+    var color = getComputedStyle(document.body).color;
+    html2canvas(document.querySelector("main"),{
+      scale:2,
+      backgroundColor:getComputedStyle(document.body).backgroundColor,
+      ignoreElements:function(n){ return n.classList && n.classList.contains("noprint"); },
+      onclone:function(doc){
+        doc.querySelectorAll("svg").forEach(function(s){
+          var u = s.querySelector("use"); if(!u) return;
+          var sym = doc.querySelector(u.getAttribute("href"));
+          if(sym){ s.innerHTML = sym.innerHTML.replace(/currentColor/g,color); }
+        });
+      }
+    }).then(function(c){ msg.textContent = ""; done(c); })
+      .catch(function(){ msg.textContent = "No se pudo generar la descarga."; });
+  }
+  function save(url,name){
+    var a = document.createElement("a"); a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  document.getElementById("dlimg").addEventListener("click",function(){
+    capture(function(c){ save(c.toDataURL("image/png"),"gastos-hormiga.png"); });
+  });
+  document.getElementById("dlpdf").addEventListener("click",function(){
+    capture(function(c){
+      var P = window.jspdf && window.jspdf.jsPDF;
+      if(!P){ msg.textContent = "No se pudo cargar el generador de PDF."; return; }
+      var pdf = new P({unit:"pt",format:"a4"});
+      var pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight();
+      var sliceH = Math.floor(c.width*ph/pw), y = 0, first = true;
+      while(y < c.height){
+        var h = Math.min(sliceH, c.height-y);
+        var s = document.createElement("canvas"); s.width = c.width; s.height = h;
+        s.getContext("2d").drawImage(c,0,y,c.width,h,0,0,c.width,h);
+        if(!first) pdf.addPage();
+        pdf.addImage(s.toDataURL("image/jpeg",0.92),"JPEG",0,0,pw,h*pw/c.width);
+        first = false; y += h;
+      }
+      pdf.save("gastos-hormiga.pdf");
+    });
+  });
+  build();
+})();
+</script>
+</body>
+</html>

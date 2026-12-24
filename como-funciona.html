@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo funciona · Gestiona tu riqueza</title>
+<meta name="description" content="Así funciona tu entrada al seminario Gestiona tu riqueza y el plan mensual: cómo pagas, qué recibes y cuándo te llega tu código. Contenido 100% educativo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@600;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Serif+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--paper:light-dark(#fffaf0,#141a33);--ink:light-dark(#1b1f3b,#f6f1e4);--soft:light-dark(#4d5274,#c4c6dc);
+--k:#1b1f3b;--navy:#2b3290;--cream:#fde6b0;--coral:#f26d6d;--yellow:#ffd447;--orange:#ff9f1c;--blue:#2d7ff9;--green:#3fb47a;--salmon:#f8a798;
+--disp:'Archivo','Arial Black',system-ui,sans-serif;--sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--it:'DM Serif Display',Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+a{color:inherit}img{max-width:100%;height:auto}[hidden]{display:none!important}
+h1,h2,h3{font-family:var(--disp);font-weight:900;line-height:1.05;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(34px,5vw,56px)}h2{font-size:clamp(28px,3.8vw,44px)}h3{font-size:22px;font-weight:800}
+h1 em,h2 em{font-family:var(--it);font-style:italic;font-weight:400;letter-spacing:0}
+p{margin:0}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(44px,6vw,84px)}
+.lead{font-size:18px;max-width:36em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:14px;font:700 16px var(--sans);text-decoration:none;border:2.5px solid var(--k);color:var(--k);background:var(--yellow);box-shadow:4px 4px 0 var(--k);cursor:pointer;text-align:center}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--k)}
+.btn.w{background:#fff}.btn.n{background:var(--k);color:var(--cream)}
+.btn[aria-disabled="true"]{opacity:.55;pointer-events:none;box-shadow:none}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.pk{border:2.5px solid var(--k);border-radius:22px;box-shadow:6px 6px 0 var(--k);background:#fff;color:var(--k)}
+.note{font-size:13px;opacity:.8;margin-top:14px}
+.strip{background:var(--k);color:var(--cream);font-size:14px;padding:8px max(5vw,16px);display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between}
+.strip a{color:var(--yellow)}
+nav{display:flex;align-items:center;gap:22px;padding-block:14px}
+.brand{display:flex;align-items:center;gap:10px;font:900 21px var(--disp);text-decoration:none;white-space:nowrap}
+.brand svg{width:38px;height:38px;flex:none}
+nav ul{display:flex;gap:22px;list-style:none;margin:0 0 0 auto;padding:0;font-weight:500}
+nav ul a{text-decoration:none}
+@media(max-width:700px){nav ul{display:none}}
+
+/* bienvenida */
+.hero{background:var(--yellow);color:var(--k);overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:20px;align-items:end}
+.hero .txt{display:grid;gap:18px;padding-block:clamp(28px,5vw,64px);align-self:center}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px}
+.hero img.barco{display:block;width:min(520px,100%);justify-self:center;margin-bottom:-4px}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}.hero .txt{padding-bottom:0}.hero img.barco{width:min(420px,92%)}}
+
+/* datos del evento */
+.evento{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.evento div{padding:16px 18px}
+.evento small{display:block;font:800 .72rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#4d5274}
+.evento b{display:block;font:900 1.25rem/1.2 var(--disp);margin-top:4px}
+@media(max-width:700px){.evento{grid-template-columns:minmax(0,1fr)}}
+.cupo{display:inline-flex;align-items:center;gap:8px;font:800 14px var(--sans);padding:6px 14px;border:2.5px solid var(--k);border-radius:999px;background:#fff;color:var(--k);margin-top:16px}
+.cupo i{width:12px;height:12px;border-radius:50%;border:2px solid var(--k);background:var(--green)}
+.cupo.apartar i{background:var(--orange)}.cupo.agotado i{background:var(--coral)}
+
+/* métodos */
+.metodos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:30px;align-items:stretch}
+.met{padding:24px;display:grid;gap:12px;align-content:start;position:relative}
+.met.mejor{background:var(--cream)}
+.met .tag{justify-self:start;font-size:13px;font-weight:700;padding:4px 12px;border:2px solid var(--k);border-radius:999px;background:#fff}
+.met.mejor .tag{background:var(--yellow)}
+.price{font:900 52px/1 var(--disp)}
+.price small{display:block;font:500 15px var(--sans);margin:6px 0 0}
+.price s{font:700 20px var(--sans);opacity:.55;margin-right:8px}
+.met ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.met li::before{content:"";display:inline-block;width:10px;height:10px;border:2px solid var(--k);border-radius:50%;background:var(--coral);margin-right:10px}
+.met .acc{display:grid;gap:10px;margin-top:6px}
+@media(max-width:760px){.metodos{grid-template-columns:minmax(0,1fr)}}
+.alert{margin-top:16px;padding:14px 18px;border:2.5px solid var(--k);border-radius:16px;background:#fff;color:var(--k);font-weight:700}
+.alert[hidden]{display:none}
+
+/* gafetes */
+.cre{background:var(--cream);color:var(--k)}
+.gfs{display:flex;flex-wrap:wrap;gap:28px;justify-content:center;margin-top:30px;align-items:flex-start}
+.gfs figure{margin:0;display:grid;gap:12px;justify-items:center;text-align:center;font-weight:700}
+.gfs .gf{font-size:13.5px;outline:3px solid var(--k);box-shadow:8px 8px 0 var(--k)}.gfs figure{padding:10px 14px 6px}
+.gfs figcaption small{display:block;font-weight:500;color:#4d5274}
+
+/* pasos */
+.pasos{counter-reset:p;display:grid;gap:14px;margin:26px 0 0;padding:0;list-style:none;max-width:760px}
+.pasos li{counter-increment:p;display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;align-items:start;padding:16px 18px}
+.pasos li::before{content:counter(p);display:grid;place-items:center;width:44px;height:44px;border:2.5px solid var(--k);border-radius:50%;background:var(--yellow);font:900 20px var(--disp);color:var(--k)}
+.pasos b{display:block;font:800 18px var(--disp)}
+.pasos p{color:#4d5274}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+@media(max-width:900px){.cols2{grid-template-columns:minmax(0,1fr)}}
+.sub{display:grid;gap:10px;margin-top:34px}
+.sub h3{margin-bottom:2px}
+
+/* plan */
+.blu{background:var(--blue);color:#fff}.blu h2{color:#fff}
+.planbox{padding:26px;display:grid;gap:12px;align-content:start;margin-top:26px;max-width:520px}
+
+/* contacto y confianza */
+.nv{background:#1f2a6b;color:var(--cream)}.nv h2,.nv h3{color:var(--cream)}
+.conf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.conf div{border:2.5px solid var(--cream);border-radius:18px;padding:18px}
+.conf b{display:block;font:800 18px var(--disp);margin-bottom:4px;color:var(--yellow)}
+@media(max-width:860px){.conf{grid-template-columns:minmax(0,1fr)}}
+.contacto{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+footer{background:var(--k);color:var(--cream);padding-block:32px 44px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:14px}
+footer b{font:900 18px var(--disp)}
+footer p.aviso{flex-basis:100%;opacity:.75;font-size:13px}
+
+/* depósito con QR o DiMo */
+.deposito{padding:24px;margin-top:22px;display:grid;gap:16px;background:#fff}
+.deposito[hidden]{display:none}
+.dep{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:760px){.dep{grid-template-columns:minmax(0,1fr)}}
+.dep .opt{border:2.5px solid var(--k);border-radius:18px;padding:16px;display:grid;gap:8px;justify-items:start;background:var(--cream)}
+.dep .opt b{font:800 18px var(--disp)}
+.dep img.qr{width:min(260px,100%);height:auto;border:2.5px solid var(--k);border-radius:14px;background:#fff;justify-self:center}
+.dep .num{font:900 26px/1 var(--disp);letter-spacing:.02em}
+.fdep{display:grid;gap:12px;max-width:620px}
+.fdep label{font-weight:700;display:grid;gap:4px}
+.fdep input[type=text],.fdep input[type=tel]{font:500 16px var(--sans);padding:11px 12px;border:2.5px solid var(--k);border-radius:12px;background:#fff;color:var(--k);width:100%}
+.fdep input[type=file]{font:500 15px var(--sans);padding:10px;border:2.5px dashed var(--k);border-radius:12px;background:#fffaf0;color:var(--k);width:100%}
+.fdep .radios{display:flex;gap:10px;flex-wrap:wrap}
+.fdep .radios label{display:inline-flex;grid-template-columns:none;align-items:center;gap:8px;padding:10px 14px;border:2.5px solid var(--k);border-radius:12px;background:#fff;cursor:pointer;font-weight:700}
+.fdep .chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14px}
+.fdep .chk input{width:20px;height:20px;margin-top:2px;flex:none}
+.fdep .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.fdep .est{min-height:1.4em;font-weight:700}
+.fdep .est.mal{color:#b3261e}.fdep .est.bien{color:#1b6b43}
+
+/* inscripción y plan */
+.insc{background:var(--yellow);margin-top:30px;max-width:640px;padding:26px}
+.insc.mejor{background:var(--yellow)}
+.insc .tag{background:#fff}
+.insc .promo{margin:0;font:900 24px/1.15 var(--disp);color:#d9483a}.insc .promo em{font-style:normal;text-decoration:underline wavy #d9483a;text-underline-offset:5px}
+.insc .efe{margin:6px 0 0;padding-top:14px;border-top:2.5px dashed var(--k);display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
+.insc .efe .btn{min-height:42px}
+.planc{background:#dbe8ff;padding:24px;display:grid;gap:12px;max-width:520px;margin-top:26px;color:var(--k)}
+.planc .tag{justify-self:start;font-size:13px;font-weight:700;padding:4px 12px;border:2px solid var(--k);border-radius:999px;background:#fff}
+.planc ul{margin:0;padding:0;list-style:none;display:grid;gap:8px}
+.planc li::before{content:"";display:inline-block;width:10px;height:10px;border:2px solid var(--k);border-radius:50%;background:var(--coral);margin-right:10px}
+.tk-price{margin:0;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px}
+.tk-price s{font:700 30px var(--disp);opacity:.55}.tk-price b{font:900 52px/1 var(--disp)}.tk-price small{flex-basis:100%;font:500 15px var(--sans)}
+.fund{justify-self:start;background:var(--blue);color:#fff;border:2px solid var(--k);border-radius:8px;padding:3px 10px;font-weight:800;font-size:13px;transform:rotate(-2deg)}
+#pasos h2{margin-bottom:10px}
+/* soporte */
+.chat{padding:22px;display:grid;gap:12px;background:#fff;color:var(--k)}
+.chat .burb{background:var(--cream);border:2.5px solid var(--k);border-radius:16px 16px 16px 4px;padding:10px 14px;font-weight:700}
+.chat label{font-weight:700;display:grid;gap:4px}
+.chat input[type=text],.chat textarea{font:500 16px var(--sans);padding:11px 12px;border:2.5px solid var(--k);border-radius:12px;background:#fff;color:var(--k);width:100%;resize:vertical}
+.chat .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.chat .est{min-height:1.4em;font-weight:700}.chat .est.mal{color:#b3261e}.chat .est.bien{color:#1b6b43}
+.fdep input[type=email]{font:500 16px var(--sans);padding:11px 12px;border:2.5px solid var(--k);border-radius:12px;background:#fff;color:var(--k);width:100%}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="mk" viewBox="0 0 40 40"><defs><linearGradient id="oroG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#ffd447"/><stop offset="1" stop-color="#d99a00"/></linearGradient></defs><circle cx="20" cy="20" r="18" fill="url(#oroG)" stroke="#1b1f3b" stroke-width="2.5"/><circle cx="20" cy="20" r="13.2" fill="none" stroke="#a86f00" stroke-width="1.6"/><path d="M9.5 15.5A12 12 0 0 1 20 8" fill="none" stroke="#fffbe0" stroke-width="2" stroke-linecap="round" opacity=".9"/><path d="M20 8.6V31.4" stroke="#8a5600" stroke-width="2.2" stroke-linecap="round"/><path d="M25 15.2c-1.2-2.6-8.4-2.9-8.4 1.2 0 5 9.2 2.4 9.2 7.6 0 4-8 4.2-10 .8" fill="none" stroke="#8a5600" stroke-width="2.4" stroke-linecap="round"/></symbol>
+</defs>
+</svg>
+
+<div class="strip"><span>Seminario y plataforma de Da Vinci Labs · Torreón, Coahuila</span><a href="index.html">Volver a la página principal</a></div>
+
+<header class="hero">
+<nav class="wrap" aria-label="Principal">
+<a class="brand" href="index.html" title="Volver a la página principal"><svg aria-hidden="true"><use href="#mk"/></svg>Gestiona tu riqueza</a>
+<ul><li><a href="#seminario">Seminario</a></li><li><a href="#plan">Plan mensual</a></li><li><a href="#contacto">Ayuda</a></li></ul>
+</nav>
+<div class="wrap in">
+<div class="txt">
+<h1>Qué gusto que hayas decidido <em>tomar el timón</em> de tus finanzas.</h1>
+<p class="lead">Por eso estamos aquí, y es un placer ser parte de este proceso. Aquí te explicamos, paso a paso, cómo funciona cada opción, cuánto tarda y qué recibes. Sin letras chiquitas.</p>
+<div class="cta"><a class="btn n" href="#seminario">Entrada al seminario</a><a class="btn w" href="#plan">Plan mensual</a></div>
+</div>
+<img class="barco" src="img/barco-dolar.webp" width="1045" height="900" alt="Un señor con un catalejos viaja en un barco hecho con un billete de dólar y mira hacia adelante">
+</div>
+</header>
+
+<main>
+<section id="seminario" class="band">
+<div class="wrap">
+<h2>Inscripción al seminario <em>presencial</em></h2>
+<p class="lead" style="margin-top:12px;color:var(--soft)">Entras con tu código y tienes <b>1 mes del plan completo</b>. Aquí eliges cómo pagar tu entrada.</p>
+<span class="cupo" id="cupoTag"><i></i><span id="cupoTxt">Cupo limitado</span></span>
+<div class="evento" id="evento">
+<div class="pk"><small>Fecha</small><b data-ev="fecha">Por confirmar</b></div>
+<div class="pk"><small>Hora</small><b data-ev="hora">Por confirmar</b></div>
+<div class="pk"><small>Lugar</small><b data-ev="lugar">Por confirmar</b></div>
+</div>
+<div class="alert" id="avisoCupo" hidden></div>
+
+<article class="met pk mejor insc" id="metodos">
+<span class="tag">Mejor precio · pagando en línea</span>
+<h3>Entrada al seminario</h3>
+<p class="price"><s>$349</s>$249<small>Un solo pago, no es suscripción</small></p>
+<p class="promo">Al pagar en línea recibe tu <em>gafete personalizado</em></p>
+<ul><li>1 mes del plan completo incluido</li><li>Tu lugar queda asegurado</li></ul>
+<div class="acc"><a class="btn" id="btnLinea" href="#" rel="noopener">Lo quiero con tarjeta</a><button class="btn n" id="btnQr" type="button" aria-expanded="false" aria-controls="depositar">Lo quiero con QR en OXXO</button></div>
+<p class="efe">¿Prefieres pagar en efectivo el día del evento? <b>$349</b> <a class="btn w" id="btnEfectivo" href="#" rel="noopener">Escríbeme</a></p>
+</article>
+
+<section class="pk deposito" id="depositar" hidden aria-labelledby="depTit">
+<h3 id="depTit">Deposita $249 con el QR en caja de OXXO</h3>
+<div class="dep">
+<div class="opt"><b>Cómo depositar</b><p>Muestra este QR en caja de OXXO y deposita $249. También puedes dictar el número que aparece debajo del QR.</p><p class="note" style="margin-top:0">Revisa que el monto sea de $249 antes de confirmar.</p></div>
+<div class="opt"><img class="qr" src="img/qr-deposito.png" width="888" height="1125" alt="Código QR para depositar en caja de OXXO. El número para dictar aparece debajo: 2242 1700 7042 6078" loading="lazy"></div>
+</div>
+<h3>¿Ya depositaste? Sube tu comprobante</h3>
+<form class="fdep" id="fDep" novalidate>
+<label>Nombre completo (el que quieres en tu gafete)<input type="text" id="dNombre" maxlength="60" autocomplete="name" required></label>
+<label>Correo<input type="email" id="dCorreo" maxlength="80" autocomplete="email" placeholder="tu@correo.com"></label>
+<label>WhatsApp (10 dígitos)<input type="tel" id="dWa" inputmode="numeric" maxlength="16" autocomplete="tel" placeholder="871 123 4567"></label>
+<p class="note" style="margin:-4px 0 0">Con uno de los dos es suficiente. Por ahí te mandamos tu código.</p>
+<label>Foto o captura de tu comprobante<input type="file" id="dFoto" accept="image/*" required></label>
+<label class="chk"><input type="checkbox" id="dOk" required><span>Acepto que usen mi nombre, mi contacto y mi comprobante solo para apartar mi lugar en el seminario y enviarme mi código.</span></label>
+<input class="hp" type="text" id="dWeb" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="acc" style="margin:0"><button class="btn" id="dBtn" type="submit">Guardar mi comprobante</button></div>
+<p class="est" id="dEst" role="status" aria-live="polite"></p>
+</form>
+</section>
+<p class="note">Precios en pesos mexicanos, IVA incluido. El descuento de $100 es por pagar antes.</p>
+</div>
+</section>
+
+<section id="plan" class="band blu">
+<div class="wrap">
+<h2>Plan <em>mensual</em></h2>
+<p class="lead" style="margin-top:12px">Opcional, después del seminario. Los 12 cuadernillos, el plan de 90 días con misiones e insignias, y tu avance en tu propio archivo, sin guardar tus datos en ningún servidor.</p>
+<article class="pk subs planc">
+<span class="tag">Suscripción mensual · opcional, después del seminario</span>
+<span class="fund">Fundadores · primeros 50</span>
+<h3>Plan mensual</h3>
+<p class="tk-price"><s>$149</s><b>$99</b><small>al mes · precio de fundador mientras te mantengas suscrito</small></p>
+<ul><li>Los 12 cuadernillos</li><li>Plan de 90 días con misiones e insignias</li><li>Tu avance en tu archivo, sin guardar tus datos</li></ul>
+<div class="acc" style="display:grid;gap:10px"><a class="btn" id="btnPlan" href="#" rel="noopener">Lo quiero</a><a class="btn w" id="btnPlanWa" href="#" rel="noopener">Prefiero escribirte</a></div>
+<p class="note" style="margin-top:0">Después de los primeros 50 cuesta $149 al mes. Cancelas cuando quieras. Precio en pesos mexicanos, IVA incluido.</p>
+</article>
+</div>
+</section>
+
+<section class="band" id="pasos">
+<div class="wrap">
+<h2>Cómo funciona, <em>paso a paso</em></h2>
+<div class="cols2">
+<div>
+<p style="font-weight:800;margin-top:6px">Entrada al seminario</p>
+<ol class="pasos">
+<li class="pk"><div><b>Eliges cómo pagar</b><p>Con tarjeta, el botón te lleva al pago seguro de Stripe. Con QR, depositas en caja de OXXO y subes tu comprobante aquí mismo. En efectivo, pagas $349 el día del evento.</p></div></li>
+<li class="pk"><div><b>Nos llegan tus datos</b><p>Con tarjeta, en el mismo pago nos das tu nombre, correo y WhatsApp, y eliges tu propio código para entrar al panel. Con QR subes tu comprobante con tu nombre y tu correo o WhatsApp. Usamos tus datos solo para tu lugar y tu código.</p></div></li>
+<li class="pk"><div><b>Verificamos tu pago</b><p>Lo revisamos con cuidado. Una vez verificado, puede tardar de 24 a 36 horas en reflejarse y darte de alta.</p></div></li>
+<li class="pk"><div><b>Entras con tu código</b><p>Con tarjeta, te avisamos por correo o WhatsApp que ya estás activo y entras al panel con el código que elegiste. Con QR te enviamos tu código. En efectivo, te lo entregamos el día del evento.</p></div></li>
+</ol>
+</div>
+<div>
+<p style="font-weight:800;margin-top:6px">Plan mensual</p>
+<ol class="pasos">
+<li class="pk"><div><b>Te suscribes con tarjeta</b><p>El pago lo procesa Stripe, tú nunca nos das datos bancarios a nosotros. Se cobra cada mes.</p></div></li>
+<li class="pk"><div><b>Nos llegan tus datos</b><p>En el mismo pago nos das tu nombre, correo y WhatsApp, y eliges tu propio código para entrar.</p></div></li>
+<li class="pk"><div><b>Verificamos y te damos de alta</b><p>Una vez verificado el pago, puede tardar de 24 a 36 horas en reflejarse.</p></div></li>
+<li class="pk"><div><b>Entras con tu código</b><p>Te avisamos por correo o WhatsApp que ya estás activo y entras al panel con el código que elegiste.</p></div></li>
+</ol>
+<p class="note">¿Vienes del seminario? Tu primer mes ya está incluido. Cerca del día 25 te avisamos para que decidas si continúas, sin presión.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band cre" id="gafetes">
+<div class="wrap">
+<h2>Tu gafete de <em>bienvenida</em></h2>
+<p class="lead" style="margin-top:12px">Regístrate en línea y lleva tu gafete personalizado. Tendrás un gafete especial del evento, hecho para ti.</p>
+<div class="gfs" id="gfs">
+<figure><div data-gafete="personal"></div><figcaption>Tu gafete especial del evento<small>Al registrarte en línea</small></figcaption></figure>
+</div>
+</div>
+</section>
+
+<section id="contacto" class="band nv">
+<div class="wrap">
+<h2>Estamos <em>contigo</em></h2>
+<p class="lead" style="margin-top:12px">Escríbenos aquí mismo, sin salir de la página. Respondemos personalmente por correo o WhatsApp.</p>
+<div class="cols2" style="margin-top:22px">
+<form class="chat pk" id="fSop" novalidate aria-label="Mensaje de soporte">
+<div class="burb">¡Hola! Cuéntanos tu duda y te respondemos por el medio que prefieras.</div>
+<label>Tu nombre<input type="text" id="sNombre" maxlength="60" autocomplete="name"></label>
+<label>Tu correo o WhatsApp<input type="text" id="sContacto" maxlength="80" autocomplete="email" placeholder="tu@correo.com o 871 123 4567"></label>
+<label>Tu mensaje<textarea id="sMsg" rows="4" maxlength="800"></textarea></label>
+<input class="hp" type="text" id="sWeb" tabindex="-1" autocomplete="off" aria-hidden="true">
+<div class="acc" style="margin:0"><button class="btn" id="sBtn" type="submit">Enviar mensaje</button></div>
+<p class="est" id="sEst" role="status" aria-live="polite"></p>
+</form>
+<div>
+<p style="font-weight:700">¿Prefieres otro medio?</p>
+<div class="contacto" style="margin-top:12px"><a class="btn" id="btnWa" href="#" rel="noopener">WhatsApp</a><a class="btn w" id="btnMail" href="#">Soporte por correo</a></div>
+<div class="conf" style="grid-template-columns:minmax(0,1fr)">
+<div><b>No guardamos datos bancarios</b>Los pagos con tarjeta los procesa Stripe. Nosotros nunca vemos ni guardamos los datos de tu tarjeta.</div>
+<div><b>Tus datos, solo para esto</b>Usamos tu nombre y tu contacto para tu lugar y para enviarte tu código. No te mandamos nada sin tu consentimiento.</div>
+<div><b>Contenido 100% educativo</b>No somos asesores de inversión ni recomendamos activos. Es un espacio de estudio para que tomes tus propias decisiones.</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<footer>
+<div class="wrap"><b>Da Vinci Labs</b><span>Gestiona tu riqueza · Torreón, Coahuila, México</span>
+<p class="aviso">Contenido 100% educativo. No somos asesores de inversión ni recomendamos activos. Tu avance vive en tu navegador y en tu archivo, no en nuestros servidores.</p></div>
+</footer>
+
+<script src="gafete.js"></script>
+<script>
+(function(){
+"use strict";
+/* ====== Lo que se puede editar sin tocar el resto ====== */
+var CONFIG = {
+  whatsapp: "528711606083",          /* WhatsApp para pagos y dudas */
+  correo: "jonatan@davincilabs.com.mx",
+  script: "https://script.google.com/macros/s/AKfycbxd8NY8Lt_hGfQva0JIZm9xBjvrblcDFKn8115eWg_2zYVHNyOydFNr5O-L6qscb4Y8/exec",
+  pago: {
+    seminarioEnLinea: "https://buy.stripe.com/cNi9AV8Tk47g1xH72La3u02",
+    planFundador: "https://buy.stripe.com/7sYfZj7PgeLUa4d72La3u00"
+  },
+  /* cupo: "disponible" | "apartar" | "agotado"  (también se cambia desde el Administrador) */
+  cupo: "disponible",
+  evento: { fecha: "", hora: "", lugar: "" },
+  aviso: ""
+};
+
+function $(s){ return document.querySelector(s); }
+function wa(t){ return "https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(t); }
+
+function pintaEvento(){
+  var ev = CONFIG.evento || {};
+  [].forEach.call(document.querySelectorAll("[data-ev]"), function(n){
+    var k = n.getAttribute("data-ev"); n.textContent = ev[k] ? ev[k] : "Por confirmar";
+  });
+}
+
+function muestraDeposito(ver){
+  var d = $("#depositar"), b = $("#btnQr"); d.hidden = !ver; b.setAttribute("aria-expanded", ver ? "true" : "false");
+  if(ver){ try{ d.scrollIntoView({behavior:"smooth", block:"start"}); }catch(e){} }
+}
+
+function pintaCupo(){
+  var c = CONFIG.cupo, tag = $("#cupoTag"), txt = $("#cupoTxt"), av = $("#avisoCupo");
+  var linea = $("#btnLinea"), qr = $("#btnQr"), efe = $("#btnEfectivo");
+  tag.className = "cupo"+(c === "apartar" ? " apartar" : c === "agotado" ? " agotado" : "");
+  av.hidden = true; av.textContent = "";
+  var msgE = "Hola, quiero ir al seminario Gestiona tu riqueza y pagar en efectivo ($349) el día del evento. Mi nombre es: ";
+  var msgA = "Hola, quiero apartar mi lugar en el seminario Gestiona tu riqueza. Mi nombre es: ";
+  var msgP = "Hola, quiero avisos del próximo seminario Gestiona tu riqueza. Mi nombre es: ";
+  linea.removeAttribute("target"); qr.hidden = false; muestraDeposito(false);
+  if(c === "agotado"){
+    txt.textContent = "Agotado hasta el próximo evento";
+    av.hidden = false; av.textContent = CONFIG.aviso || "Este evento ya está lleno. Escríbenos y te avisamos del próximo.";
+    linea.textContent = "Avísame del próximo"; linea.href = wa(msgP); qr.hidden = true;
+    efe.textContent = "Avísame del próximo"; efe.href = wa(msgP);
+    return;
+  }
+  if(c === "apartar"){
+    txt.textContent = "Aparta tu lugar";
+    av.hidden = false; av.textContent = CONFIG.aviso || "Estamos apartando lugares. Escríbenos y te lo guardamos mientras confirmas tu pago.";
+    linea.textContent = "Aparta tu lugar"; linea.href = wa(msgA); qr.hidden = true;
+    efe.textContent = "Aparta tu lugar"; efe.href = wa(msgE);
+    return;
+  }
+  txt.textContent = "Cupo limitado";
+  if(CONFIG.aviso){ av.hidden = false; av.textContent = CONFIG.aviso; }
+  linea.textContent = "Lo quiero con tarjeta"; linea.href = CONFIG.pago.seminarioEnLinea;
+  efe.textContent = "Escríbeme"; efe.href = wa(msgE);
+}
+
+function pintaFijos(){
+  $("#btnPlan").href = CONFIG.pago.planFundador;
+  $("#btnPlanWa").href = wa("Hola, quiero saber del plan mensual de fundador de Gestiona tu riqueza. Mi nombre es: ");
+  $("#btnWa").href = wa("Hola, tengo una duda sobre Gestiona tu riqueza.");
+  $("#btnMail").href = "mailto:"+CONFIG.correo+"?subject="+encodeURIComponent("Soporte · Gestiona tu riqueza");
+  [].forEach.call(document.querySelectorAll("[data-gafete]"), function(h){
+    h.appendChild(window.GTRGafete.crear({tipo:h.getAttribute("data-gafete"), nombre:"Tu nombre"}, "img/"));
+  });
+  $("#btnQr").addEventListener("click", function(){ muestraDeposito($("#depositar").hidden); });
+}
+
+/* ---- comprobante: se manda a TU hoja y a TU Drive (nada más) ---- */
+function comprime(file){
+  return new Promise(function(res, rej){
+    var fr = new FileReader();
+    fr.onerror = function(){ rej(new Error("lectura")); };
+    fr.onload = function(){
+      var im = new Image();
+      im.onerror = function(){ rej(new Error("imagen")); };
+      im.onload = function(){
+        var k = Math.min(1, 1400/Math.max(im.width, im.height)), c = document.createElement("canvas");
+        c.width = Math.max(1, Math.round(im.width*k)); c.height = Math.max(1, Math.round(im.height*k));
+        c.getContext("2d").drawImage(im, 0, 0, c.width, c.height); res(c.toDataURL("image/jpeg", .8));
+      };
+      im.src = fr.result;
+    };
+    fr.readAsDataURL(file);
+  });
+}
+var CORREO = /^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']{2,}$/;
+function telefono(t){ var d = String(t||"").replace(/\D/g,""); if(d.length === 12 && d.indexOf("52") === 0) d = d.slice(2); return d.length === 10 ? d : ""; }
+function estado(t, tipo){ var e = $("#dEst"); e.textContent = t; e.className = "est"+(tipo ? " "+tipo : ""); }
+$("#fDep").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var nombre = $("#dNombre").value.trim(), tel = telefono($("#dWa").value), correo = $("#dCorreo").value.trim(), f = $("#dFoto").files[0];
+  if(nombre.length < 3){ estado("Escribe tu nombre completo.", "mal"); $("#dNombre").focus(); return; }
+  if($("#dWa").value.trim() && !tel){ estado("Revisa tu WhatsApp: son 10 dígitos.", "mal"); $("#dWa").focus(); return; }
+  if(correo && !CORREO.test(correo)){ estado("Revisa tu correo.", "mal"); $("#dCorreo").focus(); return; }
+  if(!tel && !correo){ estado("Escribe tu correo o tu WhatsApp para enviarte tu código.", "mal"); $("#dCorreo").focus(); return; }
+  if(!f){ estado("Sube la foto o captura de tu comprobante.", "mal"); return; }
+  if(f.size > 15*1024*1024){ estado("La imagen pesa demasiado. Intenta con una captura de pantalla.", "mal"); return; }
+  if(!$("#dOk").checked){ estado("Marca la casilla para poder guardar tus datos.", "mal"); return; }
+  if($("#dWeb").value){ estado("Listo.", "bien"); return; }
+  var btn = $("#dBtn"); btn.disabled = true; estado("Guardando tu comprobante…");
+  var metodo = "QR OXXO";
+  comprime(f).then(function(img){
+    return fetch(CONFIG.script, {method:"POST", body: JSON.stringify({accion:"registrar", nombre:nombre, whatsapp:tel, metodo:metodo, monto:249, correo:correo, imagen:img})});
+  }).then(function(r){ return r.json(); }).then(function(r){
+    btn.disabled = false;
+    if(r && r.ok){ estado("Listo. Recibimos tu comprobante. Lo verificamos y, en máximo 24 a 36 horas, te llega tu mensaje con tu código. Si tarda más, escríbenos por WhatsApp.", "bien"); $("#fDep").reset(); }
+    else estado("No pudimos guardarlo ("+((r && r.motivo) || "error")+"). Mándanos tu comprobante por WhatsApp y lo registramos.", "mal");
+  }).catch(function(){
+    btn.disabled = false; estado("No pudimos conectarnos. Mándanos tu comprobante por WhatsApp y lo registramos.", "mal");
+  });
+});
+
+/* ---- soporte: el mensaje llega a TU hoja y a TU correo ---- */
+function estS(t, tipo){ var e = $("#sEst"); e.textContent = t; e.className = "est"+(tipo ? " "+tipo : ""); }
+$("#fSop").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  var n = $("#sNombre").value.trim(), c = $("#sContacto").value.trim(), m = $("#sMsg").value.trim();
+  if(n.length < 2){ estS("Escribe tu nombre.", "mal"); $("#sNombre").focus(); return; }
+  if(!CORREO.test(c) && !telefono(c)){ estS("Escribe un correo válido o un WhatsApp de 10 dígitos para poder contestarte.", "mal"); $("#sContacto").focus(); return; }
+  if(m.length < 5){ estS("Cuéntanos tu duda en el mensaje.", "mal"); $("#sMsg").focus(); return; }
+  if($("#sWeb").value){ estS("Listo.", "bien"); return; }
+  var b = $("#sBtn"); b.disabled = true; estS("Enviando…");
+  fetch(CONFIG.script, {method:"POST", body: JSON.stringify({accion:"soporte", nombre:n, contacto:c, mensaje:m})})
+    .then(function(r){ return r.json(); }).then(function(r){
+      b.disabled = false;
+      if(r && r.ok){ estS("Recibimos tu mensaje. Te respondemos por correo o WhatsApp lo antes posible.", "bien"); $("#fSop").reset(); }
+      else estS("No pudimos enviarlo ("+((r && r.motivo) || "error")+"). Escríbenos por WhatsApp o por correo.", "mal");
+    }).catch(function(){ b.disabled = false; estS("No pudimos conectarnos. Escríbenos por WhatsApp o por correo.", "mal"); });
+});
+
+function mezcla(d){
+  if(!d || typeof d !== "object") return;
+  if(d.cupo && /^(disponible|apartar|agotado)$/.test(d.cupo)) CONFIG.cupo = d.cupo;
+  if(d.evento && typeof d.evento === "object"){ ["fecha","hora","lugar"].forEach(function(k){ if(typeof d.evento[k] === "string" && d.evento[k]) CONFIG.evento[k] = d.evento[k].slice(0,80); }); }
+  if(typeof d.aviso === "string") CONFIG.aviso = d.aviso.slice(0,200);
+}
+
+pintaFijos(); pintaEvento(); pintaCupo();
+/* si la hoja de contenido responde, usa sus valores; si no, se queda con los de arriba */
+try{
+  var ctl = ("AbortController" in window) ? new AbortController() : null, to = setTimeout(function(){ if(ctl) ctl.abort(); }, 4000);
+  fetch(CONFIG.script+"?contenido=1", {cache:"no-store", signal: ctl ? ctl.signal : undefined}).then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(d){ clearTimeout(to); if(d){ mezcla(d); pintaEvento(); pintaCupo(); } }).catch(function(){});
+}catch(e){}
+})();
+</script>
+</body>
+</html>

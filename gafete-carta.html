@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gafete carta · prueba de diseño</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Serif+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{--k:#1b1f3b;--navy:#2b3290;--cream:#fde6b0;--coral:#f26d6d;--yellow:#ffd447;--orange:#ff9f1c;--blue:#2d7ff9;--green:#3fb47a;--salmon:#f8a798;
+--disp:'Archivo','Arial Black',system-ui,sans-serif;--sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--it:'DM Serif Display',Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fffaf0;color:var(--k);font:16px/1.5 var(--sans)}
+.wrap{max-width:980px;margin:0 auto;padding:28px 16px 56px}
+h1{font:900 clamp(26px,4vw,38px)/1.1 var(--disp);margin:0 0 6px}
+.lead{max-width:40em;color:#4d5274;margin:0 0 20px}
+.panelc{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:0 0 24px}
+.panelc label{display:grid;gap:4px;font-weight:700;font-size:14px}
+.panelc input{font:500 16px var(--sans);padding:10px 12px;border:2.5px solid var(--k);border-radius:12px;background:#fff;color:var(--k);width:220px}
+.panelc input.n{width:90px}
+.btn{font:700 15px var(--sans);min-height:46px;padding:0 18px;border:2.5px solid var(--k);border-radius:14px;background:var(--yellow);box-shadow:4px 4px 0 var(--k);cursor:pointer;color:var(--k)}
+.mesa{display:flex;flex-wrap:wrap;gap:36px;justify-content:center;align-items:flex-start;padding:30px 10px 14px;background:radial-gradient(circle at 50% 30%,#fff 0,#fde6b0 70%);border:2.5px solid var(--k);border-radius:24px}
+.mesa figure{margin:0;display:grid;gap:12px;justify-items:center;text-align:center;font-weight:700}
+.mesa figcaption small{display:block;font-weight:500;color:#4d5274}
+
+/* ===== la carta: 54 x 86 mm ===== */
+.carta{--bx:50%;--by:50%;--rx:0deg;--ry:0deg;font-size:15.5px;width:20em;aspect-ratio:54/86;position:relative;perspective:900px}
+.giro{position:absolute;inset:0;transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .12s ease-out;transform-style:preserve-3d}
+.cara{position:absolute;inset:0;border-radius:1.1em;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:.4em .5em 0 var(--k)}
+/* frente */
+.frente{background:linear-gradient(145deg,#ffe27a,#ffb703 45%,#ffe27a);padding:.55em;border:.2em solid var(--k)}
+.int{height:100%;background:#fff7e0;border:.16em solid var(--k);border-radius:.7em;display:grid;grid-template-rows:auto auto auto auto auto 1fr auto;padding:.5em .55em .4em;gap:.35em;position:relative}
+.top{display:flex;justify-content:space-between;align-items:center;gap:.5em}
+.top .nom{font:900 1.25em/1 var(--disp);letter-spacing:-.01em;max-width:11em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.top .niv{font:800 .62em/1.1 var(--sans);text-align:right;text-transform:uppercase;letter-spacing:.08em;color:var(--navy)}
+.top .niv b{display:block;font:900 1.7em/1 var(--disp);color:var(--coral);letter-spacing:0}
+.arte{position:relative;height:12em;border:.16em solid var(--k);border-radius:.5em;overflow:hidden;background:
+ repeating-conic-gradient(from 0deg at 50% 62%,#ffd447 0 8deg,#ffe58a 8deg 16deg)}
+.arte::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 62%,transparent 30%,rgba(43,50,144,.28) 100%)}
+.arte img{position:absolute;left:50%;bottom:-.2em;height:108%;width:auto;max-width:none;transform:translateX(-50%);z-index:2;filter:drop-shadow(.15em .2em 0 rgba(27,31,59,.25))}
+.arte .sello{position:absolute;left:.4em;top:.4em;z-index:3;background:var(--coral);color:#fff;border:.13em solid var(--k);border-radius:.4em;padding:.12em .45em;font:900 .62em/1.2 var(--disp);text-transform:uppercase;letter-spacing:.06em;transform:rotate(-4deg)}
+.cinta{background:var(--navy);color:var(--cream);border:.14em solid var(--k);border-radius:.4em;text-align:center;font:800 .66em/1.2 var(--sans);letter-spacing:.07em;text-transform:uppercase;padding:.28em .3em}
+.cinta i{font-style:normal;color:var(--yellow)}
+.ricos{display:grid;gap:.2em}
+.ricos h4{margin:0;font:800 .6em/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;display:flex;justify-content:space-between;color:#4d5274}
+.ric{display:grid;grid-template-columns:9.4em 1fr;text-align:left;align-items:center;gap:.4em;font:700 .62em/1 var(--sans)}
+.ric span.b{height:.62em;border:.13em solid var(--k);border-radius:99em;background:#fff;overflow:hidden}
+.ric span.b i{display:block;height:100%;background:var(--c);width:var(--v)}
+.hab{border:.14em dashed var(--k);border-radius:.5em;padding:.3em .45em;font-size:.64em;line-height:1.25;background:#fff}
+.hab b{font:900 1.1em var(--disp);color:var(--coral)}
+.pie{display:flex;justify-content:space-between;align-items:center;font:800 .58em/1 var(--sans);letter-spacing:.06em;text-transform:uppercase;color:#4d5274}
+.pie .num{font:900 1.35em/1 var(--disp);color:var(--k);letter-spacing:.02em}
+/* holograma */
+.holo{position:absolute;inset:0;border-radius:1.1em;pointer-events:none;z-index:5;mix-blend-mode:color-dodge;opacity:.32;
+ background:
+  radial-gradient(circle at var(--bx) var(--by),rgba(255,255,255,.55) 0,transparent 28%),
+  linear-gradient(115deg,transparent 18%,rgba(255,60,172,.55) 32%,rgba(43,134,197,.55) 42%,rgba(0,255,200,.5) 52%,rgba(255,240,0,.55) 62%,transparent 76%);
+ background-size:100% 100%,260% 260%;background-position:0 0,var(--bx) var(--by)}
+.holo::after{content:"";position:absolute;inset:0;border-radius:1.1em;opacity:.5;
+ background:radial-gradient(circle,#fff 0 1px,transparent 1.6px) 0 0/.9em .9em;mix-blend-mode:overlay}
+/* reverso */
+.atras .holo{opacity:.16}
+.atras{transform:rotateY(180deg);background:var(--navy);border:.2em solid var(--k);color:var(--cream);display:grid;grid-template-rows:auto 1fr auto;padding:1.1em;text-align:center;gap:.7em;
+ background-image:radial-gradient(circle at 50% 0,rgba(255,212,71,.25),transparent 55%),repeating-linear-gradient(45deg,transparent 0 .6em,rgba(255,255,255,.04) .6em 1.2em)}
+.atras .marca{font:900 1.05em/1.1 var(--disp);color:var(--yellow)}
+.atras .marca small{display:block;font:700 .55em/1.2 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--cream);margin-bottom:.3em}
+.atras .cod{align-self:center;display:grid;gap:.55em;justify-items:center}
+.atras .cod p{margin:0;font:700 .72em/1.2 var(--sans);letter-spacing:.1em;text-transform:uppercase}
+.atras .cod b{display:block;background:#fff;color:var(--k);border:.17em solid var(--k);border-radius:.55em;padding:.35em .8em;font:900 1.35em/1 var(--disp);letter-spacing:.12em;box-shadow:.18em .2em 0 var(--yellow)}
+.qr{width:6.4em;height:6.4em;background:#fff;border:.17em solid var(--k);border-radius:.45em;display:grid;place-items:center;color:var(--k);font:800 .7em/1.2 var(--sans);text-align:center;padding:.4em;
+ background-image:linear-gradient(45deg,#e5e5ee 25%,transparent 25% 75%,#e5e5ee 75%),linear-gradient(45deg,#e5e5ee 25%,transparent 25% 75%,#e5e5ee 75%);background-size:.9em .9em;background-position:0 0,.45em .45em}
+.qr span{background:#fff;padding:.1em .3em;border-radius:.3em}
+.atras .fin{font:700 .62em/1.35 var(--sans);color:var(--cream)}
+.nota{margin-top:22px;display:grid;gap:8px;max-width:46em;font-size:15px;color:#4d5274}
+.nota b{color:var(--k)}
+@media(prefers-reduced-motion:reduce){.giro{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Gafete carta · prueba de diseño</h1>
+<p class="lead">Así se vería la carta del seminario para quien se inscribe en línea. Mueve el mouse o el dedo sobre ella para ver el holograma y toca <b>Voltear</b> para ver el reverso. Escribe un nombre y un número para probar.</p>
+<div class="panelc">
+<label>Nombre en la carta<input id="iN" type="text" maxlength="22" value="Ana López"></label>
+<label>Número<input class="n" id="iNum" type="number" min="1" max="999" value="14"></label>
+<label>Código (reverso)<input id="iCod" type="text" maxlength="20" value="MIRIQUEZA24"></label>
+<button class="btn" id="voltea" type="button">Voltear</button>
+</div>
+
+<div class="mesa">
+<figure>
+<div class="carta" id="carta" aria-label="Gafete con forma de carta coleccionable">
+<div class="giro" id="giro">
+<div class="cara frente">
+<div class="int">
+<div class="top"><div class="nom" id="nom">Ana López</div><div class="niv">Nivel<b>1</b></div></div>
+<div class="arte"><span class="sello">Edición Seminario</span><img src="img/moneda-camina.webp" alt="Moneda con lentes oscuros caminando" width="700" height="666"></div>
+<div class="cinta">Acumulador de riqueza · <i>Edición 2026</i></div>
+<div class="ricos">
+<h4><span>Mis 7 riquezas</span><span>Nadie empieza en cero</span></h4>
+<div class="ric">Paz interior<span class="b"><i style="--v:55%;--c:#2d7ff9"></i></span></div>
+<div class="ric">Salud<span class="b"><i style="--v:45%;--c:#3fb47a"></i></span></div>
+<div class="ric">Relaciones<span class="b"><i style="--v:60%;--c:#f26d6d"></i></span></div>
+<div class="ric">Dominio propio<span class="b"><i style="--v:35%;--c:#ff9f1c"></i></span></div>
+<div class="ric">Propósito<span class="b"><i style="--v:50%;--c:#2b3290"></i></span></div>
+<div class="ric">Riqueza financiera<span class="b"><i style="--v:25%;--c:#ffd447"></i></span></div>
+<div class="ric">Resultados<span class="b"><i style="--v:30%;--c:#f8a798"></i></span></div>
+</div>
+<div class="hab"><b>Págate primero.</b> Guarda tu primer ahorro de la semana, aunque sean $30.</div>
+<div class="pie"><span>Gestiona tu riqueza</span><span class="num"><span id="num">014</span> / 060</span></div>
+</div>
+<div class="holo"></div>
+</div>
+<div class="cara atras">
+<div class="marca"><small>Seminario</small>Gestiona tu riqueza</div>
+<div class="cod"><p>Tu código de acceso</p><b id="cod">MIRIQUEZA24</b><div class="qr"><span>QR al panel</span></div></div>
+<div class="fin">Hoy empieza tu camino.<br>Incluye 1 mes del plan completo.<br>Da Vinci Labs · Torreón, Coahuila</div>
+<div class="holo"></div>
+</div>
+</div>
+</div>
+<figcaption>Frente y reverso<small>Formato vertical 54 × 86 mm</small></figcaption>
+</figure>
+</div>
+
+<div class="nota">
+<p><b>Qué ves aquí:</b> el nombre es el título de la carta, las 7 riquezas del seminario son las estadísticas, la "habilidad" es la acción de la semana, y el número de edición la hace coleccionable. El holograma de la pantalla es solo una vista previa: en la impresión se logra con barniz UV selectivo o foil.</p>
+<p><b>Es una prueba.</b> El QR es un recuadro de muestra, las barras son de ejemplo y la ilustración es la moneda con lentes que ya tenemos. Dime qué cambiar y lo afino.</p>
+</div>
+</div>
+<script>
+(function(){
+"use strict";
+var c=document.getElementById("carta"), g=document.getElementById("giro"), vuelta=false;
+function pon(){ g.style.transform="rotateX("+rx+"deg) rotateY("+(ry+(vuelta?180:0))+"deg)"; }
+var rx=0, ry=0;
+function mueve(x,y){
+  var r=c.getBoundingClientRect(), px=Math.min(1,Math.max(0,(x-r.left)/r.width)), py=Math.min(1,Math.max(0,(y-r.top)/r.height));
+  ry=(px-.5)*22; rx=(.5-py)*22;
+  c.style.setProperty("--bx",(px*100)+"%"); c.style.setProperty("--by",(py*100)+"%"); pon();
+}
+c.addEventListener("pointermove",function(e){ mueve(e.clientX,e.clientY); });
+c.addEventListener("pointerleave",function(){ rx=0; ry=0; c.style.setProperty("--bx","50%"); c.style.setProperty("--by","50%"); pon(); });
+function voltea(){ vuelta=!vuelta; pon(); }
+document.getElementById("voltea").addEventListener("click",voltea);
+c.addEventListener("click",voltea);
+var n=document.getElementById("iN"), nu=document.getElementById("iNum"), co=document.getElementById("iCod");
+function txt(){
+  document.getElementById("nom").textContent=n.value.trim()||"Tu nombre";
+  var v=parseInt(nu.value,10)||1; document.getElementById("num").textContent=("000"+v).slice(-3);
+  document.getElementById("cod").textContent=(co.value.trim()||"TUCODIGO").toUpperCase();
+}
+[n,nu,co].forEach(function(i){ i.addEventListener("input",txt); }); txt();
+})();
+</script>
+</body>
+</html>

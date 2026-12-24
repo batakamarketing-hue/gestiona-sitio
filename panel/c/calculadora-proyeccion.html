@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora de proyección · Gestiona tu riqueza</title>
+<style>
+:root{
+  --paper:#F5F6F3; --ink:#172B2A; --muted:#55645F; --line:#D3D9D1;
+  --accent:#C98A00; --accent-ink:#5B3D00; --field:#FFFFFF; --good:#2F6F5E;
+  --serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#101A19; --ink:#EDF1EC; --muted:#A3B1AB; --line:#2A3A37; --accent:#E5A92A; --accent-ink:#F3D58A; --field:#172523; --good:#7CC4AF;}
+}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;color:var(--ink);font:17px/1.55 var(--sans);background:var(--paper);
+  padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+main{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.15;margin:0}
+h1{font-size:2.1rem;margin-bottom:10px}
+h2{font-size:1.5rem;margin-bottom:6px}
+h3{font-size:1.15rem;margin:0 0 4px}
+.lead{color:var(--muted);max-width:60ch;margin:0 0 8px}
+section{border-top:2px solid var(--ink);padding:26px 0 30px;margin-top:28px}
+.sub{color:var(--muted);margin:0 0 18px;max-width:62ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 18px}
+label{display:block;font-size:.92rem;color:var(--muted);margin-bottom:4px}
+input{width:100%;font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);
+  border-radius:4px;padding:10px 12px}
+input:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+.result{margin-top:22px;border-left:5px solid var(--accent);padding:4px 0 4px 16px}
+.big{font-family:var(--serif);font-size:2rem;font-weight:700;line-height:1.1}
+.note{color:var(--muted);margin:6px 0 0;max-width:62ch}
+dl{margin:18px 0 0;display:grid;grid-template-columns:1fr auto;gap:6px 16px;max-width:460px}
+dt{color:var(--muted)} dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.formula{border-top:1px solid var(--line);padding:18px 0}
+.formula:first-of-type{border-top:0}
+.eq{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--field);border:1px solid var(--line);
+  border-radius:4px;padding:8px 12px;display:inline-block;margin:6px 0;font-size:.95rem;overflow-x:auto;max-width:100%}
+.aviso{border-top:1px solid var(--line);margin-top:34px;padding-top:16px;color:var(--muted);font-size:.9rem}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style id="pop">
+:root{color-scheme:light;--paper:#fffaf0;--ink:#1b1f3b;--muted:#4d5274;--line:#e3dccb;--field:#fff;--accent:#ff9f1c;--accent-soft:#fff1b8;--accent-ink:#1b1f3b;--good:#2f9e68;--serif:'Archivo','Arial Black',system-ui,sans-serif;--sans:'DM Sans',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+html,body{background:var(--paper)}
+h1,h2,h3{font-family:var(--serif);font-weight:900;letter-spacing:-.01em}
+.kicker{color:#c8372d}
+.hero{background:#ffd447;border:2.5px solid var(--ink);border-radius:24px;box-shadow:6px 6px 0 var(--ink);padding:22px;margin-bottom:8px}
+.hero .lead{color:var(--ink)}
+.hero svg{color:var(--ink)}
+.tip,.frase{border:2.5px solid var(--ink)!important;border-radius:18px;box-shadow:4px 4px 0 var(--ink);background:#fff1b8}
+input[type=number],input[type=text],input[type=date],input[type=email],select,textarea{border:2px solid var(--ink);border-radius:12px;background:#fff;min-height:44px}
+button{border-width:2.5px;border-radius:12px;font-weight:700;box-shadow:3px 3px 0 var(--ink);background:#fff}
+button:hover{background:#ffd447;color:var(--ink)}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+section{border-color:var(--ink)}
+.hf{float:right;order:9;flex:none;width:150px;aspect-ratio:1;margin:0 0 10px 16px;display:grid;place-content:center;gap:4px;text-align:center;padding:10px;border:2.5px dashed var(--ink);border-radius:18px;background:rgba(255,255,255,.75);font-size:13px;line-height:1.3}
+.hf b{font:900 15px var(--serif)}
+@media(max-width:560px){.hf{float:none;width:120px;margin:0 0 12px}}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
+</style>
+<style id="movil">@media screen and (max-width:759px){main{padding:12px 10px 56px}.hero{padding:18px 16px;border-radius:18px;box-shadow:4px 4px 0 var(--ink)}}</style>
+</head>
+<body>
+<main>
+  <h1>Calculadora de proyección</h1>
+  <p class="lead">Gestiona tu riqueza · Da Vinci Labs. Mueve los números y mira cómo cambian el futuro de tu dinero y tu estilo de vida.</p>
+
+  <section>
+    <h2>1. Proyección con inflación</h2>
+    <p class="sub">¿Cuánto necesitarás al mes en el futuro para vivir como hoy?</p>
+    <div class="grid">
+      <div><label for="p_gasto">Lo que gastas al mes hoy (MXN)</label><input id="p_gasto" type="number" inputmode="decimal" min="0" value="20000"></div>
+      <div><label for="p_anios">Dentro de cuántos años</label><input id="p_anios" type="number" inputmode="decimal" min="0" value="20"></div>
+      <div><label for="p_inf">Inflación anual (%)</label><input id="p_inf" type="number" inputmode="decimal" min="0" step="0.1" value="4"></div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="big" id="p_out">—</div>
+      <p class="note" id="p_note"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Interés compuesto</h2>
+    <p class="sub">Si inviertes cada mes, ¿cuánto podrías tener y cuánto valdría en pesos de hoy?</p>
+    <div class="grid">
+      <div><label for="c_ini">Dinero con el que empiezas (MXN)</label><input id="c_ini" type="number" inputmode="decimal" min="0" value="10000"></div>
+      <div><label for="c_mes">Aportación mensual (MXN)</label><input id="c_mes" type="number" inputmode="decimal" min="0" value="1000"></div>
+      <div><label for="c_rend">Rendimiento anual supuesto (%)</label><input id="c_rend" type="number" inputmode="decimal" min="0" step="0.1" value="8"></div>
+      <div><label for="c_anios">Años</label><input id="c_anios" type="number" inputmode="decimal" min="0" value="10"></div>
+      <div><label for="c_inf">Inflación anual (%)</label><input id="c_inf" type="number" inputmode="decimal" min="0" step="0.1" value="4"></div>
+    </div>
+    <div class="result" aria-live="polite">
+      <div class="big" id="c_out">—</div>
+      <p class="note">Monto final estimado, antes de impuestos y comisiones.</p>
+      <dl>
+        <dt>Lo que tú pusiste</dt><dd id="c_aport">—</dd>
+        <dt>Lo que generó el interés</dt><dd id="c_gan">—</dd>
+        <dt>Valor en pesos de hoy</dt><dd id="c_real">—</dd>
+        <dt>Rendimiento real anual</dt><dd id="c_rr">—</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Regla del 72</h2>
+    <p class="sub">¿En cuántos años se duplica tu dinero?</p>
+    <div class="grid">
+      <div><label for="r_tasa">Rendimiento anual (%)</label><input id="r_tasa" type="number" inputmode="decimal" min="0" step="0.1" value="8"></div>
+    </div>
+    <div class="result" aria-live="polite"><div class="big" id="r_out">—</div></div>
+  </section>
+
+  <section>
+    <h2>Las fórmulas, sin miedo</h2>
+    <p class="sub">Esto es lo que hace la calculadora por dentro. Así puedes repetirlo tú solo.</p>
+
+    <div class="formula">
+      <h3>Proyección con inflación</h3>
+      <p>Lo que hoy cuesta algo, multiplicado por la inflación de cada año.</p>
+      <div class="eq">Costo futuro = Costo de hoy × (1 + inflación)^años</div>
+      <p class="note">Ejemplo: si hoy gastas $20,000 al mes y la inflación es 4% anual, en 20 años necesitarás cerca de $43,800 al mes.</p>
+    </div>
+
+    <div class="formula">
+      <h3>Interés compuesto</h3>
+      <p>Tu dinero genera intereses, y esos intereses también generan intereses.</p>
+      <div class="eq">Monto = Inicial × (1 + r)^n + Aportación × ((1 + r)^n − 1) ÷ r</div>
+      <p class="note">Aquí r es el rendimiento mensual (rendimiento anual ÷ 12) y n es el número de meses. Ejemplo: $10,000 al inicio más $1,000 al mes, a 8% anual durante 10 años, dan cerca de $205,000.</p>
+    </div>
+
+    <div class="formula">
+      <h3>Rendimiento real</h3>
+      <p>Lo que realmente ganas después de la inflación.</p>
+      <div class="eq">Rendimiento real = (1 + rendimiento) ÷ (1 + inflación) − 1</div>
+      <p class="note">Ejemplo: si algo te da 6% y la inflación es 4%, tu poder de compra crece cerca de 2%, no 6%.</p>
+    </div>
+
+    <div class="formula">
+      <h3>Valor en pesos de hoy</h3>
+      <p>Cuánto valdría el monto futuro con los precios actuales.</p>
+      <div class="eq">Valor de hoy = Monto futuro ÷ (1 + inflación)^años</div>
+    </div>
+
+    <div class="formula">
+      <h3>Regla del 72</h3>
+      <p>Un atajo para saber en cuánto tiempo se duplica tu dinero.</p>
+      <div class="eq">Años para duplicar = 72 ÷ rendimiento anual (%)</div>
+      <p class="note">Ejemplo: a 8% anual se duplica en 9 años; a 4%, en 18.</p>
+    </div>
+  </section>
+
+  <p class="aviso">Ejercicio educativo con supuestos. Los rendimientos y la inflación futuros no están garantizados, y esta herramienta no es una recomendación de inversión. Antes de decidir, investiga y compara tus opciones.</p>
+</main>
+
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var mxn = new Intl.NumberFormat("es-MX",{style:"currency",currency:"MXN",maximumFractionDigits:0});
+  var pct = new Intl.NumberFormat("es-MX",{maximumFractionDigits:1});
+  function n(id){ var v = parseFloat($(id).value); return isFinite(v) && v >= 0 ? v : NaN; }
+  function ok(list){ return list.every(function(x){ return !isNaN(x); }); }
+
+  function proy(){
+    var g=n("p_gasto"), a=n("p_anios"), i=n("p_inf");
+    if(!ok([g,a,i])){ $("p_out").textContent="Revisa los datos"; $("p_note").textContent="Escribe números de cero en adelante."; return; }
+    var f = g*Math.pow(1+i/100,a);
+    var perd = (1 - 1/Math.pow(1+i/100,a))*100;
+    $("p_out").textContent = mxn.format(f)+" al mes";
+    $("p_note").textContent = "Para mantener hoy tus "+mxn.format(g)+" de gasto mensual. En "+a+" años, el dinero que no crece pierde cerca de "+pct.format(perd)+"% de su poder de compra.";
+  }
+
+  function comp(){
+    var p=n("c_ini"), m=n("c_mes"), r=n("c_rend"), y=n("c_anios"), inf=n("c_inf");
+    if(!ok([p,m,r,y,inf])){ $("c_out").textContent="Revisa los datos"; ["c_aport","c_gan","c_real","c_rr"].forEach(function(k){$(k).textContent="—";}); return; }
+    var rm=r/100/12, k=Math.round(y*12);
+    var g=Math.pow(1+rm,k);
+    var fv = p*g + (rm===0 ? m*k : m*((g-1)/rm));
+    var aport = p + m*k;
+    var real = fv/Math.pow(1+inf/100,y);
+    var rr = ((1+r/100)/(1+inf/100)-1)*100;
+    $("c_out").textContent = mxn.format(fv);
+    $("c_aport").textContent = mxn.format(aport);
+    $("c_gan").textContent = mxn.format(fv-aport);
+    $("c_real").textContent = mxn.format(real);
+    $("c_rr").textContent = pct.format(rr)+"%";
+  }
+
+  function r72(){
+    var t=n("r_tasa");
+    $("r_out").textContent = (isNaN(t)||t===0) ? "Escribe un rendimiento mayor a 0" : pct.format(72/t)+" años";
+  }
+
+  ["p_gasto","p_anios","p_inf"].forEach(function(id){ $(id).addEventListener("input",proy); });
+  ["c_ini","c_mes","c_rend","c_anios","c_inf"].forEach(function(id){ $(id).addEventListener("input",comp); });
+  $("r_tasa").addEventListener("input",r72);
+  proy(); comp(); r72();
+})();
+</script>
+</body>
+</html>

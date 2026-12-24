@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mi plan de 90 días · Cuadernillo Gestiona tu riqueza</title>
+<style>
+:root{
+  --paper:#F5F6F3; --ink:#172B2A; --muted:#55645F; --line:#D3D9D1; --field:#FFFFFF;
+  --accent:#C98A00; --accent-soft:#F6E7BE; --good:#2F6F5E; --bad:#9B2C1F;
+  --serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#101A19; --ink:#EDF1EC; --muted:#A3B1AB; --line:#2A3A37; --field:#172523; --accent:#E5A92A; --accent-soft:#3A3014; --good:#7CC4AF; --bad:#F0907F;}
+}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;color:var(--ink);font:17px/1.55 var(--sans);background:var(--paper)}
+main{max-width:760px;margin:0 auto;padding:36px 20px 60px}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0}
+h1{font-size:2.1rem} h2{font-size:1.4rem;margin-bottom:6px} h3{font-size:1.05rem;margin:18px 0 2px}
+.kicker{font:600 .8rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.hero{border-bottom:2px solid var(--ink);padding-bottom:22px}
+.lead{color:var(--muted);margin:8px 0 0;max-width:60ch}
+section{padding:28px 0 6px}
+label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:3px}
+input[type=text],input[type=number],input[type=date]{width:100%;font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:7px 9px}
+textarea{width:100%;font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px 10px;resize:vertical}
+input:focus-visible,button:focus-visible,textarea:focus-visible,.fl:focus-within{outline:3px solid var(--accent);outline-offset:1px}
+button,.fl{font:600 .92rem var(--sans);border:2px solid var(--ink);background:transparent;color:var(--ink);padding:7px 13px;border-radius:4px;cursor:pointer;display:inline-block}
+button:hover:not(:disabled),.fl:hover{background:var(--ink);color:var(--paper)}
+button:disabled{opacity:.4;cursor:default}
+.fl input{position:absolute;opacity:0;width:1px;height:1px}
+.tip{background:var(--accent-soft);border-left:5px solid var(--accent);padding:12px 16px;margin:14px 0}
+.tip ul{margin:6px 0 0;padding-left:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px 16px;margin-top:10px}
+.res{color:var(--muted);margin:8px 0 0} .res b{color:var(--ink);font-variant-numeric:tabular-nums}
+.warn{color:var(--bad);font-weight:600;margin:6px 0 0}
+.okk{color:var(--good);font-weight:600}
+.bar{height:22px;background:var(--field);border:2px solid var(--ink);border-radius:12px;overflow:hidden;margin:10px 0}
+.bar i{display:block;height:100%;width:0;background:var(--good);transition:width .35s}
+.bar.gold i{background:var(--accent)}
+.hab{display:grid;grid-template-columns:1fr;gap:8px;margin-top:10px}
+.hab input[type=text]{background:var(--field)}
+.dayhead{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px 18px;margin-top:6px}
+.dnum{font:700 2rem var(--serif);line-height:1}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chip{border:2px solid var(--line);border-radius:999px;padding:4px 12px;font-weight:600;font-size:.95rem;background:var(--field);font-variant-numeric:tabular-nums}
+.chip.hot{border-color:var(--accent);background:var(--accent-soft)}
+.chk{display:flex;align-items:center;gap:14px;border:2px solid var(--line);border-radius:10px;padding:14px 16px;margin-top:10px;background:var(--field);cursor:pointer;color:var(--ink);font-size:1.02rem;margin-bottom:0}
+.chk input{width:26px;height:26px;accent-color:var(--good);flex:none}
+.chk.on{border-color:var(--good)}
+.chk.off{opacity:.5;cursor:default}
+.dayline{margin:12px 0 0;font-weight:600}
+.mapa{display:grid;grid-template-columns:repeat(13,1fr);gap:4px;margin-top:10px}
+.mh{font-size:.6rem;color:var(--muted);text-align:center;font-weight:600}
+.cell{position:relative;aspect-ratio:1;padding:0;border:1px solid var(--line);border-radius:4px;background:var(--field);overflow:hidden;min-width:0}
+.cell:hover:not(:disabled){background:var(--field);color:inherit;border-color:var(--ink)}
+.cell i{position:absolute;inset:0;background:var(--good);opacity:0}
+.cell.perf i{background:var(--accent)}
+.cell.fut{opacity:.35}
+.cell.hoy{outline:2px solid var(--ink);outline-offset:1px}
+.cell.sel{box-shadow:0 0 0 3px var(--accent)}
+.cell.vac{visibility:hidden}
+.ley{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.88rem;color:var(--muted);margin-top:10px}
+.ley s{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;text-decoration:none;border:1px solid var(--line)}
+.row{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;border-top:1px solid var(--line);padding:9px 0;color:var(--ink);font-size:1rem;margin:0}
+.row input[type=checkbox]{width:22px;height:22px;accent-color:var(--good)}
+.row .pp{font-weight:700;color:var(--accent);font-size:.9rem;white-space:nowrap}
+.prz{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:start}
+.ico{width:52px;height:52px;font-size:1.9rem;text-align:center;line-height:52px;border-radius:50%;background:var(--accent-soft);border:2px solid var(--accent)}
+.pg{display:grid;grid-template-columns:1fr 110px;gap:8px}
+.st{display:flex;align-items:center;gap:10px;margin-top:6px;font-size:.9rem;color:var(--muted)}
+.st input{width:20px;height:20px;accent-color:var(--good)}
+.prz.lock .ico{opacity:.4;filter:grayscale(1)}
+.card{border:2px solid var(--ink);border-radius:14px;padding:20px 18px;background:var(--field);margin-top:12px}
+.card .tt{font:600 .8rem var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.card .nv{display:flex;align-items:center;gap:14px;margin-top:8px}
+.card .nv span{font-size:3rem;line-height:1}
+.card .nv b{display:block;font:700 1.6rem var(--serif)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:16px}
+.stat{border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.stat b{display:block;font:700 1.35rem var(--serif);font-variant-numeric:tabular-nums}
+.stat small{color:var(--muted);font-size:.8rem}
+.ins{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:10px}
+.in{border:2px dashed var(--line);border-radius:10px;padding:10px 8px;text-align:center;opacity:.55}
+.in.on{opacity:1;border:2px solid var(--accent);background:var(--accent-soft)}
+.in span{display:block;font-size:1.7rem;line-height:1.2}
+.in b{display:block;font-size:.88rem;line-height:1.25;margin-top:2px}
+.in small{display:block;color:var(--muted);font-size:.74rem;line-height:1.25;margin-top:3px}
+.in em{display:block;font-style:normal;font-weight:700;font-size:.78rem;color:var(--accent);margin-top:2px}
+.dl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+#dlmsg,#arcmsg{color:var(--muted);font-size:.9rem}
+.aviso{border-top:1px solid var(--line);margin-top:28px;padding-top:14px;color:var(--muted);font-size:.88rem}
+@media (max-width:520px){h1{font-size:1.8rem}.mapa{gap:3px}.mh{font-size:.52rem}}
+@media print{html,body{background:#fff;color:#000}.noprint{display:none!important}main{padding:0;max-width:none}.card,.in,.prz{break-inside:avoid}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style id="pop">
+:root{color-scheme:light;--paper:#fffaf0;--ink:#1b1f3b;--muted:#4d5274;--line:#e3dccb;--field:#fff;--accent:#ff9f1c;--accent-soft:#fff1b8;--accent-ink:#1b1f3b;--good:#2f9e68;--serif:'Archivo','Arial Black',system-ui,sans-serif;--sans:'DM Sans',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+html,body{background:var(--paper)}
+h1,h2,h3{font-family:var(--serif);font-weight:900;letter-spacing:-.01em}
+.kicker{color:#c8372d}
+.hero{background:#ffd447;border:2.5px solid var(--ink);border-radius:24px;box-shadow:6px 6px 0 var(--ink);padding:22px;margin-bottom:8px}
+.hero .lead{color:var(--ink)}
+.hero svg{color:var(--ink)}
+.tip,.frase{border:2.5px solid var(--ink)!important;border-radius:18px;box-shadow:4px 4px 0 var(--ink);background:#fff1b8}
+input[type=number],input[type=text],input[type=date],input[type=email],select,textarea{border:2px solid var(--ink);border-radius:12px;background:#fff;min-height:44px}
+button{border-width:2.5px;border-radius:12px;font-weight:700;box-shadow:3px 3px 0 var(--ink);background:#fff}
+button:hover{background:#ffd447;color:var(--ink)}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+section{border-color:var(--ink)}
+.hf{float:right;order:9;flex:none;width:150px;aspect-ratio:1;margin:0 0 10px 16px;display:grid;place-content:center;gap:4px;text-align:center;padding:10px;border:2.5px dashed var(--ink);border-radius:18px;background:rgba(255,255,255,.75);font-size:13px;line-height:1.3}
+.hf b{font:900 15px var(--serif)}
+@media(max-width:560px){.hf{float:none;width:120px;margin:0 0 12px}}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
+</style>
+<style id="movil">@media screen and (max-width:759px){main{padding:12px 10px 56px}.hero{padding:18px 16px;border-radius:18px;box-shadow:4px 4px 0 var(--ink)}}</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <div class="kicker">Cuadernillo · Gestiona tu riqueza</div>
+    <h1>Mi plan de 90 días: el juego de mis logros</h1>
+    <p class="lead">Cada día marcas tus hábitos, sumas puntos, cuidas tu racha y desbloqueas premios. Al final ves todo lo que lograste.</p>
+  </div>
+
+  <section>
+    <div class="tip"><b>Cómo se juega</b>
+      <ul>
+        <li>Cada hábito del día vale <b>1 punto</b>, y <b>+1</b> si cumples los cuatro.</li>
+        <li>Tu <b>racha</b> son los días seguidos en que hiciste al menos un hábito. Si fallas un día, la racha vuelve a empezar, pero tus puntos se quedan.</li>
+        <li>Las <b>misiones</b> son metas de una sola vez y valen de 10 a 50 puntos. Las <b>insignias</b> se ganan solas y algunas dan puntos extra.</li>
+        <li>Con los puntos subes de nivel y desbloqueas <b>premios</b> pequeños que tú eliges.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <h2>1. Mi plan</h2>
+    <div class="grid">
+      <div><label for="alias">Mi nombre o alias</label><input id="alias" type="text" maxlength="30" autocomplete="off"></div>
+      <div><label for="ini">Mi día de inicio</label><input id="ini" type="date"></div>
+    </div>
+    <div class="dl noprint" style="margin-top:10px"><button type="button" id="hoyini">Empezar hoy</button><span class="res" id="iniinfo" style="margin:0"></span></div>
+    <h3>Mis 4 hábitos diarios</h3>
+    <p class="res" style="margin-top:2px">Ya vienen sugeridos. Cámbialos por lo que sí vas a hacer todos los días.</p>
+    <div class="hab" id="habs"></div>
+    <label for="comp" style="margin-top:14px">Me comprometo a</label>
+    <textarea id="comp" rows="3" maxlength="600"></textarea>
+  </section>
+
+  <section>
+    <h2>2. Mi día</h2>
+    <div class="dayhead"><div class="dnum" id="dnum" aria-live="polite">—</div></div>
+    <div class="chips" id="chips" aria-live="polite"></div>
+    <div class="grid" style="max-width:260px"><div><label for="fecha">Registrando el día</label><input id="fecha" type="date"></div></div>
+    <div id="dia"></div>
+    <p class="dayline" id="dayline" aria-live="polite"></p>
+  </section>
+
+  <section>
+    <h2>3. Mi mapa de 90 días</h2>
+    <p class="res" style="margin-top:2px">Cada cuadro es un día. Toca uno para registrar o corregir ese día.</p>
+    <div class="mapa" id="mapa"></div>
+    <div class="ley"><span><s style="background:var(--field)"></s>Sin hábitos</span><span><s style="background:var(--good);opacity:.5"></s>Algunos</span><span><s style="background:var(--good)"></s>Casi todos</span><span><s style="background:var(--accent)"></s>Día perfecto</span></div>
+  </section>
+
+  <section>
+    <h2>4. Misiones y premios</h2>
+    <div id="gtr-banner"></div>
+    <div id="mis"></div>
+    <h3 style="margin-top:26px">Mis premios</h3>
+    <p class="res" style="margin-top:2px">Se desbloquean con puntos. Cambia el nombre o el costo por lo que a ti te motive. Un premio no debe costar más de lo que llevas aportado.</p>
+    <div class="grid" style="max-width:300px"><div><label for="apor">Lo que llevo aportado (MXN)</label><input id="apor" type="number" inputmode="decimal" min="0"></div></div>
+    <div id="pre"></div>
+    <p class="warn" id="alerta" aria-live="polite"></p>
+  </section>
+
+  <section>
+    <h2>5. Mis logros</h2>
+    <div class="card" id="card"></div>
+    <div class="dl noprint">
+      <button type="button" id="dlimg">Descargar mi tarjeta</button>
+      <button type="button" id="dlpdf">Descargar todo en PDF</button>
+      <span id="dlmsg" aria-live="polite"></span>
+    </div>
+
+    <h3 class="noprint" style="margin-top:26px">Guardar mi avance</h3>
+    <p class="res noprint" style="margin-top:2px">Tu avance se guarda solo en este navegador. Descarga tu archivo de vez en cuando para no perderlo y para abrirlo en otro dispositivo. No se envía a ningún servidor.</p>
+    <div class="dl noprint">
+      <button type="button" id="dljson">Descargar mi archivo</button>
+      <label class="fl">Subir mi archivo<input type="file" id="upjson" accept=".json,application/json"></label>
+      <button type="button" id="reset">Empezar de nuevo</button>
+    </div>
+    <p class="res noprint" id="arcmsg" aria-live="polite"></p>
+  </section>
+
+  <p class="aviso">Juego educativo para crear hábitos; los premios y los montos son ejemplos que cada quien decide. Da Vinci Labs · Gestiona tu riqueza.</p>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+/* Gestiona tu riqueza · lectura de Mi dinero (solo lectura, en tu navegador).
+   Lee el archivo de progreso de Mi dinero desde este mismo navegador (localStorage)
+   o desde el archivo .json que la persona sube. No envía nada a ningún servidor. */
+(function(){
+  var KEY = "gtr_mi_dinero_v2", datos = null, origen = "";
+  function p2(n){ return (n < 10 ? "0" : "")+n; }
+  function iso(d){ return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate()); }
+  function mk(f){ return f.slice(0,7); }
+  function num(x){ var v = parseFloat(x); return isFinite(v) && v > 0 ? v : 0; }
+  function valido(d){ return d && typeof d === "object" && Array.isArray(d.movs) && d.movs.length >= 0; }
+  function leerLocal(){ try{ var d = JSON.parse(localStorage.getItem(KEY)); return valido(d) ? d : null; }catch(e){ return null; } }
+  function cargar(){ if(!datos){ datos = leerLocal(); if(datos) origen = "navegador"; } return datos; }
+
+  function mesesAtras(n){ var h = new Date(), o = []; for(var i=0;i<n;i++){ var d = new Date(h.getFullYear(), h.getMonth()-i, 1); o.push(d.getFullYear()+"-"+p2(d.getMonth()+1)); } return o; }
+
+  function resumen(){
+    var d = cargar(); if(!d) return null;
+    var cfg = d.cfg || {}, movs = d.movs.filter(function(m){ return m && typeof m.f === "string"; });
+    function suma(filtro){ var s = 0; movs.forEach(function(m){ if(filtro(m)) s += num(m.m); }); return s; }
+    function mes(k){
+      var o = {ing:suma(function(m){ return m.t === "ingreso" && mk(m.f) === k; }), n:0};
+      ["b","s","r","h"].forEach(function(c){ o[c] = suma(function(m){ return m.t === "gasto" && m.c === c && mk(m.f) === k; }); });
+      o.gas = o.b+o.s+o.r+o.h;
+      o.aportes = suma(function(m){ return m.t === "aporte" && mk(m.f) === k; });
+      o.ap = {};
+      ["f1","f2","inv"].forEach(function(c){ o.ap[c] = suma(function(m){ return m.t === "aporte" && m.c === c && mk(m.f) === k; }); });
+      o.n = movs.filter(function(m){ return mk(m.f) === k; }).length;
+      return o;
+    }
+    var hoyK = mk(iso(new Date())), act = mes(hoyK);
+    var ult = mesesAtras(3).map(mes).filter(function(x){ return x.n > 0; });
+    var prom = {ing:0,b:0,s:0,r:0,h:0,gas:0,meses:ult.length};
+    ult.forEach(function(x){ ["ing","b","s","r","h","gas"].forEach(function(k){ prom[k] += x[k]/ult.length; }); });
+    function saldo(c, ini){ return num(ini) + suma(function(m){ return m.t === "aporte" && m.c === c; }) - suma(function(m){ return m.t === "retiro" && m.c === c; }); }
+    var sal = {f1:saldo("f1",cfg.ini1), f2:saldo("f2",cfg.ini2), inv:saldo("inv",cfg.iniInv)};
+    var hace = new Date(); hace.setDate(hace.getDate()-28);
+    var ritmo = suma(function(m){ return m.t === "aporte" && m.f >= iso(hace); })/4;
+    return {alias:d.alias || "", origen:origen, cfg:cfg, mes:act, prom:prom, saldos:sal,
+            aportado:sal.f1+sal.f2+sal.inv, ritmoSemanal:ritmo, hayMovs:movs.length > 0};
+  }
+
+  /* Pone arriba de la página un aviso con: traer mis datos / subir mi archivo. */
+  function banner(opts){
+    var host = document.getElementById(opts.id || "gtr-banner"); if(!host) return;
+    if(!document.getElementById("gtr-css")){
+      var st = document.createElement("style"); st.id = "gtr-css";
+      st.textContent = ".gtr-b{background:var(--accent-soft,#F6E7BE);border-left:5px solid var(--accent,#C98A00);padding:12px 16px;margin:14px 0;font:.95rem/1.5 var(--sans,system-ui)}"+
+        ".gtr-b b{font-weight:700}.gtr-b .gtr-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}"+
+        ".gtr-b button,.gtr-b label.gtr-f{font:600 .9rem var(--sans,system-ui);border:2px solid var(--ink,#172B2A);background:transparent;color:var(--ink,#172B2A);padding:6px 12px;border-radius:4px;cursor:pointer}"+
+        ".gtr-b input[type=file]{display:none}.gtr-b a{color:inherit;font-weight:600}";
+      document.head.appendChild(st);
+    }
+    function pinta(msg){
+      var r = resumen(), h = '<div class="gtr-b noprint" role="status">';
+      if(r && r.hayMovs){
+        h += '<b>Tus datos de Mi dinero están disponibles'+(r.alias ? ', '+esc(r.alias) : '')+'.</b> '+(opts.texto || "Puedes traerlos aquí con un clic. Solo se leen, no se cambian.");
+        h += '<div class="gtr-a"><button type="button" id="gtr-usar">'+(opts.boton || "Traer mis datos")+'</button><span id="gtr-msg" aria-live="polite">'+(msg || "")+'</span></div>';
+      } else {
+        h += '<b>Aún no hay registros de Mi dinero en este navegador.</b> '+(opts.vacio || "Si ya llevas tu bitácora, súbela aquí. Si no, empieza en")+' <a href="cuadernillo-mi-dinero.html">Mi dinero</a>.';
+        h += '<div class="gtr-a"><label class="gtr-f">Subir mi archivo de Mi dinero<input type="file" id="gtr-file" accept=".json,application/json"></label><span id="gtr-msg" aria-live="polite">'+(msg || "")+'</span></div>';
+      }
+      host.innerHTML = h+'</div>';
+      var u = document.getElementById("gtr-usar"); if(u) u.addEventListener("click", function(){ opts.alUsar(resumen()); document.getElementById("gtr-msg").textContent = "Listo. Revisa los montos y ajusta lo que quieras."; });
+      var f = document.getElementById("gtr-file"); if(f) f.addEventListener("change", function(){
+        var file = f.files && f.files[0]; if(!file) return;
+        if(file.size > 5*1024*1024){ pinta("Ese archivo es muy grande."); return; }
+        var rd = new FileReader();
+        rd.onload = function(){
+          try{ var d = JSON.parse(rd.result); if(!valido(d) || d.tipo !== "mi-dinero") throw 0; datos = d; origen = "archivo"; pinta(); }
+          catch(e){ pinta("Ese archivo no es de Mi dinero."); }
+        };
+        rd.readAsText(file);
+      });
+    }
+    pinta();
+  }
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  window.GTR = {resumen:resumen, banner:banner};
+})();
+
+</script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var mxn = new Intl.NumberFormat("es-MX",{style:"currency",currency:"MXN",maximumFractionDigits:0});
+  var KEY = "gtr_plan90_v1", KDIRTY = "gtr_plan90_dirty", NH = 4, DIAS = 90;
+  function num(x){ var v = parseFloat(x); return isFinite(v) && v > 0 ? v : 0; }
+  function p2(n){ return (n < 10 ? "0" : "")+n; }
+  function fs(d){ return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate()); }
+  function pd(s){ var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(typeof s === "string" ? s : ""); if(!m) return null; var d = new Date(+m[1],+m[2]-1,+m[3]); return fs(d) === s ? d : null; }
+  function ut(d){ return Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()); }
+  function diff(a,b){ return Math.round((ut(pd(b))-ut(pd(a)))/864e5); }
+  function add(s,n){ var d = pd(s); d.setDate(d.getDate()+n); return fs(d); }
+  function hoy(){ return fs(new Date()); }
+  function fecha(s){ var d = pd(s); return d ? d.toLocaleDateString("es-MX",{day:"numeric",month:"long"}) : ""; }
+  function str(x,n){ return typeof x === "string" ? x.slice(0,n) : ""; }
+
+  /* ---------- datos fijos ---------- */
+  var HAB0 = ["Anoto mis gastos del día","Digo mi declaración diaria","Reviso mis fondos y mis metas","Estudio 20 minutos de finanzas o bolsa"];
+  var PRE0 = [
+    {i:"☕",n:"Micro premio: un café o antojito que me guste",p:40,c:80},
+    {i:"🍔",n:"Micro premio: mi comida favorita",p:100,c:150},
+    {i:"🎬",n:"Una película o una salida corta",p:180,c:200},
+    {i:"🍽️",n:"Premio mayor: una cena especial",p:300,c:500},
+    {i:"🌴",n:"Premio de los 90 días: un paseo",p:450,c:800}
+  ];
+  var MIS = [
+    {g:"Para arrancar (semana 1)",id:"m1",n:"Califiqué mis 7 pilares",p:10},
+    {g:"Para arrancar (semana 1)",id:"m2",n:"Identifiqué mis gastos hormiga",p:20},
+    {g:"Para arrancar (semana 1)",id:"m3",n:"Hice mi primer apartado",p:20},
+    {g:"Para tomar ritmo (semanas 2 a 4)",id:"m4",n:"Primeros mil pesos en mi Fondo de riesgo 1",p:30},
+    {g:"Para tomar ritmo (semanas 2 a 4)",id:"m5",n:"Practiqué en TradingView",p:20},
+    {g:"Para crecer (semanas 5 a 12)",id:"m6",n:"Hice mi primera inversión pequeña o simulada",p:30},
+    {g:"Para crecer (semanas 5 a 12)",id:"m7",n:"Un mes de gastos básicos cubierto",p:50}
+  ];
+  var LV = [["🌱","Semilla",0],["🥉","Bronce",100],["🥈","Plata",250],["🥇","Oro",450],["👑","Corona",650]];
+  var INS = [
+    {ic:"🌱",n:"Primer paso",d:"Marca tu primer hábito.",b:0,ok:function(s){ return s.act >= 1; }},
+    {ic:"⭐",n:"Día perfecto",d:"Cumple los 4 hábitos en un día.",b:0,ok:function(s){ return s.perf >= 1; }},
+    {ic:"🔥",n:"Racha de 7 días",d:"7 días seguidos con al menos un hábito.",b:10,ok:function(s){ return s.best >= 7; }},
+    {ic:"🔥",n:"Racha de 21 días",d:"21 días seguidos.",b:30,ok:function(s){ return s.best >= 21; }},
+    {ic:"🔥",n:"Racha de 45 días",d:"45 días seguidos.",b:50,ok:function(s){ return s.best >= 45; }},
+    {ic:"🌟",n:"7 días perfectos",d:"Suma 7 días con los 4 hábitos.",b:15,ok:function(s){ return s.perf >= 7; }},
+    {ic:"📅",n:"30 días activos",d:"Suma 30 días con al menos un hábito.",b:20,ok:function(s){ return s.act >= 30; }},
+    {ic:"🎯",n:"Primera misión",d:"Cumple una misión.",b:0,ok:function(s){ return s.misN >= 1; }},
+    {ic:"🏁",n:"Todas las misiones",d:"Cumple las 7 misiones.",b:30,ok:function(s){ return s.misN === MIS.length; }},
+    {ic:"🎁",n:"Primer premio",d:"Reclama un premio.",b:0,ok:function(s){ return s.prN >= 1; }},
+    {ic:"🛟",n:"Fondo de riesgo 1 completo",d:"Se desbloquea con tus datos de Mi dinero.",b:0,ok:function(s){ return s.f1ok; }},
+    {ic:"📈",n:"Primera inversión",d:"Se desbloquea con tus datos de Mi dinero.",b:0,ok:function(s){ return s.invok; }},
+    {ic:"👑",n:"Plan completado",d:"Llega al día 90 con 60 días activos o más.",b:50,ok:function(s){ return s.estado === "fin" && s.act >= 60; }}
+  ];
+
+  /* ---------- estado ---------- */
+  function vacio(){
+    return {app:"gestiona-tu-riqueza",tipo:"plan-90",v:1,alias:"",inicio:"",habs:HAB0.slice(),comp:"",dias:{},misiones:{},apor:0,
+      premios:PRE0.map(function(p){ return {n:p.n,c:p.c,g:false}; })};
+  }
+  function clean(d){
+    if(!d || typeof d !== "object" || d.tipo !== "plan-90") return null;
+    var o = vacio(), i;
+    o.alias = str(d.alias,30); if(pd(d.inicio)) o.inicio = d.inicio;
+    if(Array.isArray(d.habs)) for(i=0;i<NH;i++){ var h = str(d.habs[i],60).trim(); if(h) o.habs[i] = h; }
+    o.comp = str(d.comp,600);
+    if(d.dias && typeof d.dias === "object"){
+      var n = 0;
+      Object.keys(d.dias).forEach(function(k){
+        if(n > 400 || !pd(k) || !Array.isArray(d.dias[k])) return;
+        var r = [], any = false; for(var j=0;j<NH;j++){ var v = d.dias[k][j] ? 1 : 0; r.push(v); if(v) any = true; }
+        if(any){ o.dias[k] = r; n++; }
+      });
+    }
+    if(d.misiones && typeof d.misiones === "object") MIS.forEach(function(m){ if(d.misiones[m.id] === true) o.misiones[m.id] = true; });
+    o.apor = Math.min(num(d.apor),1e9);
+    if(Array.isArray(d.premios)) for(i=0;i<PRE0.length;i++){
+      var p = d.premios[i]; if(p && typeof p === "object") o.premios[i] = {n:str(p.n,80) || PRE0[i].n, c:Math.min(num(p.c),1e9), g:p.g === true};
+    }
+    return o;
+  }
+  var S;
+  try{ S = clean(JSON.parse(localStorage.getItem(KEY))); }catch(e){ S = null; }
+  if(!S) S = vacio();
+  var sel = "";
+  function guardar(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); localStorage.setItem(KDIRTY,"1"); }catch(e){} avisoArchivo(); }
+
+  /* ---------- cálculo ---------- */
+  function conteo(k){ var a = S.dias[k], c = 0; if(a) for(var i=0;i<NH;i++) if(a[i]) c++; return c; }
+  function calc(){
+    var s = {pts:0,hp:0,act:0,perf:0,best:0,cur:0,dayN:0,estado:"sin",fin:"",last:""}, ini = S.inicio, t = hoy();
+    if(ini){
+      var off = diff(ini,t); s.fin = add(ini,DIAS-1);
+      s.estado = off < 0 ? "antes" : (off >= DIAS ? "fin" : "curso");
+      s.dayN = off < 0 ? 0 : Math.min(off+1,DIAS);
+      if(off >= 0){
+        var lastI = Math.min(off,DIAS-1), run = 0, i, c;
+        s.last = add(ini,lastI);
+        for(i=0;i<=lastI;i++){
+          c = conteo(add(ini,i));
+          if(c > 0){ s.act++; run++; if(run > s.best) s.best = run; } else run = 0;
+          if(c === NH) s.perf++;
+          s.hp += c + (c === NH ? 1 : 0);
+        }
+        var j = lastI; if(conteo(add(ini,j)) === 0 && s.estado === "curso") j--;
+        while(j >= 0 && conteo(add(ini,j)) > 0){ s.cur++; j--; }
+      }
+    }
+    var R = null; try{ R = window.GTR ? GTR.resumen() : null; }catch(e){}
+    s.R = (R && R.hayMovs) ? R : null;
+    s.f1ok = !!(s.R && s.R.saldos.f1 >= ((s.R.cfg && s.R.cfg.m1) || 5000));
+    s.invok = !!(s.R && s.R.saldos.inv > 0);
+    s.misN = 0; s.misP = 0;
+    MIS.forEach(function(m){ if(S.misiones[m.id]){ s.misN++; s.misP += m.p; } });
+    s.prN = S.premios.filter(function(p){ return p.g; }).length;
+    s.bonus = 0;
+    s.ins = INS.map(function(x){ var ok = !!x.ok(s); if(ok) s.bonus += x.b; return {d:x,ok:ok}; });
+    s.pts = s.hp + s.misP + s.bonus;
+    s.lv = 0; LV.forEach(function(l,i){ if(s.pts >= l[2]) s.lv = i; });
+    return s;
+  }
+
+  /* ---------- pintar ---------- */
+  var ST;
+  function elegirDia(){
+    if(!S.inicio){ sel = ""; return; }
+    var t = hoy(), ini = S.inicio, fin = add(ini,DIAS-1);
+    if(diff(ini,t) < 0){ sel = ""; return; }
+    var tope = diff(fin,t) > 0 ? fin : t;
+    if(!sel || diff(ini,sel) < 0 || diff(sel,tope) < 0) sel = tope;
+  }
+  function pintaPlan(){
+    $("ini").value = S.inicio || "";
+    var info = $("iniinfo");
+    if(!S.inicio) info.textContent = "Elige una fecha o toca Empezar hoy.";
+    else info.textContent = "Termina el "+fecha(add(S.inicio,DIAS-1))+".";
+  }
+  function pintaDia(){
+    var s = ST, box = $("dia"), f = $("fecha");
+    box.innerHTML = ""; f.disabled = true; f.value = "";
+    var dn = $("dnum");
+    if(s.estado === "sin"){ dn.textContent = "Elige tu día de inicio"; $("chips").innerHTML = ""; $("dayline").textContent = "Escribe tu fecha de inicio en el paso 1 y empieza a marcar tus hábitos."; return; }
+    if(s.estado === "antes"){ dn.textContent = "Empiezas el "+fecha(S.inicio); $("chips").innerHTML = ""; $("dayline").textContent = "Todavía no empieza tu plan. Cuando llegue el día, vuelve aquí a marcar tus hábitos."; return; }
+    dn.textContent = s.estado === "fin" ? "Terminaste los 90 días" : "Día "+s.dayN+" de "+DIAS;
+    var lv = LV[s.lv], nx = LV[s.lv+1];
+    $("chips").innerHTML =
+      '<span class="chip'+(s.cur >= 3 ? ' hot' : '')+'">🔥 Racha: '+s.cur+(s.cur === 1 ? ' día' : ' días')+'</span>'+
+      '<span class="chip">⭐ '+s.pts+' puntos</span>'+
+      '<span class="chip">'+lv[0]+' '+lv[1]+(nx ? ' · '+(nx[2]-s.pts)+' para '+nx[1] : '')+'</span>';
+    f.disabled = false; f.min = S.inicio; f.max = s.last; f.value = sel;
+    var a = S.dias[sel] || [0,0,0,0];
+    S.habs.forEach(function(h,i){
+      var l = document.createElement("label"); l.className = "chk"+(a[i] ? " on" : "");
+      var c = document.createElement("input"); c.type = "checkbox"; c.checked = !!a[i]; c.setAttribute("data-i",i);
+      var sp = document.createElement("span"); sp.textContent = h;
+      l.appendChild(c); l.appendChild(sp); box.appendChild(l);
+    });
+    var n = conteo(sel);
+    $("dayline").innerHTML = (sel === hoy() ? "Hoy" : fecha(sel))+": <b>"+n+" de "+NH+"</b> hábitos · <b>+"+(n+(n === NH ? 1 : 0))+"</b> "+((n+(n === NH ? 1 : 0)) === 1 ? "punto" : "puntos")+(n === NH ? " · ¡día perfecto! ⭐" : "");
+  }
+  var mapaListo = false;
+  function construyeMapa(){
+    var m = $("mapa"), h = "", w, r;
+    for(w=0;w<13;w++) h += '<div class="mh">S'+(w+1)+'</div>';
+    for(r=0;r<7;r++) for(w=0;w<13;w++){
+      var k = w*7+r;
+      h += k < DIAS ? '<button type="button" class="cell" data-k="'+k+'" aria-label="Día '+(k+1)+'"><i></i></button>' : '<div class="cell vac"></div>';
+    }
+    m.innerHTML = h; mapaListo = true;
+  }
+  function pintaMapa(){
+    if(!mapaListo) construyeMapa();
+    var t = hoy();
+    var cells = $("mapa").querySelectorAll("button.cell");
+    Array.prototype.forEach.call(cells,function(b){
+      var k = +b.getAttribute("data-k"), tag = b.querySelector("i");
+      if(!S.inicio){ b.disabled = true; b.className = "cell fut"; tag.style.opacity = 0; b.setAttribute("aria-label","Día "+(k+1)); return; }
+      var d = add(S.inicio,k), fut = diff(d,t) < 0, c = conteo(d);
+      b.disabled = fut;
+      b.className = "cell"+(fut ? " fut" : "")+(c === NH ? " perf" : "")+(d === t ? " hoy" : "")+(d === sel ? " sel" : "");
+      tag.style.opacity = c === 0 ? 0 : (c === NH ? 1 : (0.3+0.6*c/NH).toFixed(2));
+      b.setAttribute("aria-label","Día "+(k+1)+", "+fecha(d)+": "+c+" de "+NH+" hábitos");
+    });
+  }
+  var misListo = false, preListo = false;
+  function pintaMis(){
+    var box = $("mis");
+    if(!misListo){
+      var g = "", h = "";
+      MIS.forEach(function(m){
+        if(m.g !== g){ g = m.g; h += '<h3>'+g+'</h3>'; }
+        h += '<label class="row"><input type="checkbox" data-m="'+m.id+'"><span>'+m.n+'</span><span class="pp">+'+m.p+' pts</span></label>';
+      });
+      box.innerHTML = h; misListo = true;
+    }
+    MIS.forEach(function(m){ box.querySelector('[data-m="'+m.id+'"]').checked = !!S.misiones[m.id]; });
+  }
+  function pintaPre(){
+    var box = $("pre"), s = ST;
+    if(!preListo){
+      box.innerHTML = PRE0.map(function(p,i){
+        return '<div class="prz" id="pz'+i+'"><div class="ico" aria-hidden="true">'+p.i+'</div><div><div class="pg">'+
+          '<div><label for="pn'+i+'">Premio</label><input type="text" id="pn'+i+'" maxlength="80" data-p="'+i+'" data-k="n"></div>'+
+          '<div><label for="pc'+i+'">Costo (MXN)</label><input type="number" id="pc'+i+'" inputmode="decimal" min="0" data-p="'+i+'" data-k="c"></div></div>'+
+          '<div class="st"><input type="checkbox" id="pg'+i+'" data-p="'+i+'" data-k="g" aria-label="Reclamado"><span id="ps'+i+'"></span></div></div></div>';
+      }).join("");
+      preListo = true;
+    }
+    var apor = S.apor, bad = [];
+    PRE0.forEach(function(p,i){
+      var d = S.premios[i], ok = s.pts >= p.p, n = $("pn"+i), c = $("pc"+i), cb = $("pg"+i);
+      if(document.activeElement !== n) n.value = d.n;
+      if(document.activeElement !== c) c.value = d.c || "";
+      cb.checked = d.g; cb.disabled = !ok && !d.g;
+      $("pz"+i).className = "prz"+(ok || d.g ? "" : " lock");
+      $("ps"+i).textContent = ok ? (d.g ? "Reclamado" : "Desbloqueado: ya puedes reclamarlo") : "Faltan "+(p.p-s.pts)+" puntos para desbloquearlo ("+p.p+")";
+      if(d.g && d.c > apor) bad.push(d.n);
+    });
+    if($("apor") !== document.activeElement) $("apor").value = apor || "";
+    $("alerta").textContent = bad.length ? "Reclamaste un premio que cuesta más de lo que llevas aportado ("+bad[0]+"). Elige uno más pequeño o aporta un poco más antes de reclamarlo." : "";
+  }
+  function pintaLogros(){
+    var s = ST, lv = LV[s.lv], nx = LV[s.lv+1];
+    var pc = nx ? Math.min(100,Math.round((s.pts-lv[2])/(nx[2]-lv[2])*100)) : 100;
+    var nombre = S.alias ? "Logros de "+esc(S.alias) : "Mis logros";
+    var rango = S.inicio ? fecha(S.inicio)+" al "+fecha(add(S.inicio,DIAS-1)) : "Plan de 90 días";
+    var ganadas = s.ins.filter(function(x){ return x.ok; }).length;
+    var h = '<div class="tt">'+nombre+' · '+rango+'</div>'+
+      '<div class="nv"><span aria-hidden="true">'+lv[0]+'</span><div><b>Nivel '+lv[1]+'</b><small>'+s.pts+' puntos'+(nx ? ' · te faltan '+(nx[2]-s.pts)+' para '+nx[1] : ' · nivel máximo')+'</small></div></div>'+
+      '<div class="bar gold" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="'+pc+'" aria-label="Avance al siguiente nivel"><i style="width:'+pc+'%"></i></div>'+
+      '<div class="stats">'+
+        stat(s.act,"días activos")+stat(s.best,"mejor racha")+stat(s.cur,"racha actual")+stat(s.perf,"días perfectos")+
+        stat(s.misN+"/"+MIS.length,"misiones")+stat(s.prN,"premios reclamados")+
+        stat(s.R ? mxn.format(s.R.aportado) : "—","aportado (Mi dinero)")+stat(ganadas+"/"+INS.length,"insignias")+
+      '</div><h3 style="margin-top:18px">Mis insignias</h3><div class="ins">'+
+      s.ins.map(function(x){ return '<div class="in'+(x.ok ? ' on' : '')+'"><span aria-hidden="true">'+x.d.ic+'</span><b>'+x.d.n+'</b><small>'+(x.ok ? "¡Lograda!" : x.d.d)+'</small>'+(x.d.b ? '<em>+'+x.d.b+' pts</em>' : '')+'</div>'; }).join("")+
+      '</div>';
+    $("card").innerHTML = h;
+  }
+  function stat(v,l){ return '<div class="stat"><b>'+v+'</b><small>'+l+'</small></div>'; }
+  function esc(s){ return String(s).replace(/[&<>"']/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function todo(){ ST = calc(); elegirDia(); pintaPlan(); pintaDia(); pintaMapa(); pintaMis(); pintaPre(); pintaLogros(); }
+
+  /* ---------- eventos: plan ---------- */
+  function iniHabs(){
+    var h = $("habs"); h.innerHTML = "";
+    S.habs.forEach(function(v,i){
+      var d = document.createElement("div"), l = document.createElement("label"), inp = document.createElement("input");
+      l.textContent = "Hábito "+(i+1); l.setAttribute("for","hb"+i);
+      inp.type = "text"; inp.id = "hb"+i; inp.maxLength = 60; inp.value = v; inp.setAttribute("data-i",i);
+      d.appendChild(l); d.appendChild(inp); h.appendChild(d);
+    });
+    $("alias").value = S.alias; $("comp").value = S.comp;
+  }
+  $("habs").addEventListener("input",function(e){
+    var i = e.target.getAttribute("data-i"); if(i === null) return;
+    S.habs[i] = e.target.value.slice(0,60); guardar(); ST = calc(); pintaDia();
+  });
+  $("habs").addEventListener("change",function(e){ var i = e.target.getAttribute("data-i"); if(i !== null && !e.target.value.trim()){ e.target.value = HAB0[i]; S.habs[i] = HAB0[i]; guardar(); todo(); } });
+  $("alias").addEventListener("input",function(){ S.alias = $("alias").value.slice(0,30); guardar(); ST = calc(); pintaLogros(); });
+  $("comp").addEventListener("input",function(){ S.comp = $("comp").value.slice(0,600); guardar(); });
+  $("ini").addEventListener("change",function(){ var v = $("ini").value; if(pd(v)){ S.inicio = v; sel = ""; guardar(); todo(); } });
+  $("hoyini").addEventListener("click",function(){ S.inicio = hoy(); sel = ""; guardar(); todo(); });
+
+  /* ---------- eventos: día y mapa ---------- */
+  $("fecha").addEventListener("change",function(){
+    var v = $("fecha").value; if(!pd(v) || !S.inicio) return;
+    if(diff(S.inicio,v) < 0 || diff(v,ST.last) < 0) return;
+    sel = v; todo();
+  });
+  $("dia").addEventListener("change",function(e){
+    var i = e.target.getAttribute("data-i"); if(i === null || !sel) return;
+    var a = S.dias[sel] ? S.dias[sel].slice() : [0,0,0,0]; a[i] = e.target.checked ? 1 : 0;
+    if(a.some(function(x){ return x; })) S.dias[sel] = a; else delete S.dias[sel];
+    guardar(); todo();
+  });
+  $("mapa").addEventListener("click",function(e){
+    var b = e.target.closest("button.cell"); if(!b || b.disabled || !S.inicio) return;
+    sel = add(S.inicio,+b.getAttribute("data-k")); todo();
+    $("dia").scrollIntoView({behavior:"smooth",block:"center"});
+  });
+
+  /* ---------- eventos: misiones y premios ---------- */
+  $("mis").addEventListener("change",function(e){
+    var id = e.target.getAttribute("data-m"); if(!id) return;
+    if(e.target.checked) S.misiones[id] = true; else delete S.misiones[id];
+    guardar(); todo();
+  });
+  $("pre").addEventListener("input",function(e){
+    var i = e.target.getAttribute("data-p"), k = e.target.getAttribute("data-k"); if(i === null || k === "g") return;
+    if(k === "n") S.premios[i].n = e.target.value.slice(0,80); else if(k === "c") S.premios[i].c = Math.min(num(e.target.value),1e9);
+    guardar(); ST = calc(); pintaPre();
+  });
+  $("pre").addEventListener("change",function(e){
+    var i = e.target.getAttribute("data-p"), k = e.target.getAttribute("data-k"); if(i === null || k !== "g") return;
+    S.premios[i].g = e.target.checked; guardar(); todo();
+  });
+  $("apor").addEventListener("input",function(){ S.apor = Math.min(num($("apor").value),1e9); guardar(); ST = calc(); pintaPre(); });
+  GTR.banner({texto:"Puedes traer lo que llevas aportado y marcar las misiones que ya cumpliste según tus datos. Nunca desmarca nada.", boton:"Traer mis datos",
+    alUsar:function(r){
+      S.apor = Math.round(r.aportado);
+      if(r.aportado > 0) S.misiones.m3 = true;
+      if(r.saldos.f1 >= 1000) S.misiones.m4 = true;
+      if(r.saldos.inv > 0) S.misiones.m6 = true;
+      guardar(); todo();
+    }});
+
+  /* ---------- archivo ---------- */
+  function avisoArchivo(){
+    var d = ""; try{ d = localStorage.getItem(KDIRTY); }catch(e){}
+    $("arcmsg").textContent = d === "1" ? "Tienes cambios sin respaldar en un archivo." : "";
+  }
+  $("dljson").addEventListener("click",function(){
+    var blob = new Blob([JSON.stringify(S,null,1)],{type:"application/json"});
+    save(URL.createObjectURL(blob),"mi-plan-90.json");
+    try{ localStorage.setItem(KDIRTY,"0"); }catch(e){}
+    $("arcmsg").textContent = "Archivo descargado. Guárdalo en un lugar que recuerdes.";
+  });
+  $("upjson").addEventListener("change",function(){
+    var f = $("upjson").files && $("upjson").files[0]; if(!f) return;
+    if(f.size > 2*1024*1024){ $("arcmsg").textContent = "Ese archivo es muy grande."; return; }
+    var rd = new FileReader();
+    rd.onload = function(){
+      var d = null; try{ d = clean(JSON.parse(rd.result)); }catch(e){}
+      if(!d){ $("arcmsg").textContent = "Ese archivo no es de Mi plan de 90 días."; return; }
+      S = d; sel = ""; guardar(); iniHabs(); todo();
+      $("arcmsg").textContent = "Archivo cargado. Reemplazó el avance que tenías en este navegador.";
+    };
+    rd.readAsText(f); $("upjson").value = "";
+  });
+  var rst = null;
+  $("reset").addEventListener("click",function(){
+    var b = $("reset");
+    if(!rst){ b.textContent = "Toca otra vez para borrar todo"; rst = setTimeout(function(){ rst = null; b.textContent = "Empezar de nuevo"; },5000); return; }
+    clearTimeout(rst); rst = null; b.textContent = "Empezar de nuevo";
+    S = vacio(); sel = ""; guardar(); iniHabs(); todo();
+    $("arcmsg").textContent = "Listo, empezaste de nuevo. Si tenías un archivo descargado, todavía lo puedes subir.";
+  });
+
+  /* ---------- descargas de imagen y PDF ---------- */
+  var msg = $("dlmsg");
+  function capture(el,done){
+    if(!window.html2canvas){ msg.textContent = "No se pudo cargar el descargador. Revisa tu conexión."; return; }
+    msg.textContent = "Preparando…";
+    html2canvas(el,{
+      scale:2,
+      backgroundColor:getComputedStyle(document.body).backgroundColor,
+      ignoreElements:function(n){ return n.classList && n.classList.contains("noprint"); }
+    }).then(function(cv){ msg.textContent = ""; done(cv); })
+      .catch(function(){ msg.textContent = "No se pudo generar la descarga."; });
+  }
+  function save(url,name){
+    var a = document.createElement("a"); a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  $("dlimg").addEventListener("click",function(){
+    capture($("card"),function(cv){ save(cv.toDataURL("image/png"),"mis-logros-90-dias.png"); });
+  });
+  $("dlpdf").addEventListener("click",function(){
+    capture(document.querySelector("main"),function(cv){
+      var J = window.jspdf && window.jspdf.jsPDF;
+      if(!J){ msg.textContent = "No se pudo cargar el generador de PDF."; return; }
+      var pdf = new J({unit:"pt",format:"a4"});
+      var pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight();
+      var sliceH = Math.floor(cv.width*ph/pw), y = 0, first = true;
+      while(y < cv.height){
+        var h = Math.min(sliceH, cv.height-y);
+        var s = document.createElement("canvas"); s.width = cv.width; s.height = h;
+        s.getContext("2d").drawImage(cv,0,y,cv.width,h,0,0,cv.width,h);
+        if(!first) pdf.addPage();
+        pdf.addImage(s.toDataURL("image/jpeg",0.92),"JPEG",0,0,pw,h*pw/cv.width);
+        first = false; y += h;
+      }
+      pdf.save("mi-plan-90-dias.pdf");
+    });
+  });
+
+  iniHabs(); avisoArchivo(); todo();
+})();
+</script>
+</body>
+</html>

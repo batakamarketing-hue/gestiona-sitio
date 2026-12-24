@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interés simple y compuesto · Cuadernillo Gestiona tu riqueza</title>
+<style>
+:root{
+  --paper:#F5F6F3; --ink:#172B2A; --muted:#55645F; --line:#D3D9D1; --field:#FFFFFF;
+  --accent:#C98A00; --accent-soft:#F6E7BE; --good:#2F6F5E;
+  --serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#101A19; --ink:#EDF1EC; --muted:#A3B1AB; --line:#2A3A37; --field:#172523; --accent:#E5A92A; --accent-soft:#3A3014; --good:#7CC4AF;}
+}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;color:var(--ink);font:17px/1.55 var(--sans);background:var(--paper)}
+main{max-width:760px;margin:0 auto;padding:36px 20px 60px}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0}
+h1{font-size:2.1rem} h2{font-size:1.4rem;margin-bottom:6px}
+.kicker{font:600 .8rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.hero{border-bottom:2px solid var(--ink);padding-bottom:22px}
+.lead{color:var(--muted);margin:8px 0 0;max-width:60ch}
+section{padding:28px 0 6px}
+label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:3px}
+input[type=number]{width:100%;font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px 10px}
+input:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+button{font:600 .95rem var(--sans);border:2px solid var(--ink);background:transparent;color:var(--ink);padding:7px 12px;border-radius:4px;cursor:pointer}
+button:hover{background:var(--ink);color:var(--paper)}
+.tip{background:var(--accent-soft);border-left:5px solid var(--accent);padding:12px 16px;margin:14px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.def{border:1px solid var(--line);padding:12px 14px;border-radius:4px}
+.def b{display:block;font:700 1.05rem var(--serif);margin-bottom:4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 16px;margin-top:10px}
+.quick{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.box{border:2px solid var(--ink);padding:12px 16px}
+.box.c{border-color:var(--good)}
+.box h3{font-size:1.1rem;margin-bottom:6px}
+.box.c h3{color:var(--good)}
+.box div{display:flex;justify-content:space-between;gap:10px;padding:4px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.box div:last-child{border-bottom:0}
+.box span{color:var(--muted)} .box b{font-variant-numeric:tabular-nums;text-align:right}
+.box .tot b{font:700 1.3rem var(--serif)}
+.diff{margin-top:12px;font:700 1.15rem/1.3 var(--serif);color:var(--good)}
+.res{color:var(--muted);margin:8px 0 0} .res b{color:var(--ink)}
+canvas{width:100%;height:auto;margin-top:10px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:.88rem;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.92rem;font-variant-numeric:tabular-nums}
+th,td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--line)} th:first-child,td:first-child{text-align:left}
+th{color:var(--muted);font-weight:600}
+.dl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+#dlmsg{color:var(--muted);font-size:.9rem}
+.aviso{border-top:1px solid var(--line);margin-top:28px;padding-top:14px;color:var(--muted);font-size:.88rem}
+@media (max-width:560px){.two,.cmp{grid-template-columns:1fr}}
+@media print{html,body{background:#fff;color:#000}.noprint{display:none!important}main{padding:0;max-width:none}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style id="pop">
+:root{color-scheme:light;--paper:#fffaf0;--ink:#1b1f3b;--muted:#4d5274;--line:#e3dccb;--field:#fff;--accent:#ff9f1c;--accent-soft:#fff1b8;--accent-ink:#1b1f3b;--good:#2f9e68;--serif:'Archivo','Arial Black',system-ui,sans-serif;--sans:'DM Sans',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+html,body{background:var(--paper)}
+h1,h2,h3{font-family:var(--serif);font-weight:900;letter-spacing:-.01em}
+.kicker{color:#c8372d}
+.hero{background:#ffd447;border:2.5px solid var(--ink);border-radius:24px;box-shadow:6px 6px 0 var(--ink);padding:22px;margin-bottom:8px}
+.hero .lead{color:var(--ink)}
+.hero svg{color:var(--ink)}
+.tip,.frase{border:2.5px solid var(--ink)!important;border-radius:18px;box-shadow:4px 4px 0 var(--ink);background:#fff1b8}
+input[type=number],input[type=text],input[type=date],input[type=email],select,textarea{border:2px solid var(--ink);border-radius:12px;background:#fff;min-height:44px}
+button{border-width:2.5px;border-radius:12px;font-weight:700;box-shadow:3px 3px 0 var(--ink);background:#fff}
+button:hover{background:#ffd447;color:var(--ink)}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+section{border-color:var(--ink)}
+.hf{float:right;order:9;flex:none;width:150px;aspect-ratio:1;margin:0 0 10px 16px;display:grid;place-content:center;gap:4px;text-align:center;padding:10px;border:2.5px dashed var(--ink);border-radius:18px;background:rgba(255,255,255,.75);font-size:13px;line-height:1.3}
+.hf b{font:900 15px var(--serif)}
+@media(max-width:560px){.hf{float:none;width:120px;margin:0 0 12px}}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
+</style>
+<style id="movil">@media screen and (max-width:759px){main{padding:12px 10px 56px}.hero{padding:18px 16px;border-radius:18px;box-shadow:4px 4px 0 var(--ink)}}</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <div class="kicker">Cuadernillo · Gestiona tu riqueza</div>
+    <h1>El poder del tiempo: interés simple y compuesto</h1>
+    <p class="lead">Aquí ocurre la magia, sobre todo si empiezas joven. Mira la diferencia con tus propios números.</p>
+  </div>
+
+  <section>
+    <div class="two">
+      <div class="def"><b>Interés simple</b>Solo ganas intereses sobre el dinero que tú pones. Lo que ganas no se reinvierte.</div>
+      <div class="def"><b>Interés compuesto</b>Los intereses también ganan intereses: lo que ganas se suma y sigue creciendo.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>1. Mis números</h2>
+    <div class="grid">
+      <div><label for="mes">Aporto cada mes (MXN)</label><input id="mes" type="number" inputmode="decimal" min="0" value="1000"></div>
+      <div><label for="tasa">Rendimiento anual supuesto (%)</label><input id="tasa" type="number" inputmode="decimal" min="0" step="0.1" value="8">
+        <div class="quick noprint"><button type="button" data-t="6">6%</button><button type="button" data-t="8">8%</button><button type="button" data-t="10">10%</button></div></div>
+      <div><label for="anios">Durante cuántos años</label><input id="anios" type="number" inputmode="numeric" min="1" max="50" value="30"></div>
+      <div><label for="ini">Con cuánto empiezo (opcional, MXN)</label><input id="ini" type="number" inputmode="decimal" min="0" value="0"></div>
+    </div>
+    <p class="res">Los porcentajes son ejemplos para comparar, no promesas: las inversiones en bolsa suben y bajan, y hay años con pérdidas. Un promedio de muchos años no es lo que ganas cada año.</p>
+  </section>
+
+  <section>
+    <h2>2. La diferencia</h2>
+    <div class="cmp" aria-live="polite">
+      <div class="box"><h3>Interés simple</h3>
+        <div><span>Lo que aporté</span><b id="s_ap"></b></div><div><span>Intereses</span><b id="s_in"></b></div><div class="tot"><span>Total</span><b id="s_tot"></b></div></div>
+      <div class="box c"><h3>Interés compuesto</h3>
+        <div><span>Lo que aporté</span><b id="c_ap"></b></div><div><span>Intereses</span><b id="c_in"></b></div><div class="tot"><span>Total</span><b id="c_tot"></b></div></div>
+    </div>
+    <p class="diff" id="diff"></p>
+    <canvas id="cv" width="760" height="380" aria-label="Gráfica de interés simple y compuesto"></canvas>
+    <div class="legend"><span><i style="background:var(--muted)"></i>Lo que aporté</span><span><i style="background:var(--accent)"></i>Interés simple</span><span><i style="background:var(--good)"></i>Interés compuesto</span></div>
+    <table><thead><tr><th>Año</th><th>Aportado</th><th>Simple</th><th>Compuesto</th></tr></thead><tbody id="tb"></tbody></table>
+  </section>
+
+  <section>
+    <h2>3. El costo de esperar</h2>
+    <div class="grid">
+      <div><label for="espera">Si empiezo estos años después</label><input id="espera" type="number" inputmode="numeric" min="0" max="49" value="10"></div>
+    </div>
+    <p class="res" id="espmsg" aria-live="polite"></p>
+    <div class="tip">Empezar pronto, aunque sea con poco, le da más tiempo al interés compuesto para trabajar por ti.</div>
+    <div class="dl noprint">
+      <button type="button" id="dlpdf">Descargar PDF</button>
+      <button type="button" id="dlimg">Descargar imagen</button>
+      <span id="dlmsg" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <p class="aviso">Ejercicio educativo con supuestos; no es una recomendación de inversión ni una promesa de rendimiento. Antes de impuestos y comisiones. Da Vinci Labs · Gestiona tu riqueza.</p>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var mxn = new Intl.NumberFormat("es-MX",{style:"currency",currency:"MXN",maximumFractionDigits:0});
+  function num(x){ var v = parseFloat(x); return isFinite(v) && v > 0 ? v : 0; }
+  function css(n){ return getComputedStyle(document.documentElement).getPropertyValue(n).trim(); }
+  var P = {};
+  function vals(y){
+    var n = Math.round(y*12), m = P.m, p0 = P.p0, i = P.t/100, r = i/12;
+    var ap = p0+m*n;
+    var simple = ap + p0*i*y + m*i*n*(n-1)/24;
+    var g = Math.pow(1+r,n);
+    var comp = r ? p0*g + m*(g-1)/r : ap;
+    return {ap:ap,s:simple,c:comp};
+  }
+  function calc(){
+    P = {m:num($("mes").value), t:num($("tasa").value), p0:num($("ini").value)};
+    var Y = Math.max(1,Math.min(50,Math.round(num($("anios").value)||1)));
+    var f = vals(Y);
+    $("s_ap").textContent = mxn.format(f.ap); $("s_in").textContent = mxn.format(f.s-f.ap); $("s_tot").textContent = mxn.format(f.s);
+    $("c_ap").textContent = mxn.format(f.ap); $("c_in").textContent = mxn.format(f.c-f.ap); $("c_tot").textContent = mxn.format(f.c);
+    $("diff").textContent = f.s > 0 ? "El interés compuesto te deja "+mxn.format(f.c-f.s)+" más que el simple en "+Y+" años." : "";
+    var step = Y <= 10 ? 1 : 5, rows = "", y;
+    for(y = step; y < Y; y += step){ var v = vals(y); rows += "<tr><td>"+y+"</td><td>"+mxn.format(v.ap)+"</td><td>"+mxn.format(v.s)+"</td><td>"+mxn.format(v.c)+"</td></tr>"; }
+    rows += "<tr><td><b>"+Y+"</b></td><td><b>"+mxn.format(f.ap)+"</b></td><td><b>"+mxn.format(f.s)+"</b></td><td><b>"+mxn.format(f.c)+"</b></td></tr>";
+    $("tb").innerHTML = rows;
+    draw(Y,f);
+    var w = Math.min(Math.round(num($("espera").value)),Y-1), em = $("espmsg");
+    if(w > 0 && Y-w >= 1){
+      var save = {m:P.m,t:P.t,p0:P.p0}, late = (function(){ var n = (Y-w)*12, r = P.t/1200, g = Math.pow(1+r,n); return (r ? P.p0*g + P.m*(g-1)/r : P.p0+P.m*n); })();
+      em.innerHTML = "Si empiezas "+w+(w === 1 ? " año" : " años")+" después, juntarías cerca de <b>"+mxn.format(late)+"</b> en lugar de <b>"+mxn.format(f.c)+"</b>. Esperar te cuesta unos <b>"+mxn.format(f.c-late)+"</b>.";
+    } else em.textContent = "";
+  }
+  function draw(Y,f){
+    var cv = $("cv"), g = cv.getContext("2d"), W = cv.width, H = cv.height, L = 70, B = 36, T = 14, R = 14;
+    g.clearRect(0,0,W,H);
+    var max = Math.max(f.c,f.s,f.ap,1);
+    function X(y){ return L+(W-L-R)*y/Y; } function Yp(v){ return H-B-(H-B-T)*v/max; }
+    g.strokeStyle = css("--line"); g.lineWidth = 1.5; g.fillStyle = css("--muted"); g.font = "20px system-ui, sans-serif";
+    g.textAlign = "right"; g.textBaseline = "middle";
+    for(var k=0;k<=4;k++){ var v = max*k/4, yy = Yp(v); g.beginPath(); g.moveTo(L,yy); g.lineTo(W-R,yy); g.stroke();
+      g.fillText(v >= 1e6 ? (v/1e6).toFixed(1)+" M" : Math.round(v/1000)+" mil",L-8,yy); }
+    g.textAlign = "center"; g.textBaseline = "top";
+    var st = Y <= 10 ? 1 : 5; for(var y=0;y<=Y;y+=st) g.fillText(y,X(y),H-B+8);
+    function line(key,color){ g.beginPath(); for(var y=0;y<=Y;y++){ var v = y ? vals(y)[key] : vals(0)[key]; y ? g.lineTo(X(y),Yp(v)) : g.moveTo(X(y),Yp(v)); } g.lineWidth = 4; g.strokeStyle = color; g.stroke(); }
+    line("ap",css("--muted")); line("s",css("--accent")); line("c",css("--good"));
+  }
+  ["mes","tasa","anios","ini","espera"].forEach(function(id){ $(id).addEventListener("input",calc); });
+  document.querySelectorAll("[data-t]").forEach(function(b){ b.addEventListener("click",function(){ $("tasa").value = b.getAttribute("data-t"); calc(); }); });
+  calc();
+
+  var msg = $("dlmsg");
+  function capture(done){
+    if(!window.html2canvas){ msg.textContent = "No se pudo cargar el descargador. Revisa tu conexión."; return; }
+    msg.textContent = "Preparando…";
+    html2canvas(document.querySelector("main"),{
+      scale:2,
+      backgroundColor:getComputedStyle(document.body).backgroundColor,
+      ignoreElements:function(n){ return n.classList && n.classList.contains("noprint"); }
+    }).then(function(cv){ msg.textContent = ""; done(cv); })
+      .catch(function(){ msg.textContent = "No se pudo generar la descarga."; });
+  }
+  function save(url,name){
+    var a = document.createElement("a"); a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  $("dlimg").addEventListener("click",function(){
+    capture(function(cv){ save(cv.toDataURL("image/png"),"interes-simple-compuesto.png"); });
+  });
+  $("dlpdf").addEventListener("click",function(){
+    capture(function(cv){
+      var J = window.jspdf && window.jspdf.jsPDF;
+      if(!J){ msg.textContent = "No se pudo cargar el generador de PDF."; return; }
+      var pdf = new J({unit:"pt",format:"a4"});
+      var pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight();
+      var sliceH = Math.floor(cv.width*ph/pw), y = 0, first = true;
+      while(y < cv.height){
+        var h = Math.min(sliceH, cv.height-y);
+        var s = document.createElement("canvas"); s.width = cv.width; s.height = h;
+        s.getContext("2d").drawImage(cv,0,y,cv.width,h,0,0,cv.width,h);
+        if(!first) pdf.addPage();
+        pdf.addImage(s.toDataURL("image/jpeg",0.92),"JPEG",0,0,pw,h*pw/cv.width);
+        first = false; y += h;
+      }
+      pdf.save("interes-simple-compuesto.pdf");
+    });
+  });
+})();
+</script>
+</body>
+</html>

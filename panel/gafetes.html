@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Gafetes · Administrador · Gestiona tu riqueza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@600;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Serif+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{--k:#1b1f3b;--cream:#fde6b0;--yellow:#ffd447;--coral:#f26d6d;--blue:#2d7ff9;--disp:'Archivo',system-ui,sans-serif;--sans:'DM Sans',system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fffaf0;color:var(--k);font:16px/1.5 var(--sans)}
+.wrap{max-width:1100px;margin:0 auto;padding:18px max(4vw,14px) 60px}
+h1{font:900 clamp(26px,5vw,38px)/1.05 var(--disp);margin:6px 0 4px}
+.sub{color:#4d5274;margin:0 0 16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:14px;font:700 16px var(--sans);text-decoration:none;border:2.5px solid var(--k);color:var(--k);background:var(--yellow);box-shadow:4px 4px 0 var(--k);cursor:pointer}
+.btn.w{background:#fff}
+.panel{background:#fff;border:2.5px solid var(--k);border-radius:18px;padding:16px;margin:14px 0;box-shadow:4px 4px 0 var(--k)}
+label{display:block;font-weight:700;margin:12px 0 4px}
+select,input,textarea{width:100%;font:500 16px var(--sans);padding:10px 12px;border:2.5px solid var(--k);border-radius:12px;background:#fff;color:var(--k)}
+textarea{min-height:130px;resize:vertical}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:700px){.row{grid-template-columns:minmax(0,1fr)}}
+.tipos{display:flex;gap:10px;flex-wrap:wrap}
+.tipos label{display:inline-flex;align-items:center;gap:8px;margin:0;padding:10px 14px;border:2.5px solid var(--k);border-radius:12px;background:#fff;cursor:pointer}
+.tipos input{width:auto}
+.hint{font-size:14px;color:#4d5274;margin-top:4px}
+.acc{display:flex;flex-wrap:wrap;gap:12px;margin-top:14px}
+#bloq{display:none;text-align:center;padding:40px 16px}
+.hojas{display:grid;gap:22px;margin-top:10px}
+.hoja{display:grid;grid-template-columns:repeat(2,max-content);gap:14px;justify-content:center;padding:14px;border:2px dashed #aab;border-radius:14px;background:#fff}
+.hoja .gf{font-size:11.5px}
+@media(max-width:560px){.hoja{grid-template-columns:max-content}}
+@media print{
+  @page{size:A4;margin:1cm}
+  body{background:#fff}
+  .wrap{padding:0;max-width:none}
+  .no-print{display:none!important}
+  .hojas{gap:0;margin:0}
+  .hoja{border:0;padding:0;margin:0;gap:.5cm;grid-template-columns:repeat(2,9cm);justify-content:start;break-after:page;page-break-after:always;border-radius:0}
+  .hoja:last-child{break-after:auto;page-break-after:auto}
+  .hoja .gf{font-size:.5cm!important;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div id="bloq" class="panel">
+<h1>Solo para el administrador</h1>
+<p class="sub">Entra al panel con tu código de administrador y vuelve a abrir esta pantalla.</p>
+<a class="btn" href="index.html">Ir al panel</a>
+</div>
+
+<div id="app">
+<div class="no-print">
+<a class="btn w" href="index.html#/admin" style="min-height:40px">← Volver al panel</a>
+<h1>Generador de gafetes</h1>
+<p class="sub">Escribe los nombres y se arma la hoja lista para imprimir (cuatro gafetes por hoja carta o A4, de 9 × 12.5 cm). No se guarda nada: todo pasa en tu pantalla.</p>
+
+<div class="panel">
+<label style="margin-top:0">Tipo de gafete</label>
+<div class="tipos">
+<label><input type="radio" name="tipo" value="personal" checked> Con nombre (pago en línea, blanco con moneda)</label>
+<label><input type="radio" name="tipo" value="sencillo"> Sin nombre (efectivo, azul): el nombre se escribe a mano</label>
+</div>
+
+<div id="bPersonal">
+<label for="nombres">Nombres (uno por renglón)</label>
+<textarea id="nombres" placeholder="Ana&#10;Luis Fernando&#10;María José | CÓDIGO-ESPECIAL"></textarea>
+<p class="hint">Quien paga en línea elige su propio código, así que normalmente no se imprime. Si quieres imprimir uno, escríbelo después de una barra: <b>Nombre | CÓDIGO</b>, o usa el código común de abajo.</p>
+</div>
+
+<div id="bSencillo" style="display:none">
+<label for="cant">¿Cuántos gafetes sin nombre?</label>
+<input id="cant" type="number" min="1" max="200" value="8">
+</div>
+
+<div class="row">
+<div><label for="cod">Código común del evento (opcional)</label>
+<input id="cod" placeholder="Ej. SEMINARIO-ENE" autocapitalize="characters"></div>
+</div>
+<div class="acc"><button class="btn" id="imp" type="button">Imprimir hoja</button><button class="btn w" id="ver" type="button">Actualizar vista previa</button></div>
+</div>
+</div>
+
+<div class="hojas" id="hojas" aria-live="polite"></div>
+</div>
+</div>
+
+<script src="../gafete.js"></script>
+<script>
+(function(){
+"use strict";
+function $(s){ return document.querySelector(s); }
+var admin = false;
+try{ var s = JSON.parse(localStorage.getItem("gtr_acceso_v1")); admin = !!(s && s.codigo && s.plan === "admin"); }catch(e){}
+if(!admin){ $("#app").style.display = "none"; $("#bloq").style.display = "block"; return; }
+
+function tipo(){ return document.querySelector('input[name="tipo"]:checked').value; }
+function lista(){
+  var cod = $("#cod").value.trim(), out = [];
+  if(tipo() === "personal"){
+    $("#nombres").value.split(/\r?\n/).forEach(function(l){
+      l = l.trim(); if(!l) return;
+      var p = l.split("|"), nombre = p[0].trim(), c = (p[1] || "").trim() || cod;
+      if(nombre) out.push({tipo:"personal", nombre:nombre, codigo:c});
+    });
+  } else {
+    var n = Math.max(1, Math.min(200, parseInt($("#cant").value, 10) || 1));
+    for(var i=0;i<n;i++) out.push({tipo:"sencillo", codigo:cod});
+  }
+  return out;
+}
+function pinta(){
+  var host = $("#hojas"); host.textContent = "";
+  var items = lista();
+  if(!items.length){ var v = document.createElement("p"); v.className = "sub no-print"; v.textContent = "Escribe al menos un nombre para ver la vista previa."; host.appendChild(v); return; }
+  for(var i=0;i<items.length;i+=4){
+    var h = document.createElement("div"); h.className = "hoja";
+    items.slice(i,i+4).forEach(function(o){ h.appendChild(window.GTRGafete.crear(o, "../img/")); });
+    host.appendChild(h);
+  }
+}
+function cambia(){ var p = tipo() === "personal"; $("#bPersonal").style.display = p ? "" : "none"; $("#bSencillo").style.display = p ? "none" : ""; pinta(); }
+[].forEach.call(document.querySelectorAll('input[name="tipo"]'), function(r){ r.addEventListener("change", cambia); });
+["nombres","cod","cant"].forEach(function(id){ $("#"+id).addEventListener("input", pinta); });
+$("#ver").addEventListener("click", pinta);
+$("#imp").addEventListener("click", function(){ pinta(); setTimeout(function(){ window.print(); }, 120); });
+$("#nombres").value = "Ana\nLuis Fernando\nMaría José";
+cambia();
+})();
+</script>
+</body>
+</html>

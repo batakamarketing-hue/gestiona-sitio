@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mis metas financieras · Cuadernillo Gestiona tu riqueza</title>
+<style>
+:root{
+  --paper:#F5F6F3; --ink:#172B2A; --muted:#55645F; --line:#D3D9D1; --field:#FFFFFF;
+  --accent:#C98A00; --accent-soft:#F6E7BE; --good:#2F6F5E;
+  --serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#101A19; --ink:#EDF1EC; --muted:#A3B1AB; --line:#2A3A37; --field:#172523; --accent:#E5A92A; --accent-soft:#3A3014; --good:#7CC4AF;}
+}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;color:var(--ink);font:17px/1.55 var(--sans);background:var(--paper)}
+main{max-width:760px;margin:0 auto;padding:36px 20px 60px}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0}
+h1{font-size:2.1rem} h2{font-size:1.4rem;margin-bottom:6px} h3{font-size:1.05rem;margin:14px 0 4px}
+.kicker{font:600 .8rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.hero{border-bottom:2px solid var(--ink);padding-bottom:22px}
+.lead{color:var(--muted);margin:8px 0 0;max-width:60ch}
+section{padding:28px 0 6px}
+label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:3px}
+input[type=text],input[type=number],select,textarea{width:100%;font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px 10px}
+textarea{resize:vertical}
+input:focus-visible,button:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+button{font:600 .95rem var(--sans);border:2px solid var(--ink);background:transparent;color:var(--ink);padding:8px 14px;border-radius:4px;cursor:pointer}
+button:hover{background:var(--ink);color:var(--paper)}
+.tip{background:var(--accent-soft);border-left:5px solid var(--accent);padding:12px 16px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px 16px;margin-top:10px}
+.sum{margin-top:16px;border:2px solid var(--good);border-left-width:8px;padding:12px 18px}
+.sum div{display:flex;justify-content:space-between;gap:16px;padding:5px 0;border-bottom:1px solid var(--line)}
+.sum div:last-child{border-bottom:0}
+.sum span{color:var(--muted)} .sum b{text-align:right;font-variant-numeric:tabular-nums}
+.sum .hl b{font:700 1.3rem var(--serif);color:var(--good)}
+.res{color:var(--muted);margin:8px 0 0} .res b{color:var(--ink)}
+.step{display:grid;grid-template-columns:auto 1fr 150px;gap:10px;align-items:end;margin-top:10px}
+.step .n{font:700 .85rem var(--sans);background:var(--ink);color:var(--paper);border-radius:3px;padding:4px 9px;margin-bottom:6px}
+.chk{display:flex;align-items:center;gap:10px;font-size:1rem;color:var(--ink);margin:8px 0}
+.chk input{width:20px;height:20px;accent-color:var(--good)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cols input{margin-top:8px}
+.dl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+#dlmsg{color:var(--muted);font-size:.9rem}
+.aviso{border-top:1px solid var(--line);margin-top:28px;padding-top:14px;color:var(--muted);font-size:.88rem}
+@media (max-width:520px){.step{grid-template-columns:auto 1fr}.step .when{grid-column:1/-1}.cols{grid-template-columns:1fr}}
+@media print{html,body{background:#fff;color:#000}.noprint{display:none!important}main{padding:0;max-width:none}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style id="pop">
+:root{color-scheme:light;--paper:#fffaf0;--ink:#1b1f3b;--muted:#4d5274;--line:#e3dccb;--field:#fff;--accent:#ff9f1c;--accent-soft:#fff1b8;--accent-ink:#1b1f3b;--good:#2f9e68;--serif:'Archivo','Arial Black',system-ui,sans-serif;--sans:'DM Sans',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+html,body{background:var(--paper)}
+h1,h2,h3{font-family:var(--serif);font-weight:900;letter-spacing:-.01em}
+.kicker{color:#c8372d}
+.hero{background:#ffd447;border:2.5px solid var(--ink);border-radius:24px;box-shadow:6px 6px 0 var(--ink);padding:22px;margin-bottom:8px}
+.hero .lead{color:var(--ink)}
+.hero svg{color:var(--ink)}
+.tip,.frase{border:2.5px solid var(--ink)!important;border-radius:18px;box-shadow:4px 4px 0 var(--ink);background:#fff1b8}
+input[type=number],input[type=text],input[type=date],input[type=email],select,textarea{border:2px solid var(--ink);border-radius:12px;background:#fff;min-height:44px}
+button{border-width:2.5px;border-radius:12px;font-weight:700;box-shadow:3px 3px 0 var(--ink);background:#fff}
+button:hover{background:#ffd447;color:var(--ink)}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+section{border-color:var(--ink)}
+.hf{float:right;order:9;flex:none;width:150px;aspect-ratio:1;margin:0 0 10px 16px;display:grid;place-content:center;gap:4px;text-align:center;padding:10px;border:2.5px dashed var(--ink);border-radius:18px;background:rgba(255,255,255,.75);font-size:13px;line-height:1.3}
+.hf b{font:900 15px var(--serif)}
+@media(max-width:560px){.hf{float:none;width:120px;margin:0 0 12px}}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
+</style>
+<style id="movil">@media screen and (max-width:759px){main{padding:12px 10px 56px}.hero{padding:18px 16px;border-radius:18px;box-shadow:4px 4px 0 var(--ink)}}</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <div class="kicker">Cuadernillo · Gestiona tu riqueza</div>
+    <h1>Mis metas financieras</h1>
+    <p class="lead">En este bloque hablamos de metas de dinero: lo que quieres juntar, cuándo y cómo. Las otras riquezas (paz, salud, relaciones) las trabajaste en los 7 pilares.</p>
+  </div>
+
+  <section>
+    <h2>1. Mi meta financiera principal</h2>
+    <div class="grid">
+      <div><label for="tipo">¿Qué tipo de meta es?</label>
+        <select id="tipo"><option value="c">Una cantidad que quiero juntar (fondo de riesgo, enganche, inversión…)</option><option value="l">Libertad financiera (calcular cuánto necesito)</option></select></div>
+      <div><label for="m1">¿Cómo se llama mi meta?</label><input id="m1" type="text" placeholder="ej. completar mi Fondo de riesgo 1"></div>
+      <div class="mA"><label for="m2">¿Cuánto quiero juntar? (MXN)</label><input id="m2" type="number" inputmode="decimal" min="0"></div>
+      <div class="mB" style="display:none"><label for="g">¿Cuánto quiero gastar al mes sin depender de mi trabajo? (en pesos de hoy)</label><input id="g" type="number" inputmode="decimal" min="0"></div>
+      <div class="mB" style="display:none"><label for="tr">Tasa de retiro anual supuesta (%)</label><input id="tr" type="number" inputmode="decimal" min="0" step="0.1" value="4"></div>
+      <div class="mB" style="display:none"><label for="inf">Inflación anual supuesta (%)</label><input id="inf" type="number" inputmode="decimal" min="0" step="0.1" value="4"></div>
+      <div><label for="m3">¿En cuánto tiempo quiero juntar este capital?</label><div style="display:flex;gap:8px"><input id="m3" type="number" inputmode="decimal" min="0"><select id="un" style="max-width:110px"><option value="m">meses</option><option value="a">años</option></select></div></div>
+      <div><label for="m6">Lo que ya llevo acumulado para esta meta (MXN)</label><input id="m6" type="number" inputmode="decimal" min="0"></div>
+      <div><label for="rd">Rendimiento anual supuesto (%) · con interés compuesto</label><input id="rd" type="number" inputmode="decimal" min="0" step="0.1" value="8"></div>
+      <div><label for="m4">¿Por qué me importa?</label><input id="m4" type="text" placeholder="ej. para tener paz si algo pasa"></div>
+      <div><label for="m5">Mi ingreso mensual (opcional, MXN)</label><input id="m5" type="number" inputmode="decimal" min="0"></div>
+    </div>
+    <div class="sum" id="sum" aria-live="polite"></div>
+    <p class="res" id="nota"></p>
+    <div class="tip">Una meta clara responde: <b>qué, cuánto, para cuándo y por qué</b>. Los montos y rendimientos son supuestos para planear; no están garantizados.</div>
+  </section>
+
+  <section>
+    <h2>2. Mis metas financieras por plazo</h2>
+    <p class="res">Metas de dinero, de lo más cercano a lo más lejano.</p>
+    <div class="grid">
+      <div><label for="p1">Corto plazo (3 meses)</label><input id="p1" type="text" placeholder="ej. mi primer mes de gastos básicos cubierto"></div>
+      <div><label for="p2">Mediano plazo (1 año)</label><input id="p2" type="text" placeholder="ej. mi Fondo de riesgo 2 y mi primera inversión"></div>
+      <div><label for="p3">Largo plazo (5 años)</label><input id="p3" type="text" placeholder="ej. un capital invertido que crece cada mes"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Mi plan en tres pasos</h2>
+    <p class="res">Pasos pequeños y concretos para lograr la meta financiera principal. Solo importa el siguiente.</p>
+    <div class="step"><span class="n">1</span><div><label>Paso</label><input type="text" placeholder="ej. abrir mi apartado de Fondo de riesgo 1 en mi app"></div><div class="when"><label>Para cuándo</label><input type="text"></div></div>
+    <div class="step"><span class="n">2</span><div><label>Paso</label><input type="text" placeholder="ej. apartar el 10% el día que cobro"></div><div class="when"><label>Para cuándo</label><input type="text"></div></div>
+    <div class="step"><span class="n">3</span><div><label>Paso</label><input type="text" placeholder="ej. revisar mis gastos hormiga cada semana"></div><div class="when"><label>Para cuándo</label><input type="text"></div></div>
+  </section>
+
+  <section>
+    <h2>4. Mis fortalezas y mis debilidades frente al dinero</h2>
+    <p class="res">Piensa en tu relación con el dinero y tu meta financiera.</p>
+    <div class="cols">
+      <div><h3>Lo que me ayuda</h3><input type="text" placeholder="ej. soy constante al apartar" aria-label="Fortaleza 1"><input type="text" placeholder="ej. tengo un ingreso extra" aria-label="Fortaleza 2"><input type="text" aria-label="Fortaleza 3"></div>
+      <div><h3>Lo que debo cuidar</h3><input type="text" placeholder="ej. compras impulsivas" aria-label="Debilidad 1"><input type="text" placeholder="ej. gastos hormiga" aria-label="Debilidad 2"><input type="text" aria-label="Debilidad 3"></div>
+    </div>
+    <label for="ap" style="margin-top:12px">Herramienta o apoyo que necesito (un libro, un guía, una app, una persona)</label>
+    <input id="ap" type="text">
+  </section>
+
+  <section>
+    <h2>5. Retroalimentación de mi avance financiero</h2>
+    <div class="tip">Cada semana o cada mes, revisa cómo vas con tu meta. Lo que parece un fracaso es aprendizaje: ajusta y vuelve a empezar.</div>
+    <label for="r1">¿Qué funcionó con mi dinero?</label><textarea id="r1" rows="2" placeholder="ej. aparté el 10% las dos quincenas"></textarea>
+    <label for="r2" style="margin-top:10px">¿Qué aprendí?</label><textarea id="r2" rows="2" placeholder="ej. los antojitos me cuestan más de lo que pensaba"></textarea>
+    <label for="r3" style="margin-top:10px">¿Qué ajusto?</label><textarea id="r3" rows="2" placeholder="ej. voy a llevar mi comida dos días a la semana"></textarea>
+  </section>
+
+  <section>
+    <h2>6. La bolsa de valores: una herramienta para gestionar tu capital</h2>
+    <p class="res">No es una meta, es una forma de gestionar el capital que vas acumulando. No la confundas con tus fondos de riesgo, que son apartados para organizar tu dinero. Antes de entrar a la bolsa de valores, revisa tu base:</p>
+    <label class="chk"><input type="checkbox"> Mi meta financiera está clara (qué, cuánto, para cuándo)</label>
+    <label class="chk"><input type="checkbox"> Tengo mis fondos de riesgo en marcha</label>
+    <label class="chk"><input type="checkbox"> Revisé mis deudas con intereses altos</label>
+    <label class="chk"><input type="checkbox"> Practiqué primero en un simulador</label>
+    <label class="chk"><input type="checkbox"> Invertiré un monto que no afecte mi paz mental</label>
+    <label for="bo" style="margin-top:10px">Mi meta financiera es… y gestionar parte de mi capital en la bolsa de valores me ayudaría porque…</label>
+    <input id="bo" type="text">
+  </section>
+
+  <section>
+    <h2>7. Mi compromiso</h2>
+    <label for="comp">Me comprometo a</label>
+    <textarea id="comp" rows="3"></textarea>
+    <div class="dl noprint">
+      <button type="button" id="dlpdf">Descargar PDF</button>
+      <button type="button" id="dlimg">Descargar imagen</button>
+      <span id="dlmsg" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <p class="aviso">Contenido educativo; no es una recomendación personalizada de inversión. Las inversiones pueden subir o bajar. Da Vinci Labs · Gestiona tu riqueza.</p>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var mxn = new Intl.NumberFormat("es-MX",{style:"currency",currency:"MXN",maximumFractionDigits:0});
+  function num(x){ var v = parseFloat(x); return isFinite(v) && v > 0 ? v : 0; }
+  function row(l,v,c){ return '<div'+(c?' class="'+c+'"':'')+'><span>'+l+'</span><b>'+v+'</b></div>'; }
+  function esc(s){ return s.replace(/[&<>]/g,function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c]; }); }
+
+  function calc(){
+    var lib = $("tipo").value === "l";
+    document.querySelectorAll(".mA").forEach(function(e){ e.style.display = lib ? "none" : ""; });
+    document.querySelectorAll(".mB").forEach(function(e){ e.style.display = lib ? "" : "none"; });
+    var nm = $("m1").value.trim(), n = num($("m3").value)*($("un").value === "a" ? 12 : 1), acum = num($("m6").value), r = num($("rd").value)/1200;
+    var why = $("m4").value.trim(), ing = num($("m5").value), nota = $("nota"), out = $("sum"), tgt = 0;
+    var h = row("Mi meta", nm ? esc(nm) : "—");
+    if(lib){
+      var g = num($("g").value), tr = num($("tr").value)/100, inf = num($("inf").value)/100;
+      var gf = g*Math.pow(1+inf, n/12);
+      tgt = tr ? gf*12/tr : 0;
+      if(g && n) h += row("Ese gasto en el futuro", mxn.format(gf)+" al mes");
+      nota.textContent = "El tiempo que eliges es lo que tardas en juntar el capital. Después, para que el dinero te dure, retiras cada año solo la tasa de retiro (4% de ejemplo) y el resto sigue invertido. Capital estimado = gasto anual futuro ÷ tasa de retiro. Es un punto de partida para planear, no una promesa de rendimiento.";
+    } else {
+      tgt = num($("m2").value); nota.textContent = "";
+    }
+    h += row("Monto objetivo", tgt ? mxn.format(tgt) : "—", "hl");
+    if(lib && tgt){ var ret = tgt*num($("tr").value)/100; h += row("Al llegar a la meta retiras", mxn.format(ret/12)+" al mes ("+mxn.format(ret)+" al año)"); }
+    h += row("Tiempo para juntar el capital", n ? (n >= 24 ? (Math.round(n/12*10)/10)+" años ("+n+" meses)" : n+(n === 1 ? " mes" : " meses")) : "—");
+    if(tgt && n){
+      var need = tgt-acum*Math.pow(1+r,n), pm = need <= 0 ? 0 : (r ? need*r/(Math.pow(1+r,n)-1) : need/n);
+      h += row("Debo apartar al mes", need <= 0 ? "Ya llegarías con lo que llevas" : mxn.format(pm), "hl");
+      if(pm && ing) h += row("Eso es de mi ingreso", (pm/ing*100).toFixed(1)+"%");
+    }
+    h += row("Mi porqué", why ? esc(why) : "—");
+    out.innerHTML = h;
+  }
+  document.querySelectorAll("#tipo,#m1,#m2,#g,#tr,#inf,#m3,#un,#m6,#rd,#m4,#m5").forEach(function(e){ e.addEventListener("input",calc); });
+  $("tipo").addEventListener("change",function(){ $("un").value = this.value === "l" ? "a" : "m"; calc(); });
+  calc();
+
+  var msg = $("dlmsg");
+  function capture(done){
+    if(!window.html2canvas){ msg.textContent = "No se pudo cargar el descargador. Revisa tu conexión."; return; }
+    msg.textContent = "Preparando…";
+    html2canvas(document.querySelector("main"),{
+      scale:2,
+      backgroundColor:getComputedStyle(document.body).backgroundColor,
+      ignoreElements:function(n){ return n.classList && n.classList.contains("noprint"); }
+    }).then(function(cv){ msg.textContent = ""; done(cv); })
+      .catch(function(){ msg.textContent = "No se pudo generar la descarga."; });
+  }
+  function save(url,name){
+    var a = document.createElement("a"); a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  $("dlimg").addEventListener("click",function(){
+    capture(function(cv){ save(cv.toDataURL("image/png"),"mis-metas.png"); });
+  });
+  $("dlpdf").addEventListener("click",function(){
+    capture(function(cv){
+      var J = window.jspdf && window.jspdf.jsPDF;
+      if(!J){ msg.textContent = "No se pudo cargar el generador de PDF."; return; }
+      var pdf = new J({unit:"pt",format:"a4"});
+      var pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight();
+      var sliceH = Math.floor(cv.width*ph/pw), y = 0, first = true;
+      while(y < cv.height){
+        var h = Math.min(sliceH, cv.height-y);
+        var s = document.createElement("canvas"); s.width = cv.width; s.height = h;
+        s.getContext("2d").drawImage(cv,0,y,cv.width,h,0,0,cv.width,h);
+        if(!first) pdf.addPage();
+        pdf.addImage(s.toDataURL("image/jpeg",0.92),"JPEG",0,0,pw,h*pw/cv.width);
+        first = false; y += h;
+      }
+      pdf.save("mis-metas.pdf");
+    });
+  });
+})();
+</script>
+</body>
+</html>

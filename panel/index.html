@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fffaf0">
+<meta name="robots" content="noindex">
+<title>Gestiona tu riqueza</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Ccircle cx='20' cy='20' r='18' fill='%23ffd447' stroke='%231b1f3b' stroke-width='2.5'/%3E%3Cpath d='M11 27C14 18 22 12 30 11' fill='none' stroke='%231b1f3b' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M24 9l7 2-3 7' fill='none' stroke='%231b1f3b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='12' cy='28' r='3.5' fill='%23f26d6d' stroke='%231b1f3b' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Serif+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light dark;
+  --paper:light-dark(#fffaf0,#141a33);
+  --card:light-dark(#ffffff,#1e2752);
+  --ink:light-dark(#1b1f3b,#f6f1e4);
+  --muted:light-dark(#4d5274,#c4c6dc);
+  --edge:light-dark(#1b1f3b,#fde6b0);
+  --sh:light-dark(#1b1f3b,#04060f);
+  --line:light-dark(#e3d9c2,#33407a);
+  --k:#1b1f3b;
+  --salmon:#f8a798; --yellow:#ffd447; --coral:#f26d6d; --blue:#1f63d1; --green:#3fb47a; --cream:#fde6b0; --navy:#2b3290; --orange:#ff9f1c;
+  --sky:#cfe0ff; --mintc:#cdeedd;
+  --mk:light-dark(#ffd447,#3b4aa8);
+  --danger:light-dark(#b3261e,#ff9b8f);
+  --disp:'Archivo','Arial Black',system-ui,sans-serif;
+  --sans:'DM Sans',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --it:'DM Serif Display',Georgia,serif;
+  --top:58px; --bot:66px;
+}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{margin:0;color:var(--ink);font:17px/1.55 var(--sans);background:var(--paper);padding-bottom:calc(var(--bot) + env(safe-area-inset-bottom))}
+h1,h2,h3,p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+img{max-width:100%;height:auto}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wrap{max-width:900px;margin:0 auto;padding:0 18px}
+[hidden]{display:none!important}
+.mk{background:linear-gradient(transparent 58%,var(--mk) 58%,var(--mk) 92%,transparent 92%);padding:0 .06em}
+em.it{font-family:var(--it);font-style:italic;font-weight:400}
+.vt{font:900 clamp(2rem,8vw,3rem)/1 var(--disp);letter-spacing:-.02em;margin:0 0 6px}
+
+/* puerta */
+#puerta{position:fixed;inset:0;z-index:50;background:var(--paper);display:flex;align-items:flex-start;justify-content:center;padding:18px;overflow:auto}
+.pcard{width:100%;max-width:440px;margin:auto;background:var(--card);border:2.5px solid var(--edge);border-radius:24px;box-shadow:6px 6px 0 var(--sh);padding:18px 20px 22px}
+.pcard .cab{background:#f9ecd0;border:2.5px solid var(--edge);border-radius:16px;margin-bottom:14px;overflow:hidden;text-align:center}
+.pcard .cab .bv{margin:0;padding:12px 10px 0;font:900 clamp(2.1rem,10vw,2.9rem)/1 var(--disp);letter-spacing:-.02em;color:var(--salmon);-webkit-text-stroke:2px #1b1f3b;paint-order:stroke fill;text-shadow:3px 3px 0 #1b1f3b}
+.pcard .cab img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:50% 58%}
+.pcard .eyebrow{font:700 .75rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.pcard h1{font:900 2.1rem/1 var(--disp);letter-spacing:-.02em;margin:6px 0 12px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 12px}
+.tabs button{border:2.5px solid var(--edge);border-radius:12px;background:var(--card);padding:9px 8px;font:700 .88rem/1.2 var(--sans);min-height:48px}
+.tabs button[aria-selected="true"]{background:var(--yellow);color:var(--k);box-shadow:3px 3px 0 var(--sh)}
+#pdesc{color:var(--muted);font-size:.98rem}
+#pdesc b{color:var(--ink)}
+.pcard label{display:block;font:700 .85rem var(--sans);margin:14px 0 6px}
+.pcard input{width:100%;font:700 1.15rem var(--sans);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);background:var(--paper);border:2.5px solid var(--edge);border-radius:12px;padding:12px 14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border:2.5px solid var(--k);border-radius:14px;background:var(--yellow);color:var(--k);font:700 1rem var(--sans);text-decoration:none;box-shadow:4px 4px 0 var(--k)}
+.btn:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--k)}
+.btn.sec{background:#fff}
+.btn.n{background:var(--k);color:var(--cream)}
+.btn.wa{background:#25D366;color:#0B2E1A}
+.btn.block{width:100%}
+@media (prefers-color-scheme:dark){.btn{box-shadow:4px 4px 0 #04060f}.btn:active{box-shadow:2px 2px 0 #04060f}}
+#pmsg{min-height:1.5em;margin:12px 0 6px;font-weight:700;color:var(--danger);font-size:.95rem}
+#pmsg.ok{color:var(--muted)}
+.pcard .o{margin-top:12px}
+.pcard #rform input[type=text],.pcard #rform input[type=email]{text-transform:none;letter-spacing:0;font-size:1.05rem}
+.pcard .chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;line-height:1.35;margin-top:14px}
+.pcard .chk input{width:22px;height:22px;flex:none;margin:2px 0 0;padding:0;accent-color:#1b1f3b}
+#rmsg{min-height:1.3em;margin:8px 0 0;font-weight:700;color:var(--danger)}#rmsg.ok{color:#23915a}
+.pcard .ayuda{margin-top:14px;font-size:.9rem;color:var(--muted);text-align:center}
+
+/* cabecera */
+header.top{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:2.5px solid var(--edge);height:var(--top);display:flex;align-items:center}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;width:100%}
+.brand{text-decoration:none;color:inherit;display:flex;align-items:center;gap:10px;font:900 1.15rem var(--disp);letter-spacing:-.01em;line-height:1.05}
+.brand svg{width:34px;height:34px;flex:none}
+.brand small{display:block;font:700 .62rem var(--sans);letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-top:2px}
+.chip{font:800 .78rem var(--sans);border:2.5px solid var(--k);border-radius:999px;padding:3px 11px;background:var(--mintc);color:var(--k)}
+.chip.warn{background:var(--cream)}
+.chip.coral{background:var(--coral)}
+button.btnE{background:var(--yellow);cursor:pointer;box-shadow:2px 2px 0 var(--sh)}
+
+/* navegación */
+nav.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:2.5px solid var(--edge);padding-bottom:env(safe-area-inset-bottom)}
+nav.bar ul{list-style:none;margin:0 auto;padding:0;max-width:900px;display:flex}
+nav.bar li{flex:1}
+nav.bar button{width:100%;height:var(--bot);border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:700 .7rem var(--sans);color:var(--muted)}
+nav.bar button svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+nav.bar button[aria-current="page"]{color:var(--k);background:var(--yellow);box-shadow:inset 0 3px 0 var(--k)}
+.only-d{display:none}
+@media (min-width:760px){
+  body{padding-bottom:0}
+  nav.bar{position:sticky;top:var(--top);bottom:auto;border-top:0;border-bottom:2.5px solid var(--edge);z-index:19}
+  nav.bar button{height:50px;flex-direction:row;gap:8px;font-size:.88rem}
+  nav.bar button svg{width:20px;height:20px}
+  .only-m{display:none}.only-d{display:list-item}
+}
+
+/* vistas */
+main{padding:22px 0 30px;min-height:60vh}
+main:focus{outline:none}
+h2.sec{font:900 1.55rem/1.05 var(--disp);letter-spacing:-.01em;margin:30px 0 4px}
+.sub{color:var(--muted);margin-bottom:14px}
+.hero{position:relative;padding:6px 0 4px}
+.hero .txt{padding-right:clamp(104px,28vw,190px);min-height:150px}
+.hero .hola{font:800 .8rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.hero h1{font:900 clamp(2.2rem,9vw,3.8rem)/.98 var(--disp);letter-spacing:-.03em;margin:8px 0 12px}
+.hero p.lead{font-size:1.08rem;max-width:34ch}
+.stk{position:absolute;border:2.5px solid var(--edge);border-radius:20px;box-shadow:4px 4px 0 var(--sh);background:#fff;height:auto}
+.hero .txt{padding-right:0}
+.moneda{display:flex;align-items:center;gap:16px;background:var(--salmon);border:2.5px solid var(--k);border-radius:24px;box-shadow:5px 5px 0 var(--k);padding:14px 18px 0 14px;margin:14px 0;overflow:hidden;color:#1b1f3b}
+.moneda img{flex:none;width:clamp(120px,34vw,170px);height:auto;align-self:flex-end;display:block}
+.moneda .fr{font:900 clamp(1.4rem,6vw,2rem)/1.05 var(--disp);letter-spacing:-.02em;margin:0 0 8px}
+.moneda .sb{font-size:1rem;margin:0 0 14px}
+
+.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (min-width:760px){.qs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.q{position:relative;text-align:left;border:2.5px solid var(--k);border-radius:18px;padding:14px 13px 13px;box-shadow:4px 4px 0 var(--sh);display:flex;flex-direction:column;gap:6px;min-height:176px;color:var(--k)}
+.q:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--sh)}
+.q .n{width:28px;height:28px;border-radius:50%;border:2.5px solid var(--k);display:grid;place-items:center;font:900 .85rem var(--disp);background:#fff}
+.q h3{font:900 1.1rem/1.08 var(--disp);letter-spacing:-.01em}
+.q .v{font:900 1.5rem/1 var(--disp);margin-top:auto;word-break:break-word}
+.q .h{font-size:.8rem;line-height:1.3}
+.q1{background:var(--yellow)}.q2{background:var(--sky)}.q3{background:var(--coral)}.q4{background:var(--mintc)}
+.nota{margin-top:14px;padding:11px 14px;border:2.5px dashed var(--edge);background:var(--cream);color:var(--k);border-radius:14px;font-size:.92rem}
+.nota b{font-weight:800}
+
+.paso{border:2.5px solid var(--edge);border-radius:20px;background:var(--card);padding:16px;box-shadow:5px 5px 0 var(--sh);display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.paso h3{font:900 1.3rem/1.1 var(--disp)}
+.paso p{color:var(--muted)}
+
+.sem{margin-top:16px;display:grid;gap:8px;align-items:start;background:var(--cream);color:var(--k);border:2.5px solid var(--k);border-radius:20px;padding:14px 16px;box-shadow:5px 5px 0 var(--sh)}
+.sem b{font:900 1.1rem/1.15 var(--disp)}
+.sem .btn{justify-self:start;min-height:42px;padding:6px 16px;font-size:.92rem}
+
+.promo{position:relative;margin-top:30px;background:var(--yellow);color:var(--k);border:2.5px solid var(--k);border-radius:24px;box-shadow:6px 6px 0 var(--sh);padding:22px 20px;padding-right:clamp(112px,30vw,190px)}
+.promo h2{font:900 clamp(1.5rem,6vw,2rem)/1.02 var(--disp);letter-spacing:-.01em;margin-bottom:10px}
+.promo ul{margin:0 0 14px;padding:0;list-style:none;display:grid;gap:6px}
+.promo li::before{content:"";display:inline-block;width:10px;height:10px;border:2px solid var(--k);border-radius:50%;background:var(--coral);margin-right:10px}
+.promo .stk{top:50%;right:14px;width:clamp(92px,26vw,160px);transform:translateY(-50%) rotate(6deg);border-color:var(--k);box-shadow:4px 4px 0 var(--k)}
+
+.quienes{position:relative;margin-top:34px;background:var(--navy);color:var(--cream);border:2.5px solid var(--edge);border-radius:24px;box-shadow:6px 6px 0 var(--sh);padding:26px 20px}
+.quienes .eyebrow{font:800 .75rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--yellow)}
+.quienes h2{font:900 clamp(1.7rem,6.5vw,2.5rem)/1.02 var(--disp);letter-spacing:-.02em;margin:8px 0 14px;padding-right:clamp(70px,20vw,110px)}
+.quienes h2 em{font-family:var(--it);font-style:italic;font-weight:400;background:var(--yellow);color:var(--k);padding:0 .14em;border-radius:4px}
+.quienes p{color:#fff3d6;max-width:58ch}
+.quienes p+p{margin-top:10px}
+.quienes ul{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.quienes li{display:flex;gap:10px;align-items:flex-start;color:#fff3d6}
+.quienes li::before{content:"";flex:none;width:11px;height:11px;margin-top:.5em;background:var(--yellow);border:2px solid var(--k);border-radius:50%}
+.quienes .stk{top:-18px;right:14px;width:clamp(66px,18vw,100px);transform:rotate(8deg);border-color:var(--k);box-shadow:3px 3px 0 var(--k)}
+.anf{display:flex;gap:14px;align-items:center;margin-top:22px;padding-top:18px;border-top:2px solid rgba(253,230,176,.4)}
+.anf .foto{flex:none;width:96px;height:96px;border-radius:50%;border:3px solid var(--yellow);background:var(--salmon);display:grid;place-items:center;font:900 1.7rem var(--disp);color:var(--yellow);overflow:hidden}
+.anf .foto img{width:100%;height:100%;object-fit:cover}
+.anf b{display:block;font:900 1.15rem var(--disp)}
+.anf small{color:var(--yellow);font-size:.85rem;font-weight:700}
+.anf .bio{margin-top:4px;color:#fff3d6;font-size:.95rem}
+
+footer.pie{margin-top:36px;padding:22px 0 8px;border-top:2.5px solid var(--edge);text-align:center}
+footer.pie img{height:70px;width:auto;max-width:70%}
+@media (prefers-color-scheme:dark){footer.pie img{background:#F1EBDF;border-radius:10px;padding:6px 10px}}
+footer.pie p{font-size:.8rem;color:var(--muted);margin-top:8px}
+footer.pie p b{color:var(--ink)}
+
+/* listas de cuadernillos */
+.grupo h2{font:900 .82rem var(--disp);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:26px 0 10px}
+.lista{display:grid;gap:12px}
+@media (min-width:760px){.lista{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.item{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--card);border:2.5px solid var(--edge);border-radius:16px;padding:12px 14px;box-shadow:4px 4px 0 var(--sh);min-height:68px;text-decoration:none;color:var(--ink)}
+.item:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--sh)}
+.item .ic{flex:none;width:42px;height:42px;border-radius:12px;background:var(--c,var(--mintc));display:grid;place-items:center;border:2.5px solid var(--k)}
+.item .ic svg{width:21px;height:21px;stroke:var(--k);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.item b{display:block;font:800 1.02rem/1.2 var(--sans)}
+.item span.d{display:block;color:var(--muted);font-size:.88rem;line-height:1.3}
+.item .go{margin-left:auto;font-size:1.3rem;color:var(--muted)}
+.item.bloq{background:light-dark(#f4edda,#1a2147)}
+.item.bloq .ic{background:var(--cream)}
+.tagp{margin-left:auto;flex:none;font:800 .7rem var(--sans);letter-spacing:.06em;text-transform:uppercase;border:2px solid var(--k);border-radius:999px;padding:2px 9px;background:var(--yellow);color:var(--k);display:inline-flex;gap:4px;align-items:center}
+.tagp svg{width:12px;height:12px;stroke:var(--k);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+
+/* candado */
+.candado{position:relative;margin-top:14px;background:var(--cream);color:var(--k);border:2.5px solid var(--k);border-radius:24px;box-shadow:6px 6px 0 var(--sh);padding:24px 20px}
+.candado .stk{position:static;display:block;width:clamp(104px,30vw,150px);margin:0 0 14px;transform:rotate(-4deg);border-color:var(--k);box-shadow:4px 4px 0 var(--k)}
+.candado h2{font:900 clamp(1.5rem,6vw,2.1rem)/1.03 var(--disp);letter-spacing:-.01em;margin-bottom:8px}
+.candado p{max-width:46ch}
+.candado .acc{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+
+/* iframes */
+.barra{display:flex;align-items:center;gap:10px;padding:8px 0}
+.barra button{border:2.5px solid var(--edge);background:var(--card);border-radius:12px;padding:6px 12px;font-weight:800;min-height:42px}
+.barra .t{font-weight:800;line-height:1.2}
+.marco{display:block;width:100%;border:2.5px solid var(--edge);border-radius:16px;background:#fff;box-shadow:4px 4px 0 var(--sh);height:calc(100dvh - var(--top) - var(--bot) - 100px);min-height:420px}
+@media (min-width:760px){.marco{height:calc(100dvh - var(--top) - 50px - 100px)}}
+body.enmarco main{padding-top:8px}
+/* celular: el cuadernillo ocupa todo el ancho y el alto; solo queda fija la barra de abajo */
+@media (max-width:759px){
+  .chip{white-space:nowrap}
+  body.enmarco{--top:46px;padding-bottom:0}
+  body.enmarco header.top{position:relative}
+  body.enmarco header.top .wrap{padding:0 12px}
+  body.enmarco .brand{font-size:.98rem;gap:8px;white-space:nowrap}
+  body.enmarco .brand svg{width:28px;height:28px}
+  body.enmarco .brand small{display:none}
+  body.enmarco .chip{font-size:.72rem;padding:2px 9px}
+  body.enmarco main{padding:0;min-height:0;height:calc(100dvh - var(--top) - var(--bot) - env(safe-area-inset-bottom));overflow:hidden}
+  body.enmarco #vista{padding:0;max-width:none;height:100%;display:flex;flex-direction:column}
+  body.enmarco .barra{flex:none;padding:4px 10px;border-bottom:2.5px solid var(--edge);background:var(--paper)}
+  body.enmarco .barra button{min-height:34px;padding:2px 10px;font-size:.85rem;border-radius:10px}
+  body.enmarco .barra .t{font-size:.9rem}
+  body.enmarco .marco{flex:1;min-height:0;height:auto;border:0;border-radius:0;box-shadow:none}
+}
+
+/* cuenta, archivo, admin */
+.panel{background:var(--card);border:2.5px solid var(--edge);border-radius:18px;padding:16px;margin:14px 0;box-shadow:4px 4px 0 var(--sh)}
+.panel h3{font:900 1.2rem var(--disp);margin-bottom:6px}
+.panel p{color:var(--muted)}
+.panel .acc{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+dl.datos{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:10px 0 0}
+dl.datos dt{color:var(--muted)}dl.datos dd{margin:0;font-weight:800}
+.estado{min-height:1.4em;margin-top:10px;font-weight:700;color:var(--ink)}
+.estado.mal{color:var(--danger)}
+ol.pasos{padding-left:1.2em;margin:8px 0 0}ol.pasos li{margin:4px 0}
+.vacio{text-align:center;padding:30px 16px;border:2.5px dashed var(--edge);border-radius:18px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.btn:active,.q:active,.item:active{transform:none}}
+</style>
+</head>
+<body>
+
+<div id="puerta" hidden role="dialog" aria-modal="true" aria-labelledby="ptit">
+  <div class="pcard">
+    <div class="cab"><p class="bv">¡Bienvenido!</p><img src="../img/costal-bienvenida.webp" width="900" height="900" alt="Dibujo de un costal de dinero sonriente rodeado de monedas y billetes"></div>
+    <p class="eyebrow">Da Vinci Labs presenta</p>
+    <h1 id="ptit">Gestiona tu <span class="mk">riqueza</span></h1>
+    <div class="tabs" role="tablist" aria-label="Cómo entras">
+      <button type="button" role="tab" id="tN" aria-selected="true">Crear cuenta gratis</button>
+      <button type="button" role="tab" id="tS" aria-selected="false">Ya tengo código</button>
+    </div>
+    <p id="pdesc"></p>
+    <form id="rform" autocomplete="on" hidden>
+      <label for="rnom">Tu nombre</label>
+      <input id="rnom" name="nombre" type="text" autocomplete="name" maxlength="60" placeholder="Como te dicen">
+      <label for="rcor">Tu correo</label>
+      <input id="rcor" name="correo" type="email" autocomplete="email" maxlength="80" placeholder="tucorreo@ejemplo.com">
+      <label class="chk" for="rok"><input id="rok" type="checkbox"><span>Acepto que guarden mi nombre y correo solo para enviarme mi código de acceso y avisos del panel. No guardan nada más.</span></label>
+      <p id="rmsg" role="status" aria-live="polite"></p>
+      <button class="btn block" type="submit" id="rbtn">Crear mi cuenta gratis</button>
+      <p class="ayuda">¿Ya tenías cuenta y no encuentras tu código? Escribe tu correo aquí y te lo reenviamos.</p>
+    </form>
+    <form id="pform" autocomplete="off" hidden>
+      <label for="pcod" id="plab">Tu código</label>
+      <input id="pcod" name="codigo" type="text" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX" maxlength="40">
+      <p id="pmsg" role="status" aria-live="polite"></p>
+      <button class="btn block" type="submit" id="pbtn">Entrar</button>
+    </form>
+    <p class="ayuda">¿No tienes código? <a id="pwa" href="#" rel="noopener">Escríbenos por WhatsApp</a>.</p>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <header class="top"><div class="wrap">
+    <a class="brand" href="../index.html" title="Volver a la página principal" aria-label="Gestiona tu riqueza, volver a la página principal"><svg viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="oroP" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3b0"/><stop offset=".45" stop-color="#ffd447"/><stop offset="1" stop-color="#d99a00"/></linearGradient></defs><circle cx="20" cy="20" r="18" fill="url(#oroP)" stroke="#1b1f3b" stroke-width="2.5"/><circle cx="20" cy="20" r="13.2" fill="none" stroke="#a86f00" stroke-width="1.6"/><path d="M9.5 15.5A12 12 0 0 1 20 8" fill="none" stroke="#fffbe0" stroke-width="2" stroke-linecap="round" opacity=".9"/><path d="M20 8.6V31.4" stroke="#8a5600" stroke-width="2.2" stroke-linecap="round"/><path d="M25.2 14.6c-1.1-2.1-3.1-3-5.3-3-3 0-5.1 1.6-5.1 3.9 0 5.2 10.6 2.7 10.6 8 0 2.4-2.3 4-5.4 4-2.3 0-4.4-.9-5.5-3" fill="none" stroke="#8a5600" stroke-width="2.7" stroke-linecap="round"/></svg><div>Gestiona tu riqueza<small>por Da Vinci Labs</small></div></a>
+    <span class="chip" id="chipVence"></span><a class="chip btnE" id="btnEntrar" href="../como-funciona.html#plan" hidden>Ver planes</a>
+  </div></header>
+  <nav class="bar" aria-label="Secciones"><ul id="nav"></ul></nav>
+  <main id="main" tabindex="-1"><div class="wrap" id="vista"></div></main>
+</div>
+
+<script src="gtr-datos.js"></script>
+<script>
+(function(){
+"use strict";
+
+/* ====== Lo que se puede editar sin tocar el resto ====== */
+var CONFIG = {
+  validador: "https://script.google.com/macros/s/AKfycbxd8NY8Lt_hGfQva0JIZm9xBjvrblcDFKn8115eWg_2zYVHNyOydFNr5O-L6qscb4Y8/exec",
+  whatsapp: "528711606083",
+  portal: "https://billing.stripe.com/p/login/7sYfZj7PgeLUa4d72La3u00",
+  hoja: "https://docs.google.com/spreadsheets/d/1M_xK2rXrAtdjSQN-1460_rPlJ5RAOCvwUF4Me-yT_ek/edit",
+  stripe: "https://dashboard.stripe.com/",
+  stripeEnlaces: "https://dashboard.stripe.com/payment-links",
+  imagenes: "../img/",
+  anfitrion: {
+    nombre: "Jonatan",
+    cargo: "Fundador · Da Vinci Labs",
+    foto: "../img/fundador.webp",
+    bio: ""
+  },
+  recursos: []
+};
+var NIVEL = {seminario:1, plan:2, admin:9};
+var LLAVE = "gtr_acceso_v1";
+
+/* b:true = abierto en la versión básica (sin código) */
+var GRUPOS = [
+  {t:"Tu plan", items:[
+    {s:"plan-90", f:"cuadernillo-plan-90.html", n:"Mi plan de 90 días", d:"Hábitos, misiones e insignias", i:"flag"}]},
+  {t:"Mentalidad", items:[
+    {s:"pilares", f:"cuadernillo-pilares.html", n:"Los 7 pilares de la riqueza", d:"Tu radar de riquezas", i:"star", b:true},
+    {s:"palabras", f:"cuadernillo-palabras.html", n:"Mis palabras y afirmaciones", d:"Cambia lo que te dices", i:"chat", b:true},
+    {s:"metas", f:"cuadernillo-metas.html", n:"Mis metas financieras", d:"Metas claras, con rumbo", i:"flag", b:true}]},
+  {t:"Tu dinero", items:[
+    {s:"flujo", f:"cuadernillo-flujo-activos-pasivos.html", n:"Flujo, activos y pasivos", d:"Qué entra, qué sale, qué queda", i:"flow"},
+    {s:"hormiga", f:"cuadernillo-gastos-hormiga.html", n:"Gastos hormiga", d:"Lo pequeño que pesa mucho", i:"dot", b:true},
+    {s:"fondos", f:"cuadernillo-bolsas-retencion.html", n:"Mis fondos y retención", d:"Colchón y reglas de ahorro", i:"safe"},
+    {s:"escalera", f:"cuadernillo-escalera-proyeccion.html", n:"Mi escalera de estilo de vida", d:"Tu siguiente peldaño", i:"stairs"}]},
+  {t:"Invertir con calma (educativo)", items:[
+    {s:"interes", f:"cuadernillo-interes.html", n:"Interés simple y compuesto", d:"Ve crecer el dinero con el tiempo", i:"chart", b:true},
+    {s:"calculadora", f:"calculadora-proyeccion.html", n:"Calculadora de proyección", d:"Cuánto podrías juntar", i:"calc"},
+    {s:"bolsa", f:"cuadernillo-bolsa.html", n:"El lenguaje de la bolsa", d:"Palabras clave, sin tecnicismos", i:"book"},
+    {s:"finviz", f:"cuadernillo-finviz-tradingview.html", n:"Finviz y TradingView", d:"Mira gráficas, practica sin riesgo", i:"chart"}]}
+];
+var DIRECTORIO = {}; GRUPOS.forEach(function(g){ g.items.forEach(function(x){ DIRECTORIO[x.s] = x; }); });
+var COLORES = ["var(--yellow)","var(--sky)","var(--coral)","var(--mintc)"];
+
+var ICONOS = {
+  home:'<path d="M4 11l8-7 8 7v9a1 1 0 01-1 1h-4v-6H9v6H5a1 1 0 01-1-1z"/>',
+  wallet:'<path d="M4 7a2 2 0 012-2h11v4"/><path d="M4 7v10a2 2 0 002 2h13a1 1 0 001-1v-8a1 1 0 00-1-1H6a2 2 0 01-2-2"/><circle cx="16" cy="14" r="1.2"/>',
+  book:'<path d="M5 4h10a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h10"/>',
+  folder:'<path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>',
+  dots:'<circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/>',
+  user:'<circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/>',
+  file:'<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/>',
+  shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  flag:'<path d="M5 21V4"/><path d="M5 4h12l-2 4 2 4H5"/>',
+  star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+  chat:'<path d="M4 5h16v11H9l-5 4z"/>',
+  flow:'<path d="M12 3v14"/><path d="M6 11l6 6 6-6"/><path d="M5 21h14"/>',
+  dot:'<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8"/>',
+  safe:'<rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="12" cy="12" r="3"/>',
+  stairs:'<path d="M4 20h5v-5h5v-5h6"/>',
+  chart:'<path d="M4 20V4"/><path d="M4 20h16"/><path d="M8 15l4-4 3 3 5-6"/>',
+  calc:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2"/>',
+  lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>',
+  out:'<path d="M10 4H5a1 1 0 00-1 1v14a1 1 0 001 1h5"/><path d="M16 8l4 4-4 4M20 12H9"/>'
+};
+function ico(n){ return '<svg viewBox="0 0 24 24" aria-hidden="true">'+(ICONOS[n]||"")+'</svg>'; }
+
+/* ====== utilidades ====== */
+function $(s,r){ return (r||document).querySelector(s); }
+function el(tag, cls, txt){ var e = document.createElement(tag); if(cls) e.className = cls; if(txt != null) e.textContent = txt; return e; }
+function mxn(n){ return new Intl.NumberFormat("es-MX",{style:"currency",currency:"MXN",maximumFractionDigits:0}).format(n||0); }
+function p2(n){ return (n < 10 ? "0" : "")+n; }
+function isoHoy(){ var d = new Date(); return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate()); }
+function fechaDe(iso){ var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||""); return m ? new Date(+m[1], +m[2]-1, +m[3]) : null; }
+function diasEntre(a,b){ return Math.round((a - b)/86400000); }
+function fechaLarga(iso){ var d = fechaDe(iso); return d ? d.toLocaleDateString("es-MX",{day:"numeric",month:"long",year:"numeric"}) : ""; }
+function waLink(txt){ return "https://wa.me/"+CONFIG.whatsapp+"?text="+encodeURIComponent(txt); }
+function sesion(){ try{ var s = JSON.parse(localStorage.getItem(LLAVE)); return s && s.codigo ? s : null; }catch(e){ return null; } }
+function guardaSesion(s){ try{ localStorage.setItem(LLAVE, JSON.stringify(s)); }catch(e){} }
+/* rol: "admin" | "plan" | "seminario" | "basico" (sin código) */
+function rol(){ var s = sesion(); return s ? (s.plan || "seminario") : "basico"; }
+function esBasico(){ return rol() === "basico"; }
+function completo(){ var r = rol(); return r === "admin" || r === "plan" || r === "seminario"; }
+function nivel(){ var s = sesion(); return s ? (NIVEL[s.plan] || 1) : 0; }
+function esAdmin(){ var s = sesion(); return !!(s && s.plan === "admin"); }
+function abierto(it){ return completo() || !!(it && it.b); }
+function img(nombre, cls, alt, w, h){ var i = el("img", cls); i.src = CONFIG.imagenes+nombre+".webp"; i.alt = alt || ""; if(w){ i.width = w; i.height = h || w; } i.loading = "lazy"; return i; }
+function titulo(host, html){ var h = el("h1","vt"); h.innerHTML = html; host.appendChild(h); return h; }
+
+/* ====== puerta ====== */
+var pwa = $("#pwa"); pwa.href = waLink("Hola, quiero información de Gestiona tu riqueza.");
+var MOTIVOS = {
+  codigo_vacio:"Escribe tu código completo.",
+  no_existe:"No encontramos ese código. Revisa que esté completo y sin espacios.",
+  inactivo:"Ese código está desactivado. Escríbenos por WhatsApp y lo revisamos.",
+  vencido:"Tu acceso ya venció. Escríbenos por WhatsApp y lo renovamos.",
+  sin_fecha:"Tu acceso tiene un detalle. Escríbenos por WhatsApp y lo arreglamos.",
+  error_hoja:"Hay un detalle de nuestro lado. Intenta más tarde.",
+  error_columnas:"Hay un detalle de nuestro lado. Intenta más tarde."
+};
+var TEXTO_TAB = {
+  n:{desc:"Crea tu cuenta gratis con tu nombre y tu correo. Te mandamos tu código y con él entras cuando quieras."},
+  s:{lab:"Tu código", desc:"Escribe tu código: el de tu gafete del seminario, el de tu plan o el que te mandamos al correo."}
+};
+function pestana(t){
+  t = (t === "n") ? "n" : "s";
+  $("#tN").setAttribute("aria-selected", t === "n" ? "true" : "false");
+  $("#tS").setAttribute("aria-selected", t === "s" ? "true" : "false");
+  $("#rform").hidden = t !== "n"; $("#pform").hidden = t !== "s";
+  $("#pdesc").innerHTML = TEXTO_TAB[t].desc;
+  if(t === "s") $("#plab").textContent = TEXTO_TAB.s.lab;
+  msg(""); rmsg("");
+}
+$("#tN").addEventListener("click", function(){ pestana("n"); });
+$("#tS").addEventListener("click", function(){ pestana("s"); });
+function rmsg(t, ok){ var m = $("#rmsg"); m.textContent = t || ""; m.className = ok ? "ok" : ""; }
+function msg(t, ok){ var m = $("#pmsg"); m.textContent = t || ""; m.className = ok ? "ok" : ""; }
+function validar(codigo){
+  var url = CONFIG.validador+"?codigo="+encodeURIComponent(codigo);
+  return fetch(url,{method:"GET",cache:"no-store"}).then(function(r){
+    if(!r.ok) throw new Error("http"); return r.json();
+  });
+}
+function limpiaDireccion(){
+  try{ history.replaceState(null, "", location.pathname+(location.hash.indexOf("#/") === 0 ? location.hash : "")); }catch(e){}
+}
+function muestraApp(){ $("#app").hidden = false; arranca(); }
+function abrePuerta(t){ $("#puerta").hidden = false; t = (t === "n") ? "n" : "s"; pestana(t); setTimeout(function(){ try{ (t === "n" ? $("#rnom") : $("#pcod")).focus(); }catch(e){} }, 60); }
+function cierraPuerta(){ if(!sesion()) return; $("#puerta").hidden = true; msg(""); limpiaDireccion(); }
+function entrar(res, codigo){
+  guardaSesion({codigo:codigo, alias:res.alias||"", plan:res.plan||"seminario", vence:res.vence||"", ts:Date.now()});
+  $("#puerta").hidden = true; limpiaDireccion(); $("#app").hidden = false; arranca();
+}
+function intentar(codigo){
+  codigo = String(codigo||"").replace(/\s+/g,"").toUpperCase();
+  if(!codigo){ msg(MOTIVOS.codigo_vacio); return Promise.resolve(false); }
+  $("#pbtn").disabled = true; msg("Revisando tu código…", true);
+  return validar(codigo).then(function(r){
+    $("#pbtn").disabled = false;
+    if(r && r.ok){ msg(""); entrar(r, codigo); return true; }
+    var mo = (r && r.motivo) || "no_existe";
+    msg((MOTIVOS[mo] || MOTIVOS.no_existe)+(mo === "vencido" && r.vence ? " (venció el "+fechaLarga(r.vence)+")" : ""));
+    return false;
+  }).catch(function(){
+    $("#pbtn").disabled = false;
+    msg("No pudimos conectarnos. Revisa tu internet e intenta de nuevo.");
+    return false;
+  });
+}
+$("#pform").addEventListener("submit", function(e){ e.preventDefault(); intentar($("#pcod").value); });
+var CUENTA_MOT = {
+  consentimiento:"Marca la casilla para poder crear tu cuenta.",
+  correo:"Revisa tu correo: no parece completo.",
+  nombre:"Escribe tu nombre.",
+  muchos_intentos:"Ya pediste varios códigos. Espera un rato o escríbenos por WhatsApp.",
+  correo_no_enviado:"No pudimos enviar el correo. Escríbenos por WhatsApp y te ayudamos.",
+  ocupado:"Estamos ocupados un momento. Intenta de nuevo."
+};
+$("#rform").addEventListener("submit", function(e){
+  e.preventDefault();
+  var nom = $("#rnom").value.trim(), cor = $("#rcor").value.trim().toLowerCase();
+  if(nom.length < 2){ rmsg(CUENTA_MOT.nombre); return; }
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cor)){ rmsg(CUENTA_MOT.correo); return; }
+  if(!$("#rok").checked){ rmsg(CUENTA_MOT.consentimiento); return; }
+  var b = $("#rbtn"); b.disabled = true; rmsg("Creando tu cuenta…", true);
+  fetch(CONFIG.validador,{method:"POST",body:JSON.stringify({accion:"cuenta",nombre:nom,correo:cor,consentimiento:true})})
+    .then(function(r){ if(!r.ok) throw new Error("http"); return r.json(); })
+    .then(function(r){
+      b.disabled = false;
+      if(r && r.ok){
+        pestana("s"); msg("Te enviamos tu código a "+cor+". Revisa también spam o promociones y escríbelo aquí.", true);
+        try{ $("#pcod").focus(); }catch(e){}
+      } else { rmsg(CUENTA_MOT[(r && r.motivo)] || "No pudimos crear tu cuenta. Intenta de nuevo."); }
+    }).catch(function(){ b.disabled = false; rmsg("No pudimos conectarnos. Revisa tu internet e intenta de nuevo."); });
+});
+document.addEventListener("keydown", function(e){ if(e.key === "Escape" && !$("#puerta").hidden) cierraPuerta(); });
+window.gtrSalir = function(){ try{ localStorage.removeItem(LLAVE); }catch(e){} location.hash = ""; location.reload(); };
+
+function inicio(){
+  var h = location.hash || "", q = location.search || "", cod = "";
+  var m = /^#c=([^&]+)/.exec(h) || /[?&]c=([^&]+)/.exec(q);
+  if(m){ try{ cod = decodeURIComponent(m[1]); }catch(e){ cod = m[1]; } }
+  var s = sesion();
+  if(s) muestraApp();
+  if(cod){
+    $("#pcod").value = cod.toUpperCase(); limpiaDireccion(); abrePuerta("s");
+    intentar(cod).then(function(ok){ if(!ok) $("#pcod").focus(); });
+    return;
+  }
+  if(/^#entrar$/.test(h) || /^#(seminario|s)$/.test(h)){ limpiaDireccion(); abrePuerta("s"); return; }
+  if(/^#(plan|p)$/.test(h)){ limpiaDireccion(); abrePuerta("s"); return; }
+  if(s){
+    var edad = Date.now() - (s.ts || 0);
+    if(edad < 86400000) return;
+    validar(s.codigo).then(function(r){
+      if(r && r.ok){ entrar(r, s.codigo); }
+      else { try{ localStorage.removeItem(LLAVE); }catch(e){} var mo = (r && r.motivo) || "no_existe"; $("#app").hidden = true; abrePuerta("s"); msg(MOTIVOS[mo] || MOTIVOS.no_existe); }
+    }).catch(function(){
+      if(edad >= 7*86400000){ try{ localStorage.removeItem(LLAVE); }catch(e){} $("#app").hidden = true; abrePuerta("s"); msg("No pudimos conectarnos. Revisa tu internet e intenta de nuevo."); }
+    });
+  }
+  else { abrePuerta("n"); }
+}
+
+/* ====== navegación ====== */
+var VISTAS = [
+  {id:"inicio", n:"Inicio", i:"home", d:true, m:true},
+  {id:"dinero", n:"Mi dinero", i:"wallet", d:true, m:true},
+  {id:"cuadernillos", n:"Cuadernillos", i:"book", d:true, m:true},
+  {id:"recursos", n:"Recursos", i:"folder", d:true, m:true},
+  {id:"mas", n:"Más", i:"dots", d:false, m:true, solo:"m"},
+  {id:"archivo", n:"Mi archivo", i:"file", d:true, m:false},
+  {id:"cuenta", n:"Mi cuenta", i:"user", d:true, m:false},
+  {id:"admin", n:"Admin", i:"shield", d:true, m:false, admin:true}
+];
+var actual = {v:"inicio", sub:""};
+
+function pintaNav(){
+  var ul = $("#nav"); ul.textContent = "";
+  VISTAS.forEach(function(v){
+    if(v.admin && !esAdmin()) return;
+    var li = el("li", v.solo === "m" ? "only-m" : (v.m ? "" : "only-d")), b = el("button"); b.type = "button"; b.dataset.v = v.id;
+    b.innerHTML = ico(v.i); b.appendChild(el("span","",v.n));
+    b.addEventListener("click", function(){ ir(v.id); });
+    li.appendChild(b); ul.appendChild(li);
+  });
+  marcaNav();
+}
+function marcaNav(){
+  var id = actual.v; if(["archivo","cuenta","admin"].indexOf(id) >= 0 && window.matchMedia("(max-width:759px)").matches) id = "mas";
+  Array.prototype.forEach.call($("#nav").querySelectorAll("button"), function(b){
+    if(b.dataset.v === id) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current");
+  });
+}
+function ir(v, sub){ location.hash = "#/"+v+(sub ? "/"+sub : ""); }
+function lee(){
+  var m = /^#\/([a-z]+)(?:\/([\w-]+))?/.exec(location.hash||"");
+  var v = m ? m[1] : "inicio", sub = m && m[2] ? m[2] : "";
+  if(!VISTAS.some(function(x){ return x.id === v; })) v = "inicio";
+  if(v === "admin" && !esAdmin()) v = "inicio";
+  actual = {v:v, sub:sub};
+}
+function render(){
+  if($("#app").hidden) return;
+  lee(); marcaNav();
+  var host = $("#vista"); host.textContent = "";
+  document.body.classList.toggle("enmarco", actual.v === "dinero" || (actual.v === "cuadernillos" && !!DIRECTORIO[actual.sub] && abierto(DIRECTORIO[actual.sub])));
+  var f = {inicio:vInicio, dinero:vDinero, cuadernillos:vCuadernillos, recursos:vRecursos, mas:vMas, archivo:vArchivo, cuenta:vCuenta, admin:vAdmin}[actual.v];
+  f(host);
+  document.title = (({inicio:"Inicio",dinero:"Mi dinero",cuadernillos:"Cuadernillos",recursos:"Recursos",mas:"Más",archivo:"Mi archivo",cuenta:"Mi cuenta",admin:"Administrador"})[actual.v])+" · Gestiona tu riqueza";
+  window.scrollTo(0,0);
+  var h = host.querySelector("h1,h2"); if(h){ h.setAttribute("tabindex","-1"); }
+}
+window.addEventListener("hashchange", render);
+window.matchMedia("(max-width:759px)").addEventListener("change", marcaNav);
+
+function marcoSrc(host, archivo, titulo){
+  var f = el("iframe","marco"); f.src = "c/"+archivo; f.title = titulo; f.loading = "eager"; host.appendChild(f);
+}
+function pie(host){
+  var p = el("footer","pie");
+  var im = el("img"); im.src = "img/logo-davincilabs.png"; im.alt = "Da Vinci Labs, sistemas autónomos"; im.width = 160; im.height = 98; p.appendChild(im);
+  var t = el("p"); t.innerHTML = "<b>Gestiona tu riqueza</b> es un proyecto de Da Vinci Labs."; p.appendChild(t);
+  p.appendChild(el("p","","Contenido 100% educativo. No damos asesoría de inversión ni recomendamos activos. Tu avance vive en tu navegador y en tu archivo, no en nuestros servidores."));
+  host.appendChild(p);
+}
+function volver(host, destino, texto){
+  var bar = el("div","barra"), b = el("button","","‹ "+(destino === "cuadernillos" ? "Cuadernillos" : "Volver")); b.type = "button";
+  b.addEventListener("click", function(){ ir(destino); }); bar.appendChild(b); if(texto) bar.appendChild(el("span","t",texto)); host.appendChild(bar);
+}
+function btnWA(txt, etiqueta, cls){ var a = el("a","btn "+(cls||"n"),etiqueta); a.href = waLink(txt); a.target = "_blank"; a.rel = "noopener"; return a; }
+function btnCodigo(){ var b = el("a","btn sec","Ver planes"); b.href = "../como-funciona.html#plan"; return b; }
+
+/* tarjeta "esto es del plan" */
+function tarjetaPlan(host, titulo, texto, asunto){
+  var c = el("div","candado");
+  c.appendChild(el("h2","",titulo)); c.appendChild(el("p","",texto));
+  var ac = el("div","acc");
+  ac.appendChild(btnWA("Hola, estoy en la versión básica de Gestiona tu riqueza y quiero pasar al plan."+(asunto ? " Me interesa: "+asunto+"." : ""), "Pasar al plan"));
+  ac.appendChild(btnCodigo()); c.appendChild(ac); host.appendChild(c);
+}
+
+/* ====== vistas ====== */
+function resumen(){ try{ return window.GTR ? GTR.resumen() : null; }catch(e){ return null; } }
+function plan90(){
+  try{
+    var d = JSON.parse(localStorage.getItem("gtr_plan90_v1")); if(!d || !d.inicio) return null;
+    var ini = fechaDe(d.inicio); if(!ini) return null;
+    var h = fechaDe(isoHoy()), n = diasEntre(h, ini)+1;
+    return {inicio:d.inicio, n:n};
+  }catch(e){ return null; }
+}
+function vInicio(host){
+  var s = sesion() || {}, R = resumen();
+  var hero = el("section","hero"), tx = el("div","txt");
+  tx.appendChild(el("p","hola","Hola, "+(s.alias || "bienvenido")));
+  var h1 = el("h1"); h1.innerHTML = 'Gestiona tu <span class="mk">riqueza</span>'; tx.appendChild(h1);
+  tx.appendChild(el("p","lead","No te falta riqueza. Nadie te enseñó a gestionarla. Aquí empiezas desde donde estás."));
+  hero.appendChild(tx);
+  host.appendChild(hero);
+  var mo = el("section","moneda");
+  var mi = img("hombre-moneda","","Dibujo de un hombre pensativo que abraza una moneda",431,720); mi.loading = "eager"; mo.appendChild(mi);
+  var mt = el("div","mt"); mt.appendChild(el("p","fr","Todo empieza con una moneda."));
+  mt.appendChild(el("p","sb","Empieza con poco. Si eres constante, llegas lejos.")); mo.appendChild(mt);
+  host.appendChild(mo);
+
+  if(rol() === "seminario"){
+    var d0 = fechaDe(s.vence), dd = d0 ? diasEntre(d0, fechaDe(isoHoy())) : null;
+    var sm = el("div","sem");
+    sm.appendChild(el("b","","Tu mes gratis del seminario"));
+    sm.appendChild(el("p","", dd == null ? "Tienes acceso completo como asistente." : (dd < 0 ? "Tu mes gratis ya terminó." : "Vence el "+fechaLarga(s.vence)+(dd === 0 ? " (hoy)." : ". Te quedan "+dd+" días."))+" Usa todo el panel. Si después quieres seguir, tú decides, sin presión."));
+    sm.appendChild(btnWA("Hola, ya estoy en Gestiona tu riqueza por el seminario y me interesa seguir como miembro.","Quiero seguir después","wa"));
+    host.appendChild(sm);
+  }
+
+  host.appendChild(el("h2","sec","Cada semana, cuatro preguntas"));
+  var mesNombre = new Date().toLocaleDateString("es-MX",{month:"long"});
+  host.appendChild(el("p","sub","Tus números de "+mesNombre+", leídos de Mi dinero. Toca cualquiera para registrar."));
+  var hay = R && R.hayMovs && R.mes && R.mes.n > 0, M = hay ? R.mes : null;
+  var queda = hay ? M.ing - M.gas : 0;
+  var tarjetas = [
+    {c:"q1", n:"1", t:"¿Cuánto entra?", v:hay ? mxn(M.ing) : "—", h:"Todo lo que recibes."},
+    {c:"q2", n:"2", t:"¿Cuánto sale?", v:hay ? mxn(M.gas) : "—", h:"Hasta lo pequeño cuenta."},
+    {c:"q3", n:"3", t:"¿Cuánto me queda?", v:hay ? mxn(queda) : "—", h:hay && queda < 0 ? "Este mes sale más de lo que entra." : "Lo que entra menos lo que sale."},
+    {c:"q4", n:"4", t:"¿Qué hago con lo que queda?", v:hay ? mxn(M.aportes) : "—", h:"Págate primero: aparta a tus fondos."}
+  ];
+  var g = el("div","qs");
+  tarjetas.forEach(function(t){
+    var b = el("button","q "+t.c); b.type = "button";
+    b.appendChild(el("span","n",t.n)); b.appendChild(el("h3","",t.t)); b.appendChild(el("span","v",t.v)); b.appendChild(el("span","h",t.h));
+    b.addEventListener("click", function(){ if(t.n === "4" && completo()) ir("cuadernillos","fondos"); else ir("dinero"); });
+    g.appendChild(b);
+  });
+  host.appendChild(g);
+  if(hay && M.h > 0){
+    var nt = el("p","nota"); nt.innerHTML = "<b>Gastos hormiga este mes: "+mxn(M.h)+".</b> Se ven chiquitos y pesan mucho. Mira el cuadernillo de gastos hormiga."; host.appendChild(nt);
+  } else if(!hay){
+    var nt2 = el("p","nota"); nt2.innerHTML = "<b>Empieza con un movimiento.</b> Registra lo primero que entró o salió hoy en Mi dinero. Son dos minutos."; host.appendChild(nt2);
+  }
+
+  host.appendChild(el("h2","sec","Tu siguiente paso"));
+  var P = plan90(), paso = el("div","paso"), btn = el("button","btn"); btn.type = "button";
+  if(!hay){
+    paso.appendChild(el("h3","","Registra tu primer movimiento")); paso.appendChild(el("p","","Todo empieza viendo a dónde va tu dinero.")); btn.textContent = "Abrir Mi dinero"; btn.addEventListener("click", function(){ ir("dinero"); });
+  } else if(esBasico()){
+    paso.appendChild(el("h3","","Descubre tus gastos hormiga")); paso.appendChild(el("p","","Lo pequeño que se va sin que lo notes. Míralo en tres minutos.")); btn.textContent = "Abrir gastos hormiga"; btn.addEventListener("click", function(){ ir("cuadernillos","hormiga"); });
+  } else if(!P){
+    paso.appendChild(el("h3","","Empieza tu plan de 90 días")); paso.appendChild(el("p","","Cuatro hábitos pequeños, misiones e insignias. Un día a la vez.")); btn.textContent = "Ver mi plan"; btn.addEventListener("click", function(){ ir("cuadernillos","plan-90"); });
+  } else if(P.n >= 1 && P.n <= 90){
+    paso.appendChild(el("h3","","Día "+P.n+" de 90")); paso.appendChild(el("p","","Marca tus hábitos de hoy y sigue sumando puntos.")); btn.textContent = "Marcar mis hábitos"; btn.addEventListener("click", function(){ ir("cuadernillos","plan-90"); });
+  } else {
+    paso.appendChild(el("h3","",P.n > 90 ? "Terminaste tus 90 días" : "Tu plan empieza pronto")); paso.appendChild(el("p","",P.n > 90 ? "Mira tus logros y decide qué sigue." : "Empieza el "+fechaLarga(P.inicio)+".")); btn.textContent = "Ver mi plan"; btn.addEventListener("click", function(){ ir("cuadernillos","plan-90"); });
+  }
+  paso.appendChild(btn); host.appendChild(paso);
+
+  if(esBasico()){
+    var pr = el("section","promo");
+    pr.appendChild(el("h2","","Sigue con el plan completo"));
+    var ul0 = el("ul"); ["Los 12 cuadernillos, no solo 5","Plan de 90 días con misiones e insignias","Recursos y material de los talleres"].forEach(function(x){ ul0.appendChild(el("li","",x)); });
+    pr.appendChild(ul0);
+    pr.appendChild(btnWA("Hola, estoy en la versión básica de Gestiona tu riqueza y quiero pasar al plan.","Pasar al plan"));
+    host.appendChild(pr);
+  }
+
+  var A = CONFIG.anfitrion, q = el("section","quienes");
+  q.appendChild(el("p","eyebrow","Quiénes somos"));
+  var t = el("h2"); t.innerHTML = "No eres pobre. Nadie te enseñó a gestionar tu <em>riqueza</em>."; q.appendChild(t);
+  q.appendChild(el("p","","Muchos crecimos con la idea de que “no se puede” o de que “no hay”. Pero no es falta de riqueza: es que nadie nos enseñó a gestionarla."));
+  q.appendChild(el("p","","Este espacio existe para prepararte y acompañarte, con herramientas sencillas y sin humo. Se empieza desde donde estás."));
+  var ul = el("ul"); ["Primero ordenas lo que entra y lo que sale.","Después te pagas primero: apartas para tus fondos.","Y con calma, aprendes cómo hacer crecer lo que juntas."].forEach(function(x){ ul.appendChild(el("li","",x)); });
+  q.appendChild(ul);
+  var anf = el("div","anf"), foto = el("div","foto");
+  if(A.foto){ var im = el("img"); im.src = A.foto; im.alt = A.nombre; foto.appendChild(im); } else foto.textContent = (A.nombre||"?").charAt(0).toUpperCase();
+  var tx2 = el("div"); tx2.appendChild(el("b","",A.nombre)); tx2.appendChild(el("small","",A.cargo)); if(A.bio) tx2.appendChild(el("p","bio",A.bio));
+  anf.appendChild(foto); anf.appendChild(tx2); q.appendChild(anf);
+  host.appendChild(q);
+  pie(host);
+}
+function vDinero(host){ marcoSrc(host, "cuadernillo-mi-dinero.html", "Mi dinero"); }
+function vCuadernillos(host){
+  var it = DIRECTORIO[actual.sub];
+  if(it){
+    if(!abierto(it)){
+      volver(host, "cuadernillos", it.n);
+      tarjetaPlan(host, "Este cuadernillo es del plan", it.n+": "+it.d+". Con el plan abres los 12 cuadernillos y tu plan de 90 días.", it.n);
+      pie(host); return;
+    }
+    volver(host, "cuadernillos", it.n);
+    marcoSrc(host, it.f, it.n); return;
+  }
+  titulo(host, 'Tus <span class="mk">cuadernillos</span>');
+  host.appendChild(el("p","sub", esBasico() ? "Estás en la versión básica: los de candado son del plan. Lo que escribes se queda en tu navegador." : "Herramientas para trabajar a tu ritmo. Lo que escribes se queda en tu navegador."));
+  var k = 0;
+  GRUPOS.forEach(function(gr){
+    var s = el("section","grupo"); s.appendChild(el("h2","",gr.t)); var l = el("div","lista");
+    gr.items.forEach(function(x){
+      var ab = abierto(x), b = el("button","item"+(ab ? "" : " bloq")); b.type = "button";
+      var ic = el("span","ic"); ic.innerHTML = ico(ab ? x.i : "lock"); ic.style.setProperty("--c", COLORES[k++ % COLORES.length]); b.appendChild(ic);
+      var tx = el("span"); tx.appendChild(el("b","",x.n)); tx.appendChild(el("span","d",x.d)); b.appendChild(tx);
+      if(ab) b.appendChild(el("span","go","›")); else { var tg = el("span","tagp"); tg.innerHTML = ico("lock")+"Plan"; b.appendChild(tg); }
+      b.addEventListener("click", function(){ ir("cuadernillos", x.s); });
+      l.appendChild(b);
+    });
+    s.appendChild(l); host.appendChild(s);
+  });
+  pie(host);
+}
+function vRecursos(host){
+  titulo(host, 'Tus <span class="mk">recursos</span>');
+  host.appendChild(el("p","sub","Grabaciones, guías y enlaces del seminario y los talleres."));
+  if(esBasico()){ tarjetaPlan(host, "Los recursos son del plan", "Aquí van las grabaciones, guías y enlaces de los talleres para quienes tienen el plan.", "los recursos"); pie(host); return; }
+  var lista = CONFIG.recursos.filter(function(r){ return (r.nivel||1) <= nivel(); });
+  if(!lista.length){
+    var v = el("div","vacio"); v.appendChild(el("b","","Aquí irá el material de tus talleres.")); v.appendChild(el("p","","Cuando haya grabaciones, guías o enlaces nuevos, aparecen en esta pantalla.")); host.appendChild(v);
+  } else {
+    var l = el("div","lista");
+    lista.forEach(function(r){
+      var a = el("a","item"); a.href = r.enlace; a.target = "_blank"; a.rel = "noopener";
+      var ic = el("span","ic"); ic.innerHTML = ico("file"); a.appendChild(ic);
+      var tx = el("span"); tx.appendChild(el("b","",r.titulo)); tx.appendChild(el("span","d",r.tipo||"")); a.appendChild(tx); a.appendChild(el("span","go","›")); l.appendChild(a);
+    });
+    host.appendChild(l);
+  }
+  pie(host);
+}
+function vMas(host){
+  titulo(host, "Más");
+  var l = el("div","lista"); l.style.marginTop = "14px";
+  [["archivo","Mi archivo","Guarda o recupera tu avance","file"],["cuenta","Mi cuenta","Tu acceso, suscripción y ayuda","user"]].concat(esAdmin() ? [["admin","Administrador","Usuarios, cobros y enlaces","shield"]] : []).forEach(function(x,i){
+    var b = el("button","item"); b.type = "button"; var ic = el("span","ic"); ic.innerHTML = ico(x[3]); ic.style.setProperty("--c", COLORES[i%4]); b.appendChild(ic);
+    var tx = el("span"); tx.appendChild(el("b","",x[1])); tx.appendChild(el("span","d",x[2])); b.appendChild(tx); b.appendChild(el("span","go","›"));
+    b.addEventListener("click", function(){ ir(x[0]); }); l.appendChild(b);
+  });
+  host.appendChild(l); pie(host);
+}
+
+/* --- Mi archivo (libre para todos los niveles) --- */
+var LLAVES = {"gtr_mi_dinero_v2":"mi-dinero","gtr_plan90_v1":"plan-90"};
+var BANDERAS = ["gtr_mi_dinero_dirty","gtr_plan90_dirty"];
+function vArchivo(host){
+  titulo(host, 'Mi <span class="mk">archivo</span>');
+  host.appendChild(el("p","sub","Tu avance vive en este navegador. Con un archivo lo guardas, lo respaldas o te lo llevas a otro celular. No lo guardamos en ningún servidor."));
+  var p1 = el("div","panel"); p1.appendChild(el("h3","","Guardar todo mi avance"));
+  p1.appendChild(el("p","","Un solo archivo con Mi dinero y tu plan de 90 días."));
+  var a = el("div","acc"), bd = el("button","btn","Descargar mi archivo"); bd.type = "button"; a.appendChild(bd); p1.appendChild(a);
+  var e1 = el("p","estado"); e1.setAttribute("aria-live","polite"); p1.appendChild(e1); host.appendChild(p1);
+  bd.addEventListener("click", function(){
+    var datos = {}, n = 0;
+    Object.keys(LLAVES).forEach(function(k){ try{ var d = JSON.parse(localStorage.getItem(k)); if(d){ datos[k] = d; n++; } }catch(e){} });
+    if(!n){ e1.className = "estado mal"; e1.textContent = "Todavía no hay nada que guardar. Registra algo en Mi dinero o en tu plan."; return; }
+    var obj = {app:"gestiona-tu-riqueza", tipo:"gtr-todo", v:1, creado:new Date().toISOString(), datos:datos};
+    var blob = new Blob([JSON.stringify(obj)], {type:"application/json"}), url = URL.createObjectURL(blob), l = document.createElement("a");
+    l.href = url; l.download = "mi-avance-gestiona-tu-riqueza-"+isoHoy()+".json"; document.body.appendChild(l); l.click(); l.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 2000);
+    BANDERAS.forEach(function(b){ try{ localStorage.removeItem(b); }catch(e){} });
+    e1.className = "estado"; e1.textContent = "Listo. Guarda ese archivo en un lugar seguro.";
+  });
+
+  var p2 = el("div","panel"); p2.appendChild(el("h3","","Recuperar mi avance"));
+  p2.appendChild(el("p","","Sube el archivo que descargaste. Reemplaza lo que tengas hoy en este navegador."));
+  var lab = el("label","btn sec","Elegir mi archivo"); lab.style.cursor = "pointer";
+  var inp = el("input"); inp.type = "file"; inp.accept = ".json,application/json"; inp.className = "sr"; lab.appendChild(inp);
+  var a2 = el("div","acc"); a2.appendChild(lab); p2.appendChild(a2);
+  var e2 = el("p","estado"); e2.setAttribute("aria-live","polite"); p2.appendChild(e2);
+  var conf = el("div","acc"); conf.hidden = true; p2.appendChild(conf); host.appendChild(p2);
+  inp.addEventListener("change", function(){
+    var f = inp.files && inp.files[0]; if(!f) return; conf.hidden = true; conf.textContent = "";
+    if(f.size > 5*1024*1024){ e2.className = "estado mal"; e2.textContent = "Ese archivo es muy grande."; return; }
+    var rd = new FileReader();
+    rd.onload = function(){
+      var d; try{ d = JSON.parse(rd.result); }catch(x){ d = null; }
+      var nuevo = {};
+      if(d && d.tipo === "gtr-todo" && d.datos && typeof d.datos === "object"){
+        Object.keys(LLAVES).forEach(function(k){ var v = d.datos[k]; if(v && v.tipo === LLAVES[k]) nuevo[k] = v; });
+      } else if(d && d.tipo === "mi-dinero"){ nuevo.gtr_mi_dinero_v2 = d; }
+      else if(d && d.tipo === "plan-90"){ nuevo.gtr_plan90_v1 = d; }
+      if(nuevo.gtr_mi_dinero_v2 && !Array.isArray(nuevo.gtr_mi_dinero_v2.movs)) delete nuevo.gtr_mi_dinero_v2;
+      if(nuevo.gtr_plan90_v1 && (typeof nuevo.gtr_plan90_v1.dias !== "object" || !nuevo.gtr_plan90_v1.dias)) delete nuevo.gtr_plan90_v1;
+      var llaves = Object.keys(nuevo);
+      if(!llaves.length){ e2.className = "estado mal"; e2.textContent = "Ese archivo no es de Gestiona tu riqueza."; return; }
+      var partes = [];
+      if(nuevo.gtr_mi_dinero_v2) partes.push("Mi dinero ("+nuevo.gtr_mi_dinero_v2.movs.length+" movimientos)");
+      if(nuevo.gtr_plan90_v1) partes.push("tu plan de 90 días"+(nuevo.gtr_plan90_v1.inicio ? " (inicio "+nuevo.gtr_plan90_v1.inicio+")" : ""));
+      e2.className = "estado"; e2.textContent = "Este archivo trae: "+partes.join(" y ")+". ¿Lo cargo y reemplazo lo que tienes hoy?";
+      var si = el("button","btn","Sí, reemplazar"); si.type = "button"; var no = el("button","btn sec","Cancelar"); no.type = "button";
+      conf.textContent = ""; conf.appendChild(si); conf.appendChild(no); conf.hidden = false;
+      no.addEventListener("click", function(){ conf.hidden = true; e2.textContent = ""; inp.value = ""; });
+      si.addEventListener("click", function(){
+        try{ llaves.forEach(function(k){ localStorage.setItem(k, JSON.stringify(nuevo[k])); }); e2.className = "estado"; e2.textContent = "Listo. Tu avance quedó cargado."; }
+        catch(x){ e2.className = "estado mal"; e2.textContent = "No pude guardarlo en este navegador."; }
+        conf.hidden = true; inp.value = "";
+      });
+    };
+    rd.readAsText(f);
+  });
+  pie(host);
+}
+
+/* --- Mi cuenta --- */
+function vCuenta(host){
+  var s = sesion() || {};
+  titulo(host, 'Mi <span class="mk">cuenta</span>');
+  var p = el("div","panel"); p.appendChild(el("h3","","Tu acceso"));
+  var dl = el("dl","datos");
+  if(esBasico()){
+    [["Acceso","Versión básica"],["Incluye","5 cuadernillos y Mi dinero"]].forEach(function(x){ dl.appendChild(el("dt","",x[0])); dl.appendChild(el("dd","",x[1])); });
+  } else {
+    var etiqueta = {plan:"Plan mensual", seminario:"Mes del seminario", admin:"Administrador"}[s.plan] || s.plan;
+    var d = fechaDe(s.vence), dias = d ? diasEntre(d, fechaDe(isoHoy())) : null;
+    [["Nombre", s.alias || "—"],["Acceso", etiqueta],["Vence", s.vence ? fechaLarga(s.vence) : "—"],["Te quedan", dias == null ? "—" : (dias < 0 ? "vencido" : dias === 0 ? "vence hoy" : dias+" días")]].forEach(function(x){ dl.appendChild(el("dt","",x[0])); dl.appendChild(el("dd","",x[1])); });
+  }
+  p.appendChild(dl); host.appendChild(p);
+
+  var q = el("div","panel");
+  if(esBasico()){
+    q.appendChild(el("h3","","Pasa al plan completo"));
+    q.appendChild(el("p","","Abre los 12 cuadernillos, el plan de 90 días y los recursos de los talleres. Si ya tienes un código, entra con él."));
+    var ac0 = el("div","acc"); ac0.appendChild(btnWA("Hola, estoy en la versión básica de Gestiona tu riqueza y quiero pasar al plan.","Pasar al plan")); ac0.appendChild(btnCodigo()); q.appendChild(ac0);
+  } else if(s.plan === "plan"){
+    q.appendChild(el("h3","","Mi suscripción"));
+    q.appendChild(el("p","","Cambia tu tarjeta, descarga recibos o cancela. Si cancelas, conservas tu acceso hasta tu fecha de vencimiento."));
+    var ac = el("div","acc"), a = el("a","btn","Administrar mi suscripción"); a.href = CONFIG.portal; a.target = "_blank"; a.rel = "noopener"; ac.appendChild(a); q.appendChild(ac);
+  } else if(s.plan === "seminario"){
+    q.appendChild(el("h3","","Tu mes del seminario"));
+    q.appendChild(el("p","","Tienes acceso completo por 30 días como asistente. Cuando termine, si quieres seguir, escríbenos y te mandamos tu enlace de miembro fundador. Sin presión."));
+    var ac2 = el("div","acc"); ac2.appendChild(btnWA("Hola, ya estoy en Gestiona tu riqueza por el seminario y me interesa seguir como miembro.","Quiero seguir después","wa")); q.appendChild(ac2);
+  } else { q.appendChild(el("h3","","Administrador")); q.appendChild(el("p","","Tienes acceso de administrador. Mira la pestaña Admin.")); }
+  host.appendChild(q);
+
+  var w = el("div","panel"); w.appendChild(el("h3","","¿Necesitas ayuda?")); w.appendChild(el("p","","Escríbenos por WhatsApp. Te respondemos en cuanto podamos."));
+  var ac3 = el("div","acc"); ac3.appendChild(btnWA("Hola, necesito ayuda con Gestiona tu riqueza.","Escribir a soporte","wa")); w.appendChild(ac3); host.appendChild(w);
+
+  if(sesion()){ var o = el("div","panel"); o.appendChild(el("h3","","Salir")); o.appendChild(el("p","","Cierra tu sesión en este dispositivo. Tu avance no se borra: queda guardado en este navegador."));
+  var ac4 = el("div","acc"), sb = el("button","btn sec","Cerrar sesión"); sb.type = "button"; sb.addEventListener("click", window.gtrSalir); ac4.appendChild(sb); o.appendChild(ac4); host.appendChild(o); }
+  pie(host);
+}
+
+/* --- Depósitos con QR de OXXO (los sube la gente desde Cómo funciona) --- */
+function panelDepositos(){
+  var P = el("div","panel"); P.appendChild(el("h3","","Depósitos por revisar"));
+  P.appendChild(el("p","","Quien deposita con QR de OXXO sube aquí su comprobante. Revisa tu app, verifica y márcalo. Las fotos quedan en tu Drive."));
+  var est = el("p","estado",""), lista = el("div",""), ac = el("div","acc"), b = el("button","btn sec","Actualizar"); b.type = "button"; ac.appendChild(b);
+  P.appendChild(ac); P.appendChild(est); P.appendChild(lista);
+  function ok(t, mal){ est.textContent = t; est.className = "estado"+(mal ? " mal" : ""); }
+  function llamar(q){ var s = sesion(); if(!s || s.plan !== "admin") return Promise.reject(new Error("admin")); return fetch(CONFIG.validador+"?"+q+"&codigo="+encodeURIComponent(s.codigo),{cache:"no-store"}).then(function(r){ return r.json(); }); }
+  function pinta(arr){
+    lista.textContent = "";
+    if(!arr.length){ lista.appendChild(el("p","vacio","Todavía no hay depósitos.")); return; }
+    arr.forEach(function(d){
+      var c = el("div",""); c.style.cssText = "border:2.5px solid var(--edge);border-radius:14px;padding:12px;margin-top:10px;display:grid;gap:6px";
+      var t = el("div",""); t.style.fontWeight = "800"; t.textContent = d.nombre+" · $"+d.monto; c.appendChild(t);
+      c.appendChild(el("div","",d.metodo+" · "+d.fecha+" · "+(d.estado === "verificado" ? "Verificado" : "Pendiente")));
+      var a2 = el("div","acc"); a2.style.marginTop = "4px";
+      var v = el("a","btn sec","Ver comprobante"); v.href = d.comprobante; v.target = "_blank"; v.rel = "noopener"; a2.appendChild(v);
+      if(d.correo){ var ce = el("div",""); ce.textContent = "Correo: "+d.correo; c.appendChild(ce); }
+      var tel = String(d.whatsapp||"").replace(/\D/g,"");
+      if(d.correo){ var co = el("a","btn sec","Correo"); co.href = "mailto:"+encodeURIComponent(d.correo).replace(/%40/g,"@")+"?subject="+encodeURIComponent("Tu lugar en el seminario Gestiona tu riqueza"); a2.appendChild(co); }
+      if(tel.length === 10){ var w = el("a","btn sec","WhatsApp"); w.href = "https://wa.me/52"+tel+"?text="+encodeURIComponent("Hola "+d.nombre+", ya vimos tu depósito para el seminario Gestiona tu riqueza. "); w.target = "_blank"; w.rel = "noopener"; a2.appendChild(w); }
+      var m = el("button","btn sec", d.estado === "verificado" ? "Regresar a pendiente" : "Marcar verificado"); m.type = "button";
+      m.addEventListener("click", function(){ m.disabled = true; llamar("accion=verificar&fila="+encodeURIComponent(d.fila)+"&estado="+(d.estado === "verificado" ? "pendiente" : "verificado")).then(function(r){ if(r && r.ok) carga(); else { m.disabled = false; ok("No se pudo actualizar ("+((r && r.motivo) || "error")+").", true); } }).catch(function(){ m.disabled = false; ok("No pudimos conectarnos.", true); }); });
+      a2.appendChild(m); c.appendChild(a2); lista.appendChild(c);
+    });
+  }
+  function carga(){
+    ok("Cargando…");
+    llamar("accion=depositos").then(function(r){
+      if(r && r.ok){ ok(""); pinta(r.depositos || []); }
+      else ok("No se pudo leer ("+((r && r.motivo) || "error")+"). Falta pegar la actualización del script.", true);
+    }).catch(function(){ ok("No pudimos conectarnos.", true); });
+  }
+  b.addEventListener("click", carga); carga();
+  return P;
+}
+
+
+/* --- Soporte: mensajes que escriben desde Cómo funciona --- */
+function panelSoporte(){
+  var P = el("div","panel"); P.appendChild(el("h3","","Mensajes de soporte"));
+  P.appendChild(el("p","","Lo que escriban en el formulario de Cómo funciona aparece aquí y te llega a tu correo. Contesta por correo o WhatsApp y márcalo como atendido."));
+  var est = el("p","estado",""), lista = el("div",""), ac = el("div","acc"), b = el("button","btn sec","Actualizar"); b.type = "button"; ac.appendChild(b);
+  P.appendChild(ac); P.appendChild(est); P.appendChild(lista);
+  function ok(t, mal){ est.textContent = t; est.className = "estado"+(mal ? " mal" : ""); }
+  function llamar(q){ var s = sesion(); if(!s || s.plan !== "admin") return Promise.reject(new Error("admin")); return fetch(CONFIG.validador+"?"+q+"&codigo="+encodeURIComponent(s.codigo),{cache:"no-store"}).then(function(r){ return r.json(); }); }
+  function pinta(arr){
+    lista.textContent = "";
+    if(!arr.length){ lista.appendChild(el("p","vacio","Todavía no hay mensajes.")); return; }
+    arr.forEach(function(d){
+      var c = el("div",""); c.style.cssText = "border:2.5px solid var(--edge);border-radius:14px;padding:12px;margin-top:10px;display:grid;gap:6px";
+      var t = el("div",""); t.style.fontWeight = "800"; t.textContent = d.nombre+" · "+(d.estado === "atendido" ? "Atendido" : "Nuevo"); c.appendChild(t);
+      c.appendChild(el("div","",d.fecha+" · "+d.contacto));
+      var m = el("div",""); m.style.whiteSpace = "pre-wrap"; m.textContent = d.mensaje; c.appendChild(m);
+      var a2 = el("div","acc"); a2.style.marginTop = "4px";
+      var dig = String(d.contacto||"").replace(/\D/g,"");
+      if(d.contacto.indexOf("@") > 0){ var co = el("a","btn sec","Responder por correo"); co.href = "mailto:"+d.contacto+"?subject="+encodeURIComponent("Gestiona tu riqueza · Soporte"); a2.appendChild(co); }
+      else if(dig.length === 10){ var w = el("a","btn sec","Responder por WhatsApp"); w.href = "https://wa.me/52"+dig+"?text="+encodeURIComponent("Hola "+d.nombre+", te escribimos de Gestiona tu riqueza sobre tu mensaje. "); w.target = "_blank"; w.rel = "noopener"; a2.appendChild(w); }
+      var mk = el("button","btn sec", d.estado === "atendido" ? "Regresar a nuevo" : "Marcar atendido"); mk.type = "button";
+      mk.addEventListener("click", function(){ mk.disabled = true; llamar("accion=atender&fila="+encodeURIComponent(d.fila)+"&estado="+(d.estado === "atendido" ? "nuevo" : "atendido")).then(function(r){ if(r && r.ok) carga(); else { mk.disabled = false; ok("No se pudo actualizar ("+((r && r.motivo) || "error")+").", true); } }).catch(function(){ mk.disabled = false; ok("No pudimos conectarnos.", true); }); });
+      a2.appendChild(mk); c.appendChild(a2); lista.appendChild(c);
+    });
+  }
+  function carga(){
+    ok("Cargando…");
+    llamar("accion=soportes").then(function(r){
+      if(r && r.ok){ ok(""); pinta(r.mensajes || []); }
+      else ok("No se pudo leer ("+((r && r.motivo) || "error")+"). Falta pegar la actualización del script.", true);
+    }).catch(function(){ ok("No pudimos conectarnos.", true); });
+  }
+  b.addEventListener("click", carga); carga();
+  return P;
+}
+
+/* --- Cupo y datos del evento (se guardan en la pestaña Contenido de tu hoja) --- */
+function panelCupo(){
+  var P = el("div","panel"); P.appendChild(el("h3","","Cupo y datos del evento"));
+  P.appendChild(el("p","","Lo que cambies aquí se ve en la página “Cómo funciona”. Disponible muestra el botón de pago; Aparta tu lugar manda a WhatsApp; Agotado apaga los botones hasta el próximo evento."));
+  function campo(txt, nodo){ var l = el("label","",txt); l.style.cssText = "display:block;font-weight:700;margin:12px 0 4px"; P.appendChild(l); nodo.style.cssText = "width:100%;font:500 16px inherit;padding:10px 12px;border:2.5px solid var(--edge);border-radius:12px;background:var(--card);color:var(--ink)"; P.appendChild(nodo); return nodo; }
+  var sel = document.createElement("select");
+  [["disponible","Disponible · cupo limitado"],["apartar","Aparta tu lugar"],["agotado","Agotado hasta el próximo evento"]].forEach(function(o){ var op = document.createElement("option"); op.value = o[0]; op.textContent = o[1]; sel.appendChild(op); });
+  campo("Estado del cupo", sel);
+  var f = campo("Fecha del seminario", Object.assign(document.createElement("input"), {placeholder:"Ej. Sábado 24 de enero", maxLength:80}));
+  var h = campo("Hora", Object.assign(document.createElement("input"), {placeholder:"Ej. 10:00 a 14:00", maxLength:80}));
+  var l = campo("Lugar", Object.assign(document.createElement("input"), {placeholder:"Ej. Salón X, Torreón", maxLength:80}));
+  var a = campo("Aviso corto (opcional)", Object.assign(document.createElement("input"), {placeholder:"Ej. Quedan pocos lugares", maxLength:200}));
+  var est = el("p","estado",""); var ac = el("div","acc"), b = el("button","btn","Guardar y publicar"); b.type = "button"; ac.appendChild(b); P.appendChild(ac); P.appendChild(est);
+  function ok(t, bad){ est.textContent = t; est.className = "estado"+(bad ? " mal" : ""); }
+  fetch(CONFIG.validador+"?contenido=1",{cache:"no-store"}).then(function(r){ return r.json(); }).then(function(d){
+    if(!d) return; if(d.cupo) sel.value = d.cupo; var e = d.evento || {}; f.value = e.fecha || ""; h.value = e.hora || ""; l.value = e.lugar || ""; a.value = d.aviso || "";
+  }).catch(function(){ ok("Aún no se puede leer tu hoja de contenido (falta pegar la actualización del script).", true); });
+  b.addEventListener("click", function(){
+    var s = sesion(); if(!s || s.plan !== "admin"){ ok("Necesitas tu código de administrador.", true); return; }
+    var q = "?accion=guardar&codigo="+encodeURIComponent(s.codigo)+"&cupo="+encodeURIComponent(sel.value)+"&fecha="+encodeURIComponent(f.value.trim())+"&hora="+encodeURIComponent(h.value.trim())+"&lugar="+encodeURIComponent(l.value.trim())+"&aviso="+encodeURIComponent(a.value.trim());
+    b.disabled = true; ok("Guardando…");
+    fetch(CONFIG.validador+q,{cache:"no-store"}).then(function(r){ return r.json(); }).then(function(r){
+      b.disabled = false; ok(r && r.ok ? "Listo. Ya se ve en la página Cómo funciona." : "No se pudo guardar ("+((r && r.motivo) || "error")+").", !(r && r.ok));
+    }).catch(function(){ b.disabled = false; ok("No pudimos conectarnos. Intenta de nuevo.", true); });
+  });
+  return P;
+}
+
+/* --- Admin (solo código con plan admin) --- */
+function vAdmin(host){
+  titulo(host, '<span class="mk">Administrador</span>');
+  host.appendChild(el("p","sub","Atajos para dar de alta y cobrar. Solo tú ves esta pantalla."));
+  function enlace(txt, url){ var a = el("a","btn sec",txt); a.href = url; a.target = "_blank"; a.rel = "noopener"; return a; }
+  var p = el("div","panel"); p.appendChild(el("h3","","Atajos")); var ac = el("div","acc");
+  ac.appendChild(enlace("Hoja de usuarios", CONFIG.hoja)); ac.appendChild(enlace("Stripe", CONFIG.stripe)); p.appendChild(ac); host.appendChild(p);
+
+  var q = el("div","panel"); q.appendChild(el("h3","","Alta de una persona")); var ol = el("ol","pasos");
+  ["En la hoja, nueva fila: alias, correo, whatsapp y plan (plan o seminario).","Menú Gestiona tu riqueza, Generar códigos que faltan.","Pon la fecha en vence y activo en TRUE (Extender 30 días lo hace desde hoy).","Menú, Enviar código por WhatsApp, y envía el mensaje.","Cada mes que pague, repite Extender 30 días."].forEach(function(x){ ol.appendChild(el("li","",x)); });
+  q.appendChild(ol); host.appendChild(q);
+
+  var l = el("div","panel"); l.appendChild(el("h3","","Enlaces de cobro"));
+  l.appendChild(el("p","","Fundador $99 al mes (límite de 50 pagos), normal $149 (apagado hasta llenar los 50) y entrada en línea al seminario de $249. Los enlaces de pago viven solo en la página Cómo funciona; aquí puedes verlos y apagarlos desde Stripe."));
+  var ac2 = el("div","acc"); ac2.appendChild(enlace("Ver mis enlaces de pago", CONFIG.stripeEnlaces)); l.appendChild(ac2); host.appendChild(l);
+  var g = el("div","panel"); g.appendChild(el("h3","","Gafetes"));
+  g.appendChild(el("p","","Arma la hoja para imprimir: gafete con nombre (pago en línea) o sencillo (efectivo). No se guarda nada."));
+  var ag = el("div","acc"), bg = el("a","btn sec","Abrir generador de gafetes"); bg.href = "gafetes.html"; ag.appendChild(bg); g.appendChild(ag); host.appendChild(g);
+
+  host.appendChild(panelDepositos());
+  host.appendChild(panelSoporte());
+  host.appendChild(panelCupo());
+  var n = el("div","panel"); n.appendChild(el("h3","","Pronto")); n.appendChild(el("p","","Resumen de usuarios activos y por vencer, y edición de tu foto y presentación desde aquí.")); host.appendChild(n);
+  pie(host);
+}
+
+/* ====== arranque ====== */
+function arranca(){
+  var s = sesion() || {}, d = fechaDe(s.vence), dias = d ? diasEntre(d, fechaDe(isoHoy())) : null, c = $("#chipVence"), be = $("#btnEntrar");
+  if(esBasico()){ c.hidden = true; be.hidden = false; }
+  else {
+    be.hidden = true; c.hidden = false;
+    if(s.plan === "admin"){ c.textContent = "Admin"; c.className = "chip"; }
+    else if(dias == null){ c.hidden = true; }
+    else { c.textContent = dias <= 0 ? "Vence hoy" : dias+" días"; c.className = "chip"+(dias <= 7 ? " warn" : ""); }
+  }
+  pintaNav(); render();
+}
+inicio();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Finviz, TradingView y una comparativa de 10 años · Cuadernillo Gestiona tu riqueza</title>
+<style>
+:root{
+  --paper:#F5F6F3; --ink:#172B2A; --muted:#55645F; --line:#D3D9D1; --field:#FFFFFF;
+  --accent:#C98A00; --accent-soft:#F6E7BE; --good:#2F6F5E; --bad:#9B2C1F;
+  --serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--paper:#101A19; --ink:#EDF1EC; --muted:#A3B1AB; --line:#2A3A37; --field:#172523; --accent:#E5A92A; --accent-soft:#3A3014; --good:#7CC4AF; --bad:#F0907F;}
+}
+*{box-sizing:border-box}
+html{background:var(--paper)}
+body{margin:0;color:var(--ink);font:17px/1.55 var(--sans);background:var(--paper)}
+main{max-width:760px;margin:0 auto;padding:36px 20px 60px}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0}
+h1{font-size:2.1rem} h2{font-size:1.4rem;margin-bottom:6px} h3{font-size:1.05rem;margin:14px 0 4px}
+.kicker{font:600 .8rem var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.hero{border-bottom:2px solid var(--ink);padding-bottom:22px}
+.lead{color:var(--muted);margin:8px 0 0;max-width:60ch}
+section{padding:28px 0 6px}
+label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:3px}
+input[type=text],input[type=number],textarea{width:100%;font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:4px;padding:8px 10px}
+textarea{resize:vertical}
+input:focus-visible,button:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:1px}
+button,.btn{display:inline-block;font:600 .95rem var(--sans);border:2px solid var(--ink);background:transparent;color:var(--ink);padding:8px 14px;border-radius:4px;cursor:pointer;text-decoration:none}
+button:hover,.btn:hover{background:var(--ink);color:var(--paper)}
+.tip{background:var(--accent-soft);border-left:5px solid var(--accent);padding:12px 16px;margin:14px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 16px;margin-top:10px}
+ul.what{padding-left:0;list-style:none;margin:10px 0}
+ul.what li{padding:8px 0;border-top:1px solid var(--line)} ul.what b{font-family:var(--serif)}
+.chk{display:flex;align-items:flex-start;gap:10px;font-size:1rem;color:var(--ink);margin:8px 0}
+.chk input{width:20px;height:20px;accent-color:var(--good);margin-top:3px;flex:none}
+table{width:100%;border-collapse:collapse;margin-top:10px;font-size:.92rem}
+th,td{padding:8px 8px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--muted);font-weight:600} td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td b{font-family:var(--serif)}
+.mix{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin-top:10px}
+.res{color:var(--muted);margin:8px 0 0} .res b{color:var(--ink);font-variant-numeric:tabular-nums}
+.big{font:700 1.6rem var(--serif);color:var(--good)}
+.warn{color:var(--bad);font-weight:600}
+.small{font-size:.85rem;color:var(--muted)}
+.dl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:16px}
+#dlmsg{color:var(--muted);font-size:.9rem}
+.aviso{border-top:1px solid var(--line);margin-top:28px;padding-top:14px;color:var(--muted);font-size:.88rem}
+@media print{html,body{background:#fff;color:#000}.noprint{display:none!important}main{padding:0;max-width:none}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style id="pop">
+:root{color-scheme:light;--paper:#fffaf0;--ink:#1b1f3b;--muted:#4d5274;--line:#e3dccb;--field:#fff;--accent:#ff9f1c;--accent-soft:#fff1b8;--accent-ink:#1b1f3b;--good:#2f9e68;--serif:'Archivo','Arial Black',system-ui,sans-serif;--sans:'DM Sans',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+html,body{background:var(--paper)}
+h1,h2,h3{font-family:var(--serif);font-weight:900;letter-spacing:-.01em}
+.kicker{color:#c8372d}
+.hero{background:#ffd447;border:2.5px solid var(--ink);border-radius:24px;box-shadow:6px 6px 0 var(--ink);padding:22px;margin-bottom:8px}
+.hero .lead{color:var(--ink)}
+.hero svg{color:var(--ink)}
+.tip,.frase{border:2.5px solid var(--ink)!important;border-radius:18px;box-shadow:4px 4px 0 var(--ink);background:#fff1b8}
+input[type=number],input[type=text],input[type=date],input[type=email],select,textarea{border:2px solid var(--ink);border-radius:12px;background:#fff;min-height:44px}
+button{border-width:2.5px;border-radius:12px;font-weight:700;box-shadow:3px 3px 0 var(--ink);background:#fff}
+button:hover{background:#ffd447;color:var(--ink)}
+.btn{border-width:2.5px;border-radius:12px;font-weight:700;box-shadow:3px 3px 0 var(--ink);background:#fff}.btn:hover{background:#ffd447;color:var(--ink)}
+button:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+section{border-color:var(--ink)}
+.hf{float:right;order:9;flex:none;width:150px;aspect-ratio:1;margin:0 0 10px 16px;display:grid;place-content:center;gap:4px;text-align:center;padding:10px;border:2.5px dashed var(--ink);border-radius:18px;background:rgba(255,255,255,.75);font-size:13px;line-height:1.3}
+.hf b{font:900 15px var(--serif)}
+@media(max-width:560px){.hf{float:none;width:120px;margin:0 0 12px}}
+@media(prefers-reduced-motion:reduce){button:active{transform:none}}
+</style>
+<style id="movil">@media screen and (max-width:759px){main{padding:12px 10px 56px}.hero{padding:18px 16px;border-radius:18px;box-shadow:4px 4px 0 var(--ink)}}</style>
+</head>
+<body>
+<main>
+  <div class="hero">
+    <div class="kicker">Cuadernillo · Gestiona tu riqueza</div>
+    <h1>Finviz, TradingView y una comparativa de 10 años</h1>
+    <p class="lead">Aprende a leer los datos de una acción, practica en una cuenta de prueba y mira, con ejemplos reales del pasado, por qué hace falta analizar y diversificar. Nada de esto es una recomendación de inversión.</p>
+  </div>
+
+  <section>
+    <h2>1. Mi ficha de una acción en Finviz</h2>
+    <p><a class="btn noprint" href="https://finviz.com" target="_blank" rel="noopener">Abrir Finviz</a></p>
+    <p class="res">Escribe el símbolo de la empresa en el buscador de Finviz y llena esta ficha con lo que veas.</p>
+    <ul class="what">
+      <li><b>Earnings (fecha de reporte):</b> cuándo la empresa publica resultados; el precio suele moverse ese día.</li>
+      <li><b>Rango de 52 semanas:</b> el precio más bajo y más alto del último año. Ayuda a ver si estás entrando cerca de un máximo o de un mínimo.</li>
+      <li><b>Precio objetivo y recomendación de analistas:</b> son opiniones, no garantías.</li>
+      <li><b>Volumen relativo:</b> el volumen de hoy comparado con su promedio; mayor a 1 es más actividad de lo normal.</li>
+      <li><b>P/E (precio/ganancia):</b> cuántos años de ganancias pagas por la acción. Cambia mucho según el sector y el crecimiento.</li>
+      <li><b>Ingreso neto y ganancia por acción:</b> lo que la empresa gana después de gastos.</li>
+      <li><b>Market cap:</b> el tamaño de la empresa (precio por acción por número de acciones).</li>
+    </ul>
+    <div class="grid">
+      <div><label for="f1">Símbolo (ticker)</label><input id="f1" type="text"></div>
+      <div><label for="f2">Empresa y a qué se dedica</label><input id="f2" type="text"></div>
+      <div><label for="f3">Fecha del próximo reporte</label><input id="f3" type="text"></div>
+      <div><label for="f4">Mínimo y máximo de 52 semanas</label><input id="f4" type="text"></div>
+      <div><label for="f5">Market cap</label><input id="f5" type="text"></div>
+      <div><label for="f6">P/E</label><input id="f6" type="text"></div>
+      <div><label for="f7">Volumen relativo</label><input id="f7" type="text"></div>
+      <div><label for="f8">Precio objetivo de analistas</label><input id="f8" type="text"></div>
+    </div>
+    <label for="f9" style="margin-top:12px">Mi conclusión (solo para aprender)</label>
+    <textarea id="f9" rows="2" placeholder="ej. es una empresa conocida, está cerca de su máximo y reporta en dos semanas; la voy a seguir en el simulador"></textarea>
+  </section>
+
+  <section>
+    <h2>2. Práctica en TradingView</h2>
+    <p><a class="btn noprint" href="https://www.tradingview.com" target="_blank" rel="noopener">Abrir TradingView</a></p>
+    <label class="chk"><input type="checkbox"> Creé mi cuenta gratuita</label>
+    <label class="chk"><input type="checkbox"> Busqué un símbolo y abrí su gráfica</label>
+    <label class="chk"><input type="checkbox"> Cambié la temporalidad (diaria, semanal, mensual) y vi cómo cambia la imagen</label>
+    <label class="chk"><input type="checkbox"> Identifiqué la tendencia: ¿sube, baja o está lateral?</label>
+    <label class="chk"><input type="checkbox"> Tracé un soporte y una resistencia</label>
+    <label class="chk"><input type="checkbox"> Agregué volumen y una media móvil</label>
+    <label class="chk"><input type="checkbox"> Repetí el ejercicio con tres símbolos distintos</label>
+    <div class="tip">Practica con la cuenta de prueba o con la repetición de velas de la plataforma, sin dinero real. Después, compara con la ficha de Finviz: la gráfica te dice cuándo, el reporte te dice qué.</div>
+  </section>
+
+  <section>
+    <h2>3. Mirando 10 años hacia atrás</h2>
+    <p class="res">Ejemplos del pasado, aproximados, para ver cuánto habrían crecido 1,000 invertidos hace 10 años. Cifras consultadas en diciembre de 2026; cambian según la fecha y la fuente.</p>
+    <table>
+      <thead><tr><th>Activo</th><th class="n">Rendimiento anual aprox.</th><th class="n">Cada 1,000 serían</th></tr></thead>
+      <tbody>
+        <tr><td><b>S&amp;P 500</b><br><span class="small">500 grandes empresas de EE. UU., con dividendos. Dos mercados bajistas en el camino (2020 y 2022).</span></td><td class="n">≈ 13% a 15%</td><td class="n">≈ 3,950</td></tr>
+        <tr><td><b>Oro</b><br><span class="small">Metal. Subió mucho, pero también cae: entre fines de septiembre y mediados de noviembre de 2026 bajó cerca de 11%.</span></td><td class="n">≈ 12%</td><td class="n">≈ 3,170</td></tr>
+        <tr><td><b>Amazon</b><br><span class="small">Una sola empresa grande.</span></td><td class="n">≈ 21%</td><td class="n">≈ 6,600</td></tr>
+        <tr><td><b>NVIDIA</b><br><span class="small">Una sola empresa, el caso extraordinario de la década. Tuvo caídas fuertes en el camino.</span></td><td class="n">más de 70%</td><td class="n">más de 225,000</td></tr>
+        <tr><td><b>IPC (Bolsa Mexicana)</b><br><span class="small">Principales empresas de México, en pesos y solo por precio. Mucho menos que el mercado de EE. UU.</span></td><td class="n">≈ 3%</td><td class="n">≈ 1,330</td></tr>
+      </tbody>
+    </table>
+    <p class="small">S&amp;P 500, oro, Amazon y NVIDIA, en dólares; el IPC, en pesos. Para quien invierte desde México, el tipo de cambio también suma o resta. Fuentes consultadas: Motley Fool y Webull (S&amp;P 500, Amazon), Money Metals (oro), 24/7 Wall St (NVIDIA), El CEO y S&amp;P Dow Jones Indices (IPC).</p>
+
+    <div class="tip"><b>Lo que enseña esto:</b> el pasado ya se sabe, y el futuro no. Hace diez años nadie sabía cuál sería la ganadora, y hay muchísimas empresas que no tuvieron ese resultado. Por eso se analiza antes de entrar y se reparte el dinero en varios lugares. Ninguna mezcla garantiza resultados.</div>
+
+    <h3>Juega con una mezcla</h3>
+    <p class="res">Reparte tu dinero entre las cinco opciones (debe sumar 100%) y mira cuánto habría dado con los datos de arriba.</p>
+    <div class="grid" style="margin-bottom:0"><div><label for="amt">Monto inicial</label><input id="amt" type="number" inputmode="decimal" min="0" value="1000"></div></div>
+    <div class="mix">
+      <div><label for="w0">S&amp;P 500 (%)</label><input id="w0" type="number" inputmode="decimal" min="0" max="100" value="40"></div>
+      <div><label for="w1">Oro (%)</label><input id="w1" type="number" inputmode="decimal" min="0" max="100" value="20"></div>
+      <div><label for="w2">Amazon (%)</label><input id="w2" type="number" inputmode="decimal" min="0" max="100" value="10"></div>
+      <div><label for="w3">NVIDIA (%)</label><input id="w3" type="number" inputmode="decimal" min="0" max="100" value="10"></div>
+      <div><label for="w4">IPC México (%)</label><input id="w4" type="number" inputmode="decimal" min="0" max="100" value="20"></div>
+    </div>
+    <div aria-live="polite" style="margin-top:12px">
+      <div class="big" id="mixres">—</div>
+      <p class="res" id="mixmsg"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Mi aprendizaje</h2>
+    <label for="ap">Lo que me llevo de este ejercicio</label>
+    <textarea id="ap" rows="3"></textarea>
+    <div class="dl noprint">
+      <button type="button" id="dlpdf">Descargar PDF</button>
+      <button type="button" id="dlimg">Descargar imagen</button>
+      <span id="dlmsg" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <p class="aviso">Contenido educativo con datos históricos aproximados; no es una recomendación de inversión. El rendimiento pasado no garantiza resultados futuros. Antes de usar estas cifras, verifícalas en su fuente. Da Vinci Labs · Gestiona tu riqueza.</p>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(function(){
+  var $ = function(id){ return document.getElementById(id); };
+  var mxn = new Intl.NumberFormat("es-MX",{style:"currency",currency:"MXN",maximumFractionDigits:0});
+  function num(x){ var v = parseFloat(x); return isFinite(v) && v > 0 ? v : 0; }
+  var mult = [3.95,3.17,6.6,240,1.33];
+  function mix(){
+    var amt = num($("amt").value), sum = 0, tot = 0;
+    for(var i=0;i<5;i++){ var w = num($("w"+i).value); sum += w; tot += w/100*mult[i]; }
+    var m = $("mixmsg");
+    if(Math.round(sum) !== 100){ $("mixres").textContent = "—"; m.innerHTML = '<span class="warn">Tu reparto suma '+Math.round(sum)+'%. Ajústalo para que sume 100%.</span>'; return; }
+    $("mixres").textContent = "≈ "+mxn.format(amt*tot);
+    m.textContent = "Es un resultado del pasado con cifras aproximadas. Fíjate cuánto pesa una sola opción: el resultado depende mucho de cuál se hubiera elegido, y eso nadie lo sabía hace diez años.";
+  }
+  ["amt","w0","w1","w2","w3","w4"].forEach(function(id){ $(id).addEventListener("input",mix); });
+  mix();
+
+  var msg = $("dlmsg");
+  function capture(done){
+    if(!window.html2canvas){ msg.textContent = "No se pudo cargar el descargador. Revisa tu conexión."; return; }
+    msg.textContent = "Preparando…";
+    html2canvas(document.querySelector("main"),{
+      scale:2,
+      backgroundColor:getComputedStyle(document.body).backgroundColor,
+      ignoreElements:function(n){ return n.classList && n.classList.contains("noprint"); }
+    }).then(function(cv){ msg.textContent = ""; done(cv); })
+      .catch(function(){ msg.textContent = "No se pudo generar la descarga."; });
+  }
+  function save(url,name){
+    var a = document.createElement("a"); a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  $("dlimg").addEventListener("click",function(){
+    capture(function(cv){ save(cv.toDataURL("image/png"),"finviz-tradingview.png"); });
+  });
+  $("dlpdf").addEventListener("click",function(){
+    capture(function(cv){
+      var J = window.jspdf && window.jspdf.jsPDF;
+      if(!J){ msg.textContent = "No se pudo cargar el generador de PDF."; return; }
+      var pdf = new J({unit:"pt",format:"a4"});
+      var pw = pdf.internal.pageSize.getWidth(), ph = pdf.internal.pageSize.getHeight();
+      var sliceH = Math.floor(cv.width*ph/pw), y = 0, first = true;
+      while(y < cv.height){
+        var h = Math.min(sliceH, cv.height-y);
+        var s = document.createElement("canvas"); s.width = cv.width; s.height = h;
+        s.getContext("2d").drawImage(cv,0,y,cv.width,h,0,0,cv.width,h);
+        if(!first) pdf.addPage();
+        pdf.addImage(s.toDataURL("image/jpeg",0.92),"JPEG",0,0,pw,h*pw/cv.width);
+        first = false; y += h;
+      }
+      pdf.save("finviz-tradingview.pdf");
+    });
+  });
+})();
+</script>
+</body>
+</html>
