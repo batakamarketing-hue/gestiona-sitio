@@ -51,7 +51,7 @@ td b{font-family:var(--serif)}
 @media print{html,body{background:#fff;color:#000}.noprint{display:none!important}main{padding:0;max-width:none}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,800..900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style id="pop">
 :root{color-scheme:light;--paper:#fffaf0;--ink:#1b1f3b;--muted:#4d5274;--line:#e3dccb;--field:#fff;--accent:#ff9f1c;--accent-soft:#fff1b8;--accent-ink:#1b1f3b;--good:#2f9e68;--serif:'Archivo','Arial Black',system-ui,sans-serif;--sans:'DM Sans',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 html,body{background:var(--paper)}
@@ -73,6 +73,26 @@ section{border-color:var(--ink)}
 @media(prefers-reduced-motion:reduce){button:active{transform:none}}
 </style>
 <style id="movil">@media screen and (max-width:759px){main{padding:12px 10px 56px}.hero{padding:18px 16px;border-radius:18px;box-shadow:4px 4px 0 var(--ink);flex-direction:column;align-items:flex-start;gap:10px}.hero>div{min-width:0;width:100%}.hero .hf-img{width:88px;height:auto}.hero .hf-img~svg{display:none}.hero h1{font-size:clamp(1.7rem,8vw,2.3rem);overflow-wrap:break-word}}</style>
+<style id="formal">
+:root{color-scheme:light;--paper:#f2ece0;--ink:#15201b;--muted:#4a5550;--line:#d8cfbd;--field:#fffdf8;--accent:#e0a92e;--accent-soft:#f6e7be;--accent-ink:#1a1405;--good:#0d5a44;--serif:'Archivo','Arial Narrow',system-ui,sans-serif;--sans:'DM Sans',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+html,body{background:var(--paper)}
+h1,h2,h3{font-family:var(--serif);font-weight:900;font-stretch:82%;letter-spacing:-.02em}
+h1{text-transform:uppercase;line-height:.95}
+.kicker{color:#0d5a44}
+.hero{position:relative;overflow:hidden;background:#0d4536;color:#f5efe2;border:0;border-radius:0;box-shadow:none;padding:24px 20px;margin-bottom:10px}
+.hero h1,.hero h2{color:#fff}
+.hero .lead,.hero p{color:#d7e6dd}
+.hero .kicker{color:#e0a92e}
+.hero svg{color:#e0a92e}
+.tip,.frase{border:0!important;border-left:4px solid #e0a92e!important;border-radius:0;box-shadow:none;background:#fffdf8}
+input[type=number],input[type=text],input[type=date],input[type=email],select,textarea{border:1px solid #bfb5a2;border-radius:6px;background:#fffdf8;min-height:44px}
+button{border:1px solid #15201b;border-radius:6px;font-weight:700;box-shadow:none;background:#fffdf8}
+button:hover{background:#e0a92e;color:#1a1405;border-color:#e0a92e}
+section{border-color:#d8cfbd}
+/* solo palabras */
+.hf,.hf-img,.hero>svg,svg.ant,svg[aria-label="Corona"],svg[aria-hidden="true"]:not([width="0"]):not(.ico){display:none!important}
+.hero{display:block!important;border-radius:0!important;box-shadow:none!important}
+</style>
 </head>
 <body>
 <main>

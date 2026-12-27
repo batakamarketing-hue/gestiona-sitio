@@ -231,6 +231,68 @@ ol.pasos{padding-left:1.2em;margin:8px 0 0}ol.pasos li{margin:4px 0}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}.btn:active,.q:active,.item:active{transform:none}}
 @media (prefers-color-scheme:dark){:root{--paper:#141a33;--card:#1e2752;--ink:#f6f1e4;--muted:#c4c6dc;--edge:#fde6b0;--sh:#04060f;--line:#33407a;--mk:#3b4aa8;--danger:#ff9b8f}.item.bloq{background:#1a2147}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,800..900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style id="formal">
+:root{color-scheme:light;--edge:#d8cfbd;--sh:transparent;--paper:#f2ece0;--card:#fffdf8;--ink:#15201b;--muted:#4a5550;--line:#d8cfbd;--blue:#3f6283;--blue-soft:#dde7ee;--mint:#cfeadb;--mint-soft:#e6f3ec;--money:#0d4536;--on-money:#f5efe2;--gold:#e0a92e;--gold-soft:#f6e7be;--gold-ink:#1a1405;--danger:#a3321f;--shadow:#15201b;--mt:#0d5a44;--sans:'DM Sans',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--disp:'Archivo','Arial Narrow',system-ui,sans-serif}
+html,body{background:var(--paper)}
+a{color:var(--mt)}
+.mk{background:none;padding:0}
+header.top{background:var(--paper);border-bottom:1px solid var(--line)}
+.brand{font-family:var(--disp);font-weight:900;font-stretch:85%;letter-spacing:-.02em;color:var(--ink);text-decoration:none}
+.brand small{color:var(--muted);font-family:var(--sans);font-weight:500;letter-spacing:0}
+.chip{background:var(--gold);color:var(--gold-ink);border:0}
+nav.bar{background:var(--card);border-color:var(--line)}
+nav.bar button{color:var(--muted)}
+nav.bar button[aria-current="page"]{color:var(--ink);background:transparent;box-shadow:inset 0 3px 0 var(--money)}
+@media (min-width:760px){nav.bar button[aria-current="page"]{box-shadow:inset 0 -3px 0 var(--money)}}
+.btn{background:var(--gold);color:var(--gold-ink);border:0;border-radius:6px;box-shadow:none;text-transform:uppercase;letter-spacing:.03em;font-size:.88rem}
+.btn.sec{background:var(--ink);color:var(--paper)}
+#vista h1,.hero h1,h2.sec,.quienes h2,.pcard h1{font-family:var(--disp)!important;font-weight:900!important;font-stretch:80%;text-transform:uppercase;letter-spacing:-.03em!important;line-height:.92!important}
+#vista>h1{font-size:clamp(2.2rem,9vw,3.4rem)!important}
+h2.sec{font-size:clamp(1.7rem,6.5vw,2.4rem)!important;margin-top:34px!important}
+.paso h3,.panel h3,.q h3{font-family:var(--sans)!important;font-weight:700!important}
+.hero{position:relative;overflow:hidden;background:var(--money);color:var(--on-money);border:0;border-radius:0;box-shadow:none;padding:26px 44% 26px 20px;margin:14px -18px 8px;min-height:230px}
+.hero h1{color:#fff!important;font-size:clamp(2rem,8vw,3.2rem)!important}
+.hero .lead{color:#d7e6dd}
+.hero .hola{color:var(--gold)!important;font-weight:700}
+.hero::after{content:"";position:absolute;right:2%;bottom:0;width:40%;max-width:250px;aspect-ratio:823/900;background:url(../img/moneda-traje.webp) bottom/contain no-repeat}
+.q{border:0;border-radius:0;box-shadow:none;background:var(--card);border-top:3px solid var(--ink)}
+.q .v{font-family:var(--disp);font-weight:900;font-stretch:85%}
+.q1{background:var(--mint)}.q2{background:var(--card)}.q3{background:var(--card)}.q4{background:var(--gold-soft)}
+.q .n{background:var(--ink);color:var(--paper)}
+.nota{background:var(--card);border:0;border-left:4px solid var(--gold);color:var(--ink);border-radius:0}
+.paso{background:var(--card);border:0;border-top:3px solid var(--ink);border-radius:0;box-shadow:none}
+.quienes{position:relative;background:linear-gradient(#0b120fcc,#0b120fee),url(../img/reflexion.webp) center/cover;border:0;border-radius:0;box-shadow:none;margin-left:-18px;margin-right:-18px}
+.quienes .eyebrow{color:var(--gold)}
+.quienes h2 em{background:none;color:var(--gold);font-style:normal}
+.quienes li::before{background:var(--gold)}
+.anf .foto{border-color:var(--gold);background:var(--money);color:var(--gold)}
+.grupo::before{content:"";display:block;height:120px;background:center/cover var(--line);margin:22px 0 12px}
+.grupo:nth-of-type(1)::before{background-image:url(../img/agenda.webp)}
+.grupo:nth-of-type(2)::before{background-image:url(../img/festejo.webp);background-position:50% 30%}
+.grupo:nth-of-type(3)::before{background-image:url(../img/monedas.webp)}
+.grupo:nth-of-type(4)::before{background-image:url(../img/graficas.webp)}
+.grupo h2{font-family:var(--disp);font-weight:900;font-stretch:80%;text-transform:uppercase;letter-spacing:-.02em;font-size:1.5rem;color:var(--ink)}
+.item{border:0;border-radius:0;box-shadow:none;background:var(--card);border-bottom:1px solid var(--line)}
+.item .ic{border-radius:50%;border:0;background:var(--mint);color:var(--money)}
+.item .go{color:var(--mt)}
+.grupo:nth-of-type(1) .ic,.grupo:nth-of-type(4) .ic{background:var(--gold-soft);color:var(--gold-ink)}
+.panel,.vacio{border-radius:0}
+.panel{background:var(--card);border-color:var(--line)}
+.pie{border-top:2px solid var(--ink)}
+@media (max-width:560px){.hero{padding-right:38%}.hero::after{width:42%}}
+.marco{border:0!important;border-radius:0!important;box-shadow:none!important;background:var(--paper)!important}
+.barra button{border:1px solid var(--ink);border-radius:6px;box-shadow:none;white-space:nowrap;flex:none}
+.semi{position:fixed;right:12px;bottom:calc(var(--bot) + 12px + env(safe-area-inset-bottom));z-index:25;display:inline-flex;align-items:center;min-height:36px;padding:7px 14px;border-radius:20px;background:var(--money);color:var(--on-money)!important;font-size:.8rem;font-weight:700;text-decoration:none;box-shadow:0 4px 14px #0003}
+.semi::after{content:"›";margin-left:6px;font-size:1.1rem;line-height:1}
+@media (min-width:760px){.semi{bottom:18px}}
+#puerta .pcard{border:1px solid var(--line);border-radius:10px;box-shadow:none}
+.hero{padding-right:20px!important;min-height:0!important}.hero::after{display:none!important}
+.hero>.txt{max-width:none!important;padding-right:0!important;min-height:0}
+.moneda{background:var(--card)!important;border:0!important;border-top:3px solid var(--ink)!important;border-radius:0!important;box-shadow:none!important;color:var(--ink)}
+.moneda .fr{font-family:var(--disp);font-weight:900;font-stretch:82%;text-transform:uppercase;letter-spacing:-.02em;color:var(--ink)}
+.moneda .sb{color:var(--muted)}
+</style>
 </head>
 <body>
 
@@ -270,6 +332,7 @@ ol.pasos{padding-left:1.2em;margin:8px 0 0}ol.pasos li{margin:4px 0}
     <span class="chip" id="chipVence"></span><a class="chip btnE" id="btnEntrar" href="../como-funciona.html#plan" hidden>Ver planes</a>
   </div></header>
   <nav class="bar" aria-label="Secciones"><ul id="nav"></ul></nav>
+  <a class="semi" href="../index.html#seminario">Conoce el seminario</a>
   <main id="main" tabindex="-1"><div class="wrap" id="vista"></div></main>
 </div>
 
