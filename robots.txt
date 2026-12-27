@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /panel/
+Disallow: /gafete-carta.html
+
+Sitemap: https://gestionaturiqueza.com/sitemap.xml
