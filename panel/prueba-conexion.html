@@ -1,0 +1,8 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1"><title>prueba</title></head><body style="font:16px monospace;padding:12px">
+<pre id="o">probando…</pre>
+<script>
+var U="https://script.google.com/macros/s/AKfycbxd8NY8Lt_hGfQva0JIZm9xBjvrblcDFKn8115eWg_2zYVHNyOydFNr5O-L6qscb4Y8/exec",o=document.getElementById("o"),log=function(t){o.textContent+="\n"+t;};
+fetch(U+"?codigo=PRUEBA",{cache:"no-store"}).then(function(r){return r.text().then(function(t){log("GET "+r.status+" "+t.slice(0,200));});}).catch(function(e){log("GET error "+e);})
+.then(function(){return fetch(U,{method:"POST",body:JSON.stringify({accion:"cuenta",consentimiento:false})});})
+.then(function(r){return r.text().then(function(t){log("POST "+r.status+" "+r.headers.get("content-type")+"\n"+t.replace(/<[^>]+>/g," ").replace(/\s+/g," ").slice(0,600));});}).catch(function(e){log("POST error "+e);});
+</script></body></html>
