@@ -323,7 +323,8 @@ h2.sec{font-size:clamp(1.7rem,6.5vw,2.4rem)!important;margin-top:34px!important}
       <input id="rnom" name="nombre" type="text" autocomplete="name" maxlength="60" placeholder="Como te dicen">
       <label for="rcor">Tu correo</label>
       <input id="rcor" name="correo" type="email" autocomplete="email" maxlength="80" placeholder="tucorreo@ejemplo.com">
-      <label class="chk" for="rok"><input id="rok" type="checkbox"><span>Acepto que guarden mi nombre y correo solo para enviarme mi código de acceso y avisos del panel. No guardan nada más.</span></label>
+      <label class="chk" for="rok"><input id="rok" type="checkbox"><span>Acepto que guarden mi nombre y correo para darme acceso, según el <a href="../aviso-de-privacidad.html" target="_blank" rel="noopener">aviso de privacidad</a>.</span></label>
+      <label class="chk" for="ravisos"><input id="ravisos" type="checkbox"><span>Quiero recibir avisos del seminario y novedades por correo (opcional; te das de baja cuando quieras).</span></label>
       <p id="rmsg" role="status" aria-live="polite"></p>
       <button class="btn block" type="submit" id="rbtn">Crear mi cuenta gratis</button>
       <p class="ayuda">¿Ya tenías cuenta y no encuentras tu código? Escribe tu correo aquí y te lo reenviamos.</p>
@@ -355,7 +356,7 @@ h2.sec{font-size:clamp(1.7rem,6.5vw,2.4rem)!important;margin-top:34px!important}
 
 /* ====== Lo que se puede editar sin tocar el resto ====== */
 var CONFIG = {
-  validador: "https://script.google.com/macros/s/AKfycbxd8NY8Lt_hGfQva0JIZm9xBjvrblcDFKn8115eWg_2zYVHNyOydFNr5O-L6qscb4Y8/exec",
+  validador: "/api/gtr",
   whatsapp: "528711606083",
   portal: "https://billing.stripe.com/p/login/7sYfZj7PgeLUa4d72La3u00",
   hoja: "https://docs.google.com/spreadsheets/d/1M_xK2rXrAtdjSQN-1460_rPlJ5RAOCvwUF4Me-yT_ek/edit",
@@ -516,7 +517,7 @@ $("#rform").addEventListener("submit", function(e){
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cor)){ rmsg(CUENTA_MOT.correo); return; }
   if(!$("#rok").checked){ rmsg(CUENTA_MOT.consentimiento); return; }
   var b = $("#rbtn"); b.disabled = true; rmsg("Creando tu cuenta…", true);
-  fetch(CONFIG.validador,{method:"POST",body:JSON.stringify({accion:"cuenta",nombre:nom,correo:cor,consentimiento:true})})
+  fetch(CONFIG.validador,{method:"POST",body:JSON.stringify({accion:"cuenta",nombre:nom,correo:cor,consentimiento:true,avisos:$("#ravisos").checked})})
     .then(function(r){ if(!r.ok) throw new Error("http"); return r.json(); })
     .then(function(r){
       b.disabled = false;
