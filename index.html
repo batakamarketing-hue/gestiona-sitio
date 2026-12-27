@@ -404,7 +404,9 @@ footer p{margin:6px 0;max-width:70ch}
  const tk=document.getElementById("tick");
  const pinta=av=>{tk.textContent="";const once=av.map(t=>{const x=document.createElement("span"); x.textContent=String(t); return x;}); for(const x of [...once,...once.map(n=>n.cloneNode(true))]) tk.appendChild(x);};
  pinta(DEF);
- fetch("avisos.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(g=>{const l=g&&Array.isArray(g.avisos)?g.avisos.filter(x=>typeof x==="string"&&x.trim()):[]; if(l.length) pinta(l);}).catch(()=>{});
+ const limpia=l=>l.map(x=>typeof x==="string"?x.trim():"").filter(Boolean).slice(0,12);
+ const deArchivo=()=>fetch("avisos.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(g=>{const l=limpia(g&&Array.isArray(g.avisos)?g.avisos:[]); if(l.length) pinta(l);}).catch(()=>{});
+ fetch("https://davincilabs.com.mx/4pec4pr7xisfnzfo/contenido.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(c=>{const t=c&&c.portada&&typeof c.portada.aviso==="string"?c.portada.aviso:""; const l=limpia(t.split("|")); if(l.length) pinta(l); else deArchivo();}).catch(deArchivo);
  const G=[["Tu plan",[["Mi plan de 90 días","Hábitos, misiones e insignias"]]],["Mentalidad",[["Los 7 pilares de la riqueza","Tu radar de riquezas"],["Mis palabras y afirmaciones","Cambia lo que te dices"],["Mis metas financieras","Metas claras, con rumbo"]]],["Tu dinero",[["Flujo, activos y pasivos","Qué entra, qué sale, qué queda"],["Gastos hormiga","Lo pequeño que pesa mucho"],["Mis fondos y retención","Colchón y reglas de ahorro"],["Mi escalera de estilo de vida","Tu siguiente peldaño"]]],["Invertir con calma",[["Interés simple y compuesto","Ve crecer el dinero con el tiempo"],["Calculadora de proyección","Cuánto podrías juntar"],["El lenguaje de la bolsa","Palabras clave, sin tecnicismos"],["Finviz y TradingView","Mira gráficas, practica sin riesgo"]]]];
  document.getElementById("libs").innerHTML=G.map(([t,l])=>`<div><h3>${t}</h3><ul>${l.map(([n,d])=>`<li><b>${n}</b><span>${d}</span></li>`).join("")}</ul></div>`).join("");
 
