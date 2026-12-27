@@ -10,18 +10,21 @@
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,800..900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Serif+Display:ital@1&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
---bg:light-dark(#f2ece0,#121915);
---bg2:light-dark(#e9e1d1,#19221d);
---ink:light-dark(#15201b,#eee8dc);
---soft:light-dark(#4a5550,#b9c2bc);
---line:light-dark(#d8cfbd,#2c3832);
---card:light-dark(#fffdf8,#1d2722);
+--bg:#f2ece0;
+--bg2:#e9e1d1;
+--ink:#15201b;
+--soft:#4a5550;
+--line:#d8cfbd;
+--card:#fffdf8;
 --green:#0d4536;--green2:#0a3529;
 --gold:#e0a92e;--gold-ink:#1a1405;
---mint:light-dark(#cfeadb,#24463a);
---steel:light-dark(#3f6283,#8fb0cf);
---link:light-dark(#0d5a44,#e0b54d)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+--mint:#cfeadb;
+--steel:#3f6283;
+--link:#0d5a44}
+:root[data-theme=light]{color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121915;--bg2:#19221d;--ink:#eee8dc;--soft:#b9c2bc;--line:#2c3832;--card:#1d2722;--mint:#24463a;--steel:#8fb0cf;--link:#e0b54d}.tile.gold{background:#4a3c14}}
+:root[data-theme=dark]{--bg:#121915;--bg2:#19221d;--ink:#eee8dc;--soft:#b9c2bc;--line:#2c3832;--card:#1d2722;--mint:#24463a;--steel:#8fb0cf;--link:#e0b54d}
+:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:72px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
@@ -135,7 +138,7 @@ section.block{padding:64px 0}
 .three div{border-top:2px solid var(--ink);padding-top:12px}
 .three h3{margin:0 0 6px;font-size:19px}
 .three p{margin:0;color:var(--soft);font-size:16px}
-.tile.gold{background:light-dark(#f6e7be,#4a3c14)}
+.tile.gold{background:#f6e7be}
 .tile.gold{padding-top:clamp(64px,14vw,90px)}
 .tile.gold img{max-width:230px}
 .strip .cara{background:#e0a92e;display:flex;align-items:flex-end;justify-content:center;padding:10px 8px 0}
