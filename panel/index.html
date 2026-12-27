@@ -292,6 +292,18 @@ h2.sec{font-size:clamp(1.7rem,6.5vw,2.4rem)!important;margin-top:34px!important}
 .moneda{background:var(--card)!important;border:0!important;border-top:3px solid var(--ink)!important;border-radius:0!important;box-shadow:none!important;color:var(--ink)}
 .moneda .fr{font-family:var(--disp);font-weight:900;font-stretch:82%;text-transform:uppercase;letter-spacing:-.02em;color:var(--ink)}
 .moneda .sb{color:var(--muted)}
+.sabes{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 18px;padding:4px 18px 10px;margin:8px -18px 0;-webkit-overflow-scrolling:touch}
+.sabes a{flex:0 0 72%;max-width:260px;scroll-snap-align:start;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--card);border-top:3px solid var(--ink)}
+.sabes img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--line)}
+.sabes b{display:block;padding:10px 12px 4px;font:900 1.12rem/1.1 var(--disp);font-stretch:85%;letter-spacing:-.01em}
+.sabes span{display:block;padding:0 12px 12px;margin-top:auto;font-size:.8rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--mt)}
+.sabes span::after{content:" ›"}
+@media (min-width:760px){.sabes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible;margin:8px 0 0;padding:4px 0 0}.sabes a{max-width:none}}
+.alblog{display:block;margin-top:12px;font-weight:700;color:var(--mt);text-underline-offset:3px}
+.blogrec{display:flex;gap:14px;align-items:center;margin:14px 0 6px;padding:14px;background:var(--card);border-top:3px solid var(--ink);text-decoration:none;color:var(--ink)}
+.blogrec img{width:96px;aspect-ratio:16/10;object-fit:cover;flex:none}
+.blogrec b{display:block}
+.blogrec small{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -623,6 +635,20 @@ function tarjetaPlan(host, titulo, texto, asunto){
 }
 
 /* ====== vistas ====== */
+var BLOG = [{"s": "interes-compuesto", "p": "¿Sabes qué es el interés compuesto?"}, {"s": "gastos-hormiga", "p": "¿Cuánto se te va en gastos hormiga?"}, {"s": "fondo-de-emergencia", "p": "¿Tienes un fondo de emergencia?"}, {"s": "aguinaldo", "p": "¿En qué se te va el aguinaldo?"}, {"s": "cuesta-de-enero", "p": "¿Listo para la cuesta de enero?"}, {"s": "activos-y-pasivos", "p": "¿Sabes distinguir un activo de un pasivo?"}];
+function tarjetasBlog(host){
+  host.appendChild(el("h2","sec","¿Sabías qué…?"));
+  host.appendChild(el("p","sub","Lecturas cortas para entender tu dinero. Desliza y toca la que te dé curiosidad."));
+  var g = el("div","sabes");
+  BLOG.forEach(function(b){
+    var a = el("a"); a.href = "../blog/"+b.s+".html";
+    var im = el("img"); im.src = "../blog/img/"+b.s+"-640.webp"; im.alt = ""; im.width = 640; im.height = 400; im.loading = "lazy"; a.appendChild(im);
+    a.appendChild(el("b","",b.p)); a.appendChild(el("span","","Leer artículo"));
+    g.appendChild(a);
+  });
+  host.appendChild(g);
+  var t = el("a","alblog","Ver todos los artículos del blog ›"); t.href = "../blog/"; host.appendChild(t);
+}
 function resumen(){ try{ return window.GTR ? GTR.resumen() : null; }catch(e){ return null; } }
 function plan90(){
   try{
@@ -695,6 +721,8 @@ function vInicio(host){
   }
   paso.appendChild(btn); host.appendChild(paso);
 
+  tarjetasBlog(host);
+
   if(esBasico()){
     var pr = el("section","promo");
     pr.appendChild(el("h2","","Sigue con el plan completo"));
@@ -750,6 +778,10 @@ function vCuadernillos(host){
 function vRecursos(host){
   titulo(host, 'Tus <span class="mk">recursos</span>');
   host.appendChild(el("p","sub","Grabaciones, guías y enlaces del seminario y los talleres."));
+  var br = el("a","blogrec"); br.href = "../blog/";
+  var bi = el("img"); bi.src = "../blog/img/portada-blog-640.webp"; bi.alt = ""; bi.width = 96; bi.height = 60; br.appendChild(bi);
+  var bt = el("div"); bt.appendChild(el("b","","Blog de Gestiona tu riqueza")); bt.appendChild(el("small","","Artículos para todos: interés compuesto, gastos hormiga, aguinaldo y más.")); br.appendChild(bt);
+  host.appendChild(br);
   if(esBasico()){ tarjetaPlan(host, "Los recursos son del plan", "Aquí van las grabaciones, guías y enlaces de los talleres para quienes tienen el plan.", "los recursos"); pie(host); return; }
   var lista = CONFIG.recursos.filter(function(r){ return (r.nivel||1) <= nivel(); });
   if(!lista.length){
