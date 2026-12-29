@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seminario Gestiona tu riqueza · Finanzas personales en una tarde</title>
+<meta name="description" content="Un seminario práctico de finanzas personales: sales con tu dinero ordenado, un plan de 90 días y las herramientas para seguir. Apúntate y te avisamos cuando abran los lugares.">
+<link rel="canonical" href="https://gestionaturiqueza.com/seminario.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="Gestiona tu riqueza">
+<meta property="og:title" content="Seminario Gestiona tu riqueza">
+<meta property="og:description" content="Aprende a ver, ordenar y hacer crecer tu dinero. Te avisamos cuando abran los lugares.">
+<meta property="og:url" content="https://gestionaturiqueza.com/seminario.html">
+<meta property="og:image" content="https://gestionaturiqueza.com/img/agenda.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,800..900&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Serif+Display:ital@1&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:#f2ece0;
+--bg2:#e9e1d1;
+--ink:#15201b;
+--soft:#4a5550;
+--line:#d8cfbd;
+--card:#fffdf8;
+--green:#0d4536;--green2:#0a3529;
+--gold:#e0a92e;--gold-ink:#1a1405;
+--mint:#cfeadb;
+--steel:#3f6283;
+--link:#0d5a44}
+:root[data-theme=light]{color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121915;--bg2:#19221d;--ink:#eee8dc;--soft:#b9c2bc;--line:#2c3832;--card:#1d2722;--mint:#24463a;--steel:#8fb0cf;--link:#e0b54d}.tile.gold{background:#4a3c14}}
+:root[data-theme=dark]{--bg:#121915;--bg2:#19221d;--ink:#eee8dc;--soft:#b9c2bc;--line:#2c3832;--card:#1d2722;--mint:#24463a;--steel:#8fb0cf;--link:#e0b54d}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+img{display:block;width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
+.big{font-family:Archivo,"Arial Narrow",sans-serif;font-weight:900;font-stretch:80%;text-transform:uppercase;letter-spacing:-.03em;line-height:.9;margin:0}
+h1.big{font-size:clamp(42px,9.2vw,104px)}
+h2.big{font-size:clamp(38px,7.4vw,84px)}
+.lead{font-size:clamp(18px,2.2vw,22px);line-height:1.45;max-width:34ch;margin:22px 0 0}
+.lead b{font-weight:700}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:6px;background:var(--gold);color:var(--gold-ink);font-weight:700;text-decoration:none;letter-spacing:.02em;text-transform:uppercase;font-size:15px}
+.btn:focus-visible,.more:focus-visible,nav a:focus-visible,summary:focus-visible{outline:3px solid var(--steel);outline-offset:3px}
+.more{display:inline-flex;align-items:center;gap:12px;margin-top:28px;color:var(--link);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:15px;text-decoration:none;min-height:44px}
+.more span{border-bottom:3px solid currentColor;padding-bottom:3px}
+.more::after{content:"›";font-size:28px;line-height:1}
+/* ticker */
+.tick{background:#15201b;color:#efe8da;overflow:hidden;white-space:nowrap;font-size:15px}
+.tick div{display:inline-flex;gap:44px;padding:13px 0;animation:roll 34s linear infinite}
+.tick span:nth-child(odd){color:var(--gold);font-weight:700}
+.tick span::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#8ccfae;margin-right:14px;vertical-align:2px}
+@keyframes roll{to{transform:translateX(-50%)}}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Archivo,sans-serif;font-weight:900;font-stretch:85%;font-size:22px;letter-spacing:-.02em}
+.logo svg{width:30px;height:30px;flex:none}
+.links{display:flex;gap:24px;align-items:center;font-size:15px}
+.links a{text-decoration:none;font-weight:500}
+.links .btn{min-height:42px;padding:9px 16px;font-size:13px}
+details.menu{display:none;position:relative}
+details.menu summary{list-style:none;cursor:pointer;width:44px;height:44px;display:grid;place-items:center}
+details.menu summary::-webkit-details-marker{display:none}
+details.menu summary span,details.menu summary span::before,details.menu summary span::after{display:block;width:24px;height:3px;background:var(--ink);border-radius:2px;position:relative}
+details.menu summary span::before,details.menu summary span::after{content:"";position:absolute}
+details.menu summary span::before{top:-8px}details.menu summary span::after{top:8px}
+details.menu .drop{position:absolute;right:0;top:52px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;display:grid;width:min(78vw,280px);box-shadow:0 14px 40px #0003}
+details.menu .drop a{padding:12px 10px;text-decoration:none;font-weight:500;border-radius:6px}
+details.menu .drop .btn{margin-top:6px;justify-content:center}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding:44px 20px 70px;align-items:start}
+.hero .pics{display:grid;gap:12px}
+.hero .pics figure:nth-child(2){margin-left:-18%}
+.note{margin:16px 0 0;font-size:15px;color:var(--soft)}
+figure{margin:0;position:relative;overflow:hidden;background:var(--bg2)}
+figcaption.cr{position:absolute;right:10px;bottom:8px;font-size:11px;color:#fff;text-shadow:0 1px 3px #000a}
+/* mosaic */
+section.block{padding:64px 0}
+.mos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.mos .r{margin-top:clamp(40px,12vw,190px)}
+.ratio-wide{aspect-ratio:16/10}.ratio-wide img,.ratio-tall img,.ratio-sq img{height:100%;object-fit:cover}
+.ratio-tall{aspect-ratio:4/5}.ratio-sq{aspect-ratio:1}
+.cmt{background:var(--card);padding:14px 16px;display:flex;gap:12px;align-items:flex-start;width:92%;font-size:15px;line-height:1.4;box-shadow:0 1px 0 var(--line)}
+.cmt .av{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--mint);font-weight:700;font-size:14px;color:var(--ink)}
+.cmt small{display:block;color:var(--soft);font-size:13px}
+.formula{font-family:"DM Serif Display",serif;font-style:italic;font-size:22px;white-space:nowrap}
+.formula sup{font-size:.6em}
+.txt{max-width:36ch;font-size:clamp(19px,2.3vw,24px);line-height:1.42;margin:28px 0 0}
+.txt b{font-weight:700}
+.cmt-m{display:none}
+/* band */
+.band{background:var(--green);color:#efe8da;padding:64px 0 56px;text-align:center}
+.band .kick{letter-spacing:.18em;text-transform:uppercase;font-size:clamp(14px,1.8vw,20px);margin:0 0 16px}
+.band h2{font-family:Archivo,sans-serif;font-weight:900;font-stretch:85%;letter-spacing:-.03em;font-size:clamp(36px,6.5vw,72px);line-height:1;margin:0;color:#f5efe2}
+.band h2 s{color:#9fc4b4;font-size:.55em;text-decoration-thickness:3px;vertical-align:.35em;margin-right:.25em}
+.band .btn{margin-top:26px}
+.strip{display:grid;grid-template-columns:1fr 1.15fr 1.3fr;margin:40px 0 0;height:clamp(150px,24vw,300px)}
+.strip figure{background:var(--green2)}.strip img{height:100%;object-fit:cover}
+.band p.sm{max-width:56ch;margin:28px auto 0;font-size:clamp(17px,2vw,21px);line-height:1.5}
+.band p.sm a{color:var(--gold);text-underline-offset:4px}
+/* time */
+.time{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:end;margin-top:34px}
+.clock{aspect-ratio:4/5}.clock img{height:100%;object-fit:cover;filter:saturate(.9)}
+.clock .over{position:absolute;left:0;right:0;bottom:0;padding:70px 18px 18px;background:linear-gradient(transparent,#0b120fe6);color:#f5efe2}
+.clock .over b{display:block;font-family:Archivo,sans-serif;font-weight:900;font-stretch:85%;font-size:clamp(34px,6vw,60px);line-height:1;letter-spacing:-.02em}
+.clock .over span{font-size:15px}
+.bars{display:grid;gap:14px}
+.bar{display:grid;gap:5px;font-size:15px}
+.bar .t{display:flex;justify-content:space-between;gap:10px}
+.bar .t b{font-variant-numeric:tabular-nums}
+.bar .k{height:14px;background:var(--bg2);border-radius:7px;overflow:hidden}
+.bar .k i{display:block;height:100%;background:var(--green);border-radius:7px}
+.bar.last .k i{background:var(--gold)}
+.split{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:20px;font-size:15px}
+.split span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px;background:var(--green)}
+.split span.g::before{background:var(--gold)}
+.disc{font-size:13px;color:var(--soft);margin-top:14px;max-width:60ch}
+/* panel */
+.panelwrap{position:relative;margin-top:34px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:center}
+.ff{aspect-ratio:5/4}.ff img{height:100%;object-fit:cover}
+.mock{position:absolute;left:46%;top:50%;transform:translateY(-50%);width:min(380px,52%);background:var(--card);border-radius:14px;padding:18px;box-shadow:0 20px 50px #0004;font-size:14px}
+.mock h3{margin:0 0 12px;font-size:16px}
+.mock .g4{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mock .g4 div{background:var(--bg);border-radius:8px;padding:9px 10px}
+.mock .g4 small{display:block;color:var(--soft);font-size:12px}
+.mock .g4 b{font-size:18px;font-variant-numeric:tabular-nums}
+.mock .g4 div:last-child{background:var(--mint)}
+.mock .plan{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:13px}
+.mock .plan .k{flex:1;height:8px;border-radius:4px;background:var(--bg2);overflow:hidden}
+.mock .plan .k i{display:block;width:10%;height:100%;background:var(--gold)}
+.mock .sample{margin-top:10px;font-size:12px;color:var(--soft)}
+.feats{display:grid;gap:22px;align-self:end}
+.feats div{border-top:2px solid var(--ink);padding-top:12px}
+.feats h3{margin:0 0 4px;font-size:19px}
+.feats p{margin:0;color:var(--soft);font-size:16px}
+/* nosotros */
+.tile{background:var(--mint);aspect-ratio:4/5;display:flex;align-items:flex-end;justify-content:center;padding:18px 8% 0}
+.tile img{width:100%;max-width:340px}
+.tile .tag{position:absolute;left:14px;top:14px;font-family:"DM Serif Display",serif;font-style:italic;font-size:clamp(17px,2.4vw,24px);line-height:1.15;max-width:12ch;color:var(--ink)}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:36px}
+.three div{border-top:2px solid var(--ink);padding-top:12px}
+.three h3{margin:0 0 6px;font-size:19px}
+.three p{margin:0;color:var(--soft);font-size:16px}
+.tile.gold{background:#f6e7be}
+.tile.gold{padding-top:clamp(64px,14vw,90px)}
+.tile.gold img{max-width:230px}
+.strip .cara{background:#e0a92e;display:flex;align-items:flex-end;justify-content:center;padding:10px 8px 0}
+.strip .cara img{height:auto;width:100%;max-width:260px;object-fit:contain}
+.libs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 24px;margin-top:34px}
+.libs div{border-top:2px solid var(--ink);padding-top:12px}
+.libs h3{margin:0 0 8px;font-size:15px;text-transform:uppercase;letter-spacing:.06em;color:var(--link)}
+.libs ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:16px}
+.libs li b{display:block;font-weight:700}
+.libs li span{color:var(--soft);font-size:14px}
+.solo{margin:34px auto 0;max-width:340px}
+.solo img{width:100%;height:auto}
+.heroimg{grid-column:1/-1;aspect-ratio:16/8;margin-top:6px}
+.heroimg img{height:100%;object-fit:cover;object-position:50% 45%}
+.heroimg .over-t{position:absolute;left:0;right:0;bottom:0;padding:60px 22px 22px;background:linear-gradient(transparent,#0b120fd9);color:#fff;font-family:Archivo,sans-serif;font-weight:900;font-stretch:80%;text-transform:uppercase;letter-spacing:-.02em;line-height:.95;font-size:clamp(30px,6vw,64px)}
+@media(max-width:600px){.heroimg{aspect-ratio:4/3}}
+/* planes */
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:34px}
+.plan-c{background:var(--card);border:1px solid var(--line);padding:26px 24px;display:flex;flex-direction:column}
+.plan-c.hot{background:var(--green);color:#efe8da;border-color:var(--green)}
+.plan-c .lab{display:inline-block;align-self:flex-start;font-size:13px;font-weight:700;padding:5px 10px;border-radius:20px;background:var(--gold);color:var(--gold-ink)}
+.plan-c h3{margin:14px 0 4px;font-size:22px}
+.price{display:flex;align-items:baseline;gap:10px;margin:8px 0 2px;flex-wrap:wrap}
+.price b{font-family:Archivo,sans-serif;font-weight:900;font-stretch:85%;font-size:clamp(46px,7vw,64px);line-height:1;letter-spacing:-.02em}
+.price s{font-size:20px;opacity:.65}
+.price span{font-size:16px}
+.plan-c .sub{font-size:15px;opacity:.85;margin:4px 0 14px}
+.plan-c ul{margin:0 0 22px;padding:0;list-style:none;display:grid;gap:9px;font-size:16px}
+.plan-c li{padding-left:26px;position:relative}
+.plan-c li::before{content:"";position:absolute;left:0;top:.45em;width:14px;height:8px;border-left:3px solid currentColor;border-bottom:3px solid currentColor;transform:rotate(-45deg)}
+.plan-c .btn{margin-top:auto;justify-content:center}
+.plan-c:not(.hot) .btn{background:var(--ink);color:var(--bg)}
+.fine{font-size:14px;color:var(--soft);margin-top:16px}
+/* who */
+.who{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:28px 0}
+.mono{width:84px;height:84px;border-radius:50%;background:var(--green);color:var(--gold);display:grid;place-items:center;font-family:"DM Serif Display",serif;font-style:italic;font-size:34px}
+.who h3{margin:0;font-size:22px}
+.who p{margin:6px 0 0;color:var(--soft);max-width:62ch;font-size:16px}
+/* final */
+.final{position:relative;color:#f5efe2;text-align:center;padding:90px 0 100px;overflow:hidden;background:#111}
+.final>img{position:absolute;inset:0;height:100%;object-fit:cover;object-position:50% 30%;opacity:.38}
+.final .wrap{position:relative}
+.final h2{color:#fff;text-shadow:0 2px 24px #0008}
+.final p{font-size:19px;max-width:30ch;margin:18px auto 26px}
+footer{background:#0e1512;color:#b9c2bc;font-size:14px;padding:34px 0 40px}
+footer b{color:#efe8da}
+footer p{margin:6px 0;max-width:70ch}
+/* responsive */
+@media(max-width:860px){
+ .links{display:none}details.menu{display:block}
+ .hero{grid-template-columns:minmax(0,1fr);gap:26px;padding-bottom:50px}
+ .hero .pics{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+ .hero .pics figure:nth-child(2){margin:44px 0 0}
+ .panelwrap{grid-template-columns:minmax(0,1fr)}
+ .mock{position:relative;left:auto;top:auto;transform:none;width:auto;margin:-70px 14px 0}
+ .three,.plans{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:600px){
+ .wrap{padding:0 16px}
+ .hero.wrap{padding-top:34px}
+ section.block{padding:48px 0}
+ .mos{gap:12px}
+ .time{grid-template-columns:minmax(0,1fr)}
+ .mos .cmt{display:none}
+ .cmt-m{display:grid;gap:10px;margin-top:14px}
+ .cmt-m .cmt{width:100%}
+ .formula{font-size:18px}
+ .strip{grid-template-columns:1fr 1fr;height:auto}
+ .strip figure{aspect-ratio:1}
+ .strip figure:last-child{display:none}
+ .libs{grid-template-columns:minmax(0,1fr)}
+ .who{grid-template-columns:minmax(0,1fr)}
+}
+@media(prefers-reduced-motion:reduce){.tick div{animation:none}html{scroll-behavior:auto}}
+
+/* ---- pagina del seminario ---- */
+.kick2{font-weight:800;font-size:.8rem;line-height:1;letter-spacing:.16em;text-transform:uppercase;color:var(--green);margin:0 0 14px}
+.btn.sec{background:transparent;color:var(--ink);border:2.5px solid var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 0}
+.llevas{display:grid;gap:16px;margin-top:26px}
+@media(min-width:760px){.llevas{grid-template-columns:repeat(2,1fr)}}
+.llevas div{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:20px}
+.llevas b{display:block;font-weight:800;font-size:1.15rem;line-height:1.2;margin:0 0 6px}
+.llevas span{color:var(--soft)}
+.llevas i{font-style:normal;display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--gold);color:#1a1405;font-weight:800;margin-bottom:10px}
+.pasos{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:0;counter-reset:p}
+.pasos li{counter-increment:p;display:grid;grid-template-columns:52px 1fr;gap:14px;padding:18px 0;border-top:1.5px solid var(--line)}
+.pasos li::before{content:counter(p);font-family:Archivo,"Arial Narrow",sans-serif;font-weight:900;font-size:2.6rem;line-height:1;font-stretch:70%;color:var(--green)}
+.pasos b{display:block;font-size:1.1rem}
+.pasos span{color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chips span{border:1.5px solid var(--ink);border-radius:999px;padding:8px 14px;font-weight:600}
+.noes{margin-top:22px;color:var(--soft)}
+.avisa{background:var(--green);color:#fff;border-radius:26px;padding:30px 22px;margin-top:10px}
+.avisa h2{color:#fff}
+.avisa p{color:#d9eadf}
+.avisa form{display:grid;gap:12px;margin-top:20px;max-width:520px}
+.avisa label{font-weight:700;font-size:.95rem}
+.avisa input[type=text],.avisa input[type=email]{width:100%;font:inherit;font-size:16px;padding:13px 14px;border-radius:12px;border:0;background:#fffdf8;color:#15201b;min-height:48px}
+.avisa .chk{display:flex;gap:10px;align-items:flex-start;font-weight:500;line-height:1.35}
+.avisa .chk input{width:22px;height:22px;flex:none;margin:2px 0 0;accent-color:#e0a92e}
+.avisa .chk a{color:#ffe08a}
+.avisa .btn{justify-self:start;background:var(--gold);color:#1a1405;border-color:var(--gold)}
+.avisa .msg{min-height:1.4em;font-weight:700;margin:0}
+.avisa .msg.ok{color:#ffe08a}
+.avisa .msg.mal{color:#ffc4b8}
+.faq details{border-top:1.5px solid var(--line);padding:16px 0}
+.faq summary{font-weight:700;cursor:pointer;font-size:1.05rem}
+.faq p{color:var(--soft);margin:10px 0 0}
+</style>
+</head>
+<body>
+
+<div class="tick" aria-label="Avisos"><div id="tick"></div></div>
+
+<nav>
+ <div class="wrap">
+  <a class="logo" href="index.html" aria-label="Gestiona tu riqueza, inicio">
+   <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#e0a92e"/><circle cx="16" cy="16" r="11" fill="none" stroke="#0d4536" stroke-width="2"/><path d="M10 20l4-4 3 3 6-7" fill="none" stroke="#0d4536" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+   Gestiona tu riqueza
+  </a>
+  <div class="links">
+   <a href="index.html#panel">La plataforma</a><a href="index.html#librillos">Librillos</a><a href="seminario.html">Seminario</a><a href="blog/">Blog</a>
+   <a class="btn" href="panel/index.html">Entra gratis</a>
+  </div>
+  <details class="menu">
+   <summary aria-label="Abrir menú"><span></span></summary>
+   <div class="drop">
+    <a href="index.html#panel">La plataforma</a><a href="index.html#librillos">Librillos</a><a href="seminario.html">Seminario</a><a href="blog/">Blog</a>
+    <a class="btn" href="panel/index.html">Entra gratis</a>
+   </div>
+  </details>
+ </div>
+</nav>
+
+<main id="inicio">
+ <div class="wrap hero">
+  <div>
+   <p class="kick2">Seminario · próximamente</p>
+   <h1 class="big">Una tarde para aprender a gestionar tu riqueza.</h1>
+   <p class="lead">Un seminario práctico de finanzas personales. Sales con tu dinero <b>ordenado</b>, un plan de 90 días y las herramientas para seguir por tu cuenta.</p>
+   <div class="acts"><a class="btn" href="#avisame">Avísame cuando abra</a><a class="btn sec" href="panel/index.html">Entra gratis a la plataforma</a></div>
+   <p class="note">Todavía no hay fecha. Quienes se apuntan se enteran primero.</p>
+  </div>
+  <figure class="heroimg"><img src="img/agenda.webp" alt="Agenda semanal abierta junto a un teclado, con una pluma marcando el día" style="object-position:50% 40%"><figcaption class="over-t">Tu dinero, en orden.</figcaption><figcaption class="cr">Pexels</figcaption></figure>
+ </div>
+
+ <section class="block" id="llevas" style="padding-top:20px">
+  <div class="wrap">
+   <h2 class="big">Lo que te<br>llevas.</h2>
+   <div class="llevas">
+    <div><i>1</i><b>Tu mapa de dinero</b><span>Qué entra, qué sale y qué te queda, con tus números reales y sin palabras raras.</span></div>
+    <div><i>2</i><b>Tus gastos hormiga, encontrados</b><span>Lo pequeño que se lleva mucho, y cómo recuperarlo sin dejar de vivir.</span></div>
+    <div><i>3</i><b>Tu plan de 90 días</b><span>Misiones cortas para que el orden se vuelva hábito y no se quede en buena intención.</span></div>
+    <div><i>4</i><b>El interés compuesto, de tu lado</b><span>Cómo el tiempo pone a trabajar lo que guardas, explicado con ejemplos sencillos.</span></div>
+   </div>
+  </div>
+ </section>
+
+ <section class="block" id="como" style="background:var(--bg2)">
+  <div class="wrap">
+   <h2 class="big">Cómo es<br>la tarde.</h2>
+   <div class="mos" style="margin-top:26px">
+    <div><figure class="ratio-tall"><img src="img/frasco.webp" alt="Mano que deposita una moneda con el signo de pesos en un frasco vacío" style="object-position:50% 40%"><figcaption class="cr">Pexels</figcaption></figure></div>
+    <div class="r"><figure class="ratio-tall"><img src="img/reloj.webp" alt="Reloj antiguo con números romanos"><figcaption class="cr">Pexels</figcaption></figure></div>
+   </div>
+   <ol class="pasos">
+    <li><div><b>Ves tu dinero</b><span>Hacemos juntos tu flujo: a dónde se va cada peso.</span></div></li>
+    <li><div><b>Lo ordenas</b><span>Armas tus fondos y decides qué hacer con lo que te queda.</span></div></li>
+    <li><div><b>Lo haces crecer</b><span>Metas claras y el interés compuesto trabajando para ti.</span></div></li>
+    <li><div><b>Sigues en tu panel</b><span>Te vas con tu acceso a la plataforma para seguir cada semana.</span></div></li>
+   </ol>
+  </div>
+ </section>
+
+ <section class="block" id="para">
+  <div class="wrap">
+   <h2 class="big">Para<br>quién es.</h2>
+   <p class="txt">Para quien gana su dinero y siente que <b>no sabe a dónde se va</b>. No necesitas saber de finanzas: empezamos desde cero.</p>
+   <div class="chips"><span>Jóvenes que empiezan</span><span>Mamás y papás</span><span>Emprendedores</span><span>Quien quiere salir de deudas</span><span>Quien quiere empezar a ahorrar</span></div>
+   <p class="noes">No vendemos inversiones ni prometemos rendimientos. Es educación para que decidas por ti mismo.</p>
+  </div>
+ </section>
+
+ <section class="band" aria-labelledby="frase">
+  <div class="wrap">
+   <p class="kick">Gestiona tu riqueza</p>
+   <h2 id="frase">No eres pobre. Nadie te enseñó a gestionar tu riqueza.</h2>
+   <div class="solo"><img src="img/moneda-dama.webp" alt="Personaje de caricatura recargada en una moneda dorada que dice haz que tu dinero crezca"></div>
+  </div>
+ </section>
+
+ <section class="block" style="padding-top:30px">
+  <div class="wrap">
+   <div class="who">
+    <img class="mono" src="img/fundador.webp" alt="Jonatan Lara" width="84" height="84" style="object-fit:cover">
+    <div>
+     <h3>Quién lo da</h3>
+     <p><b>Jonatan Lara</b>, fundador de Da Vinci Labs. Hago tecnología para negocios, y en el camino entendí que el dinero se gestiona con hábitos, calma y claridad. En este seminario comparto lo que estudio y practico, paso a paso. No soy asesor de inversión: te enseño a ordenar, entender y decidir por ti mismo.</p>
+    </div>
+   </div>
+  </div>
+ </section>
+
+ <section class="block" id="avisame" style="padding-top:10px">
+  <div class="wrap">
+   <div class="avisa">
+    <h2 class="big">Avísame cuando abra.</h2>
+    <p>Déjanos tu nombre y tu correo. Cuando abramos lugares te avisamos primero, con fecha, lugar y lo que incluye.</p>
+    <form id="fav" autocomplete="on" novalidate>
+     <label for="anom">Tu nombre</label>
+     <input id="anom" type="text" autocomplete="name" maxlength="60" placeholder="Como te dicen">
+     <label for="acor">Tu correo</label>
+     <input id="acor" type="email" autocomplete="email" maxlength="80" placeholder="tucorreo@ejemplo.com">
+     <label class="chk" for="aok"><input id="aok" type="checkbox"><span>Acepto que guarden mi nombre y correo para avisarme del seminario, según el <a href="aviso-de-privacidad.html" target="_blank" rel="noopener">aviso de privacidad</a>. Me doy de baja cuando quiera.</span></label>
+     <p class="msg" id="amsg" role="status" aria-live="polite"></p>
+     <button class="btn" type="submit" id="abtn">Avísame cuando abra</button>
+    </form>
+   </div>
+  </div>
+ </section>
+
+ <section class="block faq" style="padding-top:10px">
+  <div class="wrap">
+   <h2 class="big">Preguntas.</h2>
+   <details><summary>¿Cuándo y dónde es?</summary><p>Todavía no hay fecha. Quienes se apuntan arriba se enteran primero de la fecha y el lugar.</p></details>
+   <details><summary>¿Cuánto cuesta?</summary><p>Lo anunciamos cuando abramos lugares. Si te apuntas, te llega antes que a nadie.</p></details>
+   <details><summary>¿Necesito saber de finanzas?</summary><p>No. Empezamos desde cero y sin palabras raras.</p></details>
+   <details><summary>¿Qué hago mientras?</summary><p>Entra gratis a la plataforma: ya puedes llevar tu flujo, encontrar tus gastos hormiga y armar tus metas con los librillos.</p></details>
+  </div>
+ </section>
+
+ <section class="final">
+  <img src="img/flecha.webp" alt="" aria-hidden="true">
+  <div class="wrap">
+   <h2 class="big">Mientras,<br>empieza gratis.</h2>
+   <p>La plataforma ya está abierta y no pide tarjeta.</p>
+   <a class="btn" href="panel/index.html">Entra gratis a la plataforma →</a>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap">
+  <p><b>Da Vinci Labs · Gestiona tu riqueza</b></p>
+  <p><a href="blog/" style="color:#efe8da">Blog de finanzas personales</a> · <a href="panel/index.html" style="color:#efe8da">Entra gratis a la plataforma</a> · <a href="aviso-de-privacidad.html" style="color:#efe8da">Aviso de privacidad</a></p>
+  <p>Contenido educativo, sin asesoría de inversión ni recomendación de activos. Fotos de Pexels.</p>
+ </div>
+</footer>
+
+<script>
+{
+ const DEF=["Seminario próximamente","Lleva tu flujo de caja en el librillo de Flujo, activos y pasivos","Encuentra tus gastos hormiga en minutos","Entra gratis a la plataforma"];
+ const tk=document.getElementById("tick");
+ const pinta=av=>{tk.textContent="";const once=av.map(t=>{const x=document.createElement("span"); x.textContent=String(t); return x;}); for(const x of [...once,...once.map(n=>n.cloneNode(true))]) tk.appendChild(x);};
+ pinta(DEF);
+ const limpia=l=>l.map(x=>typeof x==="string"?x.trim():"").filter(Boolean).slice(0,12);
+ fetch("https://davincilabs.com.mx/4pec4pr7xisfnzfo/contenido.json",{cache:"no-store"}).then(r=>r.ok?r.json():null).then(c=>{const t=c&&c.portada&&typeof c.portada.aviso==="string"?c.portada.aviso:""; const l=limpia(t.split("|")); if(l.length) pinta(l);}).catch(()=>{});
+ for(const a of document.querySelectorAll("details.menu a"))a.addEventListener("click",()=>a.closest("details").open=false);
+
+ const f=document.getElementById("fav"),m=document.getElementById("amsg"),b=document.getElementById("abtn");
+ const msg=(t,ok)=>{m.textContent=t||"";m.className="msg"+(t?(ok?" ok":" mal"):"");};
+ const MOT={consentimiento:"Marca la casilla para poder avisarte.",correo:"Revisa tu correo: no parece completo.",nombre:"Escribe tu nombre.",muchos_intentos:"Ya lo intentaste varias veces. Espera un rato o escríbenos por WhatsApp.",correo_no_enviado:"Te apuntamos, pero no pudimos mandarte el correo de confirmación."};
+ const enVivo=location.hostname==="gestionaturiqueza.com";
+ f.addEventListener("submit",e=>{
+  e.preventDefault();
+  const nom=f.anom.value.trim(), cor=f.acor.value.trim().toLowerCase();
+  if(nom.length<2) return msg(MOT.nombre);
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cor)) return msg(MOT.correo);
+  if(!f.aok.checked) return msg(MOT.consentimiento);
+  b.disabled=true; msg("Guardando…",true);
+  const listo=()=>{b.disabled=false; f.reset(); msg("Listo, "+nom+". Te avisamos a "+cor+" en cuanto abramos lugares.",true);};
+  if(!enVivo){ setTimeout(listo,600); return; }   // vista previa: no guarda nada
+  fetch("/api/gtr",{method:"POST",body:JSON.stringify({accion:"avisame",nombre:nom,correo:cor,consentimiento:true})})
+   .then(r=>{if(!r.ok&&r.status!==200) throw 0; return r.json();})
+   .then(r=>{ if(r&&r.ok) listo(); else { b.disabled=false; msg(MOT[r&&r.motivo]||"No pudimos guardarte. Intenta de nuevo."); } })
+   .catch(()=>{b.disabled=false; msg("No pudimos conectarnos. Revisa tu internet e intenta de nuevo.");});
+ });
+}
+</script>
+</body>
+</html>
