@@ -1,6 +1,6 @@
 /* Configuración del juego en https://gestionaturiqueza.com/game/
-   rankingUrl: la dirección /exec del script de Google (Apps Script) que guarda y lee el ranking.
-   Pégala entre las comillas cuando publiques el script. Vacía = se juega sin ranking. */
+   rankingUrl: la dirección del servidor que guarda las cuentas y los rankings (base de datos del sitio).
+   Vacía = se juega sin ranking. */
 window.GTR_CONFIG = {
-  rankingUrl: ""
+  rankingUrl: "/api/gtr/juego"
 };

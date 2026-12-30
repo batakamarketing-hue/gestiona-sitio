@@ -1,6 +1,6 @@
 /* Service worker de "El juego del mes": guarda los archivos del juego para que abra rápido y funcione
    con mala señal. El ranking (Google) siempre va por internet. Cambia VERSION cuando subas archivos nuevos. */
-const VERSION = 'gtr-2026-12-24d';
+const VERSION = 'gtr-2026-12-30a';
 const ARCHIVOS = ['./', 'index.html', 'engine.js', 'icons.js', 'config.js', 'manifest.webmanifest', 'portada.webp', 'moneda.webp',
   'ejecutivo.webp', 'estudiante.webp', 'emprendedora.webp', 'comerciante.webp', 'mama.webp', 'independiente.webp', 'icono-192.png', 'icono-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(ARCHIVOS)).then(() => self.skipWaiting())); });
