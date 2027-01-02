@@ -1,7 +1,7 @@
 {
-  "name": "Gestiona tu riqueza: el juego del mes",
-  "short_name": "Juego del mes",
-  "description": "Juego de finanzas personales para jugar en tu celular, con cartas o solo con la app.",
+  "name": "Conquista tu riqueza · un juego de Gestiona tu riqueza",
+  "short_name": "Conquista tu riqueza",
+  "description": "Conquista tu riqueza: juego de finanzas personales en tu celular. Gastos fijos, fondo de emergencia, deudas, inversión y activos.",
   "lang": "es-MX",
   "start_url": "./",
   "scope": "./",
